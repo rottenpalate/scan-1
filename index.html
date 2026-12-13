@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Lorebook. · Lumiverse & SillyTavern Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       SLEEK KOREAN CAFÉ UI — LIGHT (MILK CREAM + COBALT) & DARK (STARRY CAFÉ)
+       ===================================================================== */
+    :root, [data-theme="light"] {
+      --bg-top: #FDFBF5;
+      --bg-bot: #E3EEFA;
+      --surface: #FFFFFF;
+      --surface-2: #F5F8FC;
+      --surface-3: #EAF2FB;
+      --cobalt: #165DB3;
+      --cobalt-2: #0F4991;
+      --cobalt-soft: rgba(22, 93, 179, 0.10);
+      --cherry: #D14D41;
+      --cherry-soft: #FDF0EE;
+      --mint: #1D7E58;
+      --mint-soft: #E8F7F0;
+      --amber: #B66F17;
+      --amber-soft: #FEF6E7;
+      --ink: #142235;
+      --ink-2: #5F7087;
+      --ink-3: #8C9BB0;
+      --on-cobalt: #FFFFFF;
+      --on-cobalt-2: rgba(255, 255, 255, 0.78);
+      --line: rgba(22, 93, 179, 0.10);
+      --line-2: rgba(22, 93, 179, 0.20);
+      --shadow: 0 10px 28px rgba(22, 93, 179, 0.07);
+      --shadow-blue: 0 12px 28px rgba(22, 93, 179, 0.24);
+      --r-2xl: 26px;
+      --r-xl: 20px;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --r-sm: 9px;
+      --display: 'Outfit', sans-serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-top: #101520;
+      --bg-bot: #161F31;
+      --surface: #182132;
+      --surface-2: #1F2B40;
+      --surface-3: #273650;
+      --cobalt: #3B82D6;
+      --cobalt-2: #2B6BB8;
+      --cobalt-soft: rgba(96, 165, 250, 0.14);
+      --cherry: #F08276;
+      --cherry-soft: rgba(240, 130, 118, 0.13);
+      --mint: #6FD4A8;
+      --mint-soft: rgba(111, 212, 168, 0.13);
+      --amber: #EDBE72;
+      --amber-soft: rgba(237, 190, 114, 0.13);
+      --ink: #F4F1E8;
+      --ink-2: #9FB0C8;
+      --ink-3: #6F829E;
+      --on-cobalt: #FFFFFF;
+      --on-cobalt-2: rgba(255, 255, 255, 0.82);
+      --line: rgba(160, 185, 220, 0.11);
+      --line-2: rgba(160, 185, 220, 0.22);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      --shadow-blue: 0 12px 28px rgba(10, 22, 42, 0.50);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-top) 38%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.56;
+      min-height: 100vh;
+      padding-bottom: 100px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Clean Bilingual Handling */
+    [data-lang="id"] .lang-en { display: none !important; }
+    [data-lang="en"] .lang-id { display: none !important; }
+    [data-lang="both"] h1 .lang-en,
+    [data-lang="both"] h2 .lang-en {
+      display: block;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+    [data-lang="both"] .cobalt-card h2 .lang-en { color: var(--on-cobalt-2); }
+    [data-lang="both"] p.lang-en, [data-lang="both"] div.lang-en { color: var(--ink-2); font-size: 12px; margin-top: 3px; }
+    [data-lang="both"] .cobalt-card p.lang-en { color: var(--on-cobalt-2); }
+    [data-lang="en"] .lang-en { color: inherit; font-size: inherit; margin-top: 0; }
+
+    .app { max-width: 520px; margin: 0 auto; padding: 8px 16px 24px; }
+
+    /* Minimal Boutique Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 2px;
+      margin-bottom: 6px;
+      background: color-mix(in srgb, var(--bg-top) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .brand { display: flex; align-items: baseline; gap: 6px; }
+    .brand strong {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .brand strong em { color: var(--cobalt); font-style: normal; }
+    [data-theme="dark"] .brand strong em { color: #8AC4FF; }
+    .brand .dot-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cherry);
+      background: var(--cherry-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .top-ctrl { display: flex; align-items: center; gap: 6px; }
+    .seg {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg button.active { background: var(--cobalt); color: #fff; }
+
+    .theme-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--cobalt);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    [data-theme="dark"] .theme-btn { color: #F7D488; }
+
+    /* Views */
+    .view { display: none; animation: popIn 0.22s cubic-bezier(.2,.8,.2,1); }
+    .view.active { display: block; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Boutique Café Hero (Airy Cream + Delicate Line-Art Cup & Cherry) */
+    .cafe-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 4px 16px;
+    }
+    .cafe-hero .kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .cafe-hero h1 {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .cafe-hero p { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; max-width: 280px; }
+    .hero-art { width: 96px; height: 96px; flex-shrink: 0; }
+
+    /* Signature 3-Column Cobalt Action Tile (Soul Thai / Monii exact vibe) */
+    .cobalt-bar {
+      background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-2) 100%);
+      color: #fff;
+      border-radius: var(--r-2xl);
+      padding: 16px 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: var(--shadow-blue);
+      margin-bottom: 11px;
+    }
+    .cobalt-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-family: var(--sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease;
+    }
+    .cobalt-btn:active { transform: scale(0.94); }
+    .cobalt-btn:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 14%;
+      height: 72%;
+      border-right: 1px dashed rgba(255, 255, 255, 0.30);
+    }
+    .cobalt-btn svg { width: 30px; height: 30px; }
+    .cobalt-btn span { font-size: 11.5px; font-weight: 700; }
+    .cobalt-btn small { font-size: 9.5px; opacity: 0.74; font-weight: 500; }
+
+    /* Slim Cobalt Strip (Platform Mode) */
+    .strip {
+      background: var(--cobalt);
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(22, 93, 179, 0.16);
+    }
+    .mode-pills {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--cobalt-2); }
+
+    /* Crisp Boutique Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-2xl);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .cobalt-card {
+      background: linear-gradient(145deg, var(--cobalt) 0%, var(--cobalt-2) 100%);
+      color: #fff;
+      border-radius: var(--r-2xl);
+      padding: 19px 17px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-blue);
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+    [data-theme="dark"] .eyebrow { color: #8AC4FF; }
+    .cobalt-card .eyebrow { color: rgba(255, 255, 255, 0.78); }
+
+    h2 { font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 5px; }
+
+    /* VIP Health Card */
+    .vip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .score-num {
+      font-family: var(--display);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--cobalt);
+      letter-spacing: -0.03em;
+    }
+    [data-theme="dark"] .score-num { color: #8AC4FF; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-family: var(--display); font-size: 17px; line-height: 1.1; }
+    .stat span { font-size: 10px; color: var(--ink-2); font-weight: 600; }
+
+    /* Inputs & Buttons */
+    .label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+    .cobalt-card .label { color: rgba(255, 255, 255, 0.82); }
+
+    .input, .textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+      padding: 9px 11px;
+      font-family: var(--sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .textarea:focus { border-color: var(--cobalt); }
+    .cobalt-card .input, .cobalt-card .textarea {
+      background: rgba(255, 255, 255, 0.96);
+      color: #142235;
+      border-color: transparent;
+    }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .textarea { min-height: 64px; resize: vertical; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn.primary { background: var(--cobalt); color: #fff; border-color: transparent; }
+    .btn.white { background: #fff; color: var(--cobalt-2); border-color: transparent; font-weight: 700; }
+    .btn.ghost { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.26); color: #fff; }
+    .btn.mint { background: var(--mint); color: #fff; border-color: transparent; }
+    .btn.sm { padding: 5px 10px; font-size: 11px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .pill {
+      border: 1px solid var(--line-2);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .cobalt-card .pill { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.24); color: #fff; }
+    .cobalt-card .pill.active { background: #fff; border-color: #fff; color: var(--cobalt-2); }
+
+    /* Code */
+    .code-out {
+      background: #0E1F36;
+      color: #F6F2E7;
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-top: 9px;
+      word-break: break-all;
+    }
+    code.tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] code.tag { color: #9ACBFF; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--mint-soft); color: var(--mint); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); }
+    .badge.err { background: var(--cherry-soft); color: var(--cherry); }
+    .badge.info { background: var(--cobalt-soft); color: var(--cobalt); }
+    [data-theme="dark"] .badge.info { color: #8AC4FF; }
+
+    /* =====================================================================
+       SLEEK SIMULATOR HITS (SHOWS EXACT RECURSION CHAIN SOURCE!)
+       ===================================================================== */
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .sim-left { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+    .sim-left label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+    .sim-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--r-md);
+      margin-top: 7px;
+      border: 1px solid transparent;
+    }
+    .sim-card.direct { background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 22%, transparent); }
+    .sim-card.rec { background: var(--surface-2); border-color: var(--line-2); }
+    .sim-card.blocked { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 24%, transparent); }
+
+    .sim-main { min-width: 0; }
+    .sim-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sim-card.direct .sim-title { color: var(--mint); }
+    .sim-sub {
+      font-size: 10.5px;
+      color: var(--ink-2);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sim-warn-banner {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: var(--r-md);
+      background: var(--cherry-soft);
+      color: var(--cherry);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    /* Smart Recommendation Box */
+    .rec-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--cobalt);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    .rec-title { font-size: 10.5px; font-weight: 700; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    [data-theme="dark"] .rec-title { color: #8AC4FF; }
+    .rec-desc { font-size: 11.5px; color: var(--ink-2); margin-bottom: 7px; line-height: 1.42; }
+    .rec-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .rec-chip {
+      border: 1px solid var(--cobalt);
+      background: var(--surface);
+      color: var(--cobalt);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .rec-chip { color: #9ACBFF; border-color: #4C91E0; }
+    .rec-chip.rm { border-color: var(--cherry); color: var(--cherry); background: var(--cherry-soft); }
+    .rec-chip.gt { border-color: var(--mint); color: var(--mint); background: var(--mint-soft); }
+
+    /* Entry Accordion */
+    .entry-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    details.entry {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 11px 13px;
+    }
+    details.entry[open] { background: var(--surface); border-color: var(--cobalt); }
+    details.entry summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    details.entry summary::-webkit-details-marker { display: none; }
+    .e-title { font-weight: 700; font-size: 13px; line-height: 1.25; }
+    .e-meta { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+    .issues { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; }
+    .issue { font-size: 11.5px; padding: 6px 10px; border-radius: var(--r-sm); line-height: 1.4; }
+    .issue.err { background: var(--cherry-soft); color: var(--cherry); }
+    .issue.warn { background: var(--amber-soft); color: var(--amber); }
+    .issue.ok { background: var(--mint-soft); color: var(--mint); }
+    .edit-form { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-2); display: flex; flex-direction: column; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; font-weight: 600; }
+    .checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+    /* Regex Preview & Examples */
+    .preview-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; font-size: 13px; margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
+    mark.hl { background: #FAD77A; color: #142235; padding: 1px 4px; border-radius: 5px; font-weight: 700; }
+    .rx-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 13px; margin-bottom: 8px; }
+    .rx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+
+    /* Guide & Stamp Card */
+    .tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    .tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+    .tier { display: flex; gap: 10px; background: var(--surface-2); border-radius: var(--r-md); padding: 10px 12px; border-left: 3.5px solid var(--cobalt); margin-top: 8px; }
+    .tier.t1 { border-left-color: var(--mint); }
+    .tier.t3 { border-left-color: var(--amber); }
+    .tier.t4 { border-left-color: var(--cherry); background: var(--cherry-soft); }
+    .tier-n { font-family: var(--display); font-size: 19px; font-weight: 700; line-height: 1; min-width: 18px; }
+    .recipes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .recipe { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 11px; }
+    .recipe .rt { font-family: var(--display); font-size: 15.5px; font-weight: 700; margin-bottom: 3px; color: var(--cobalt); }
+    [data-theme="dark"] .recipe .rt { color: #8AC4FF; }
+    .rtag { display: inline-block; font-size: 9.5px; font-weight: 700; background: var(--surface); border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; margin: 4px 3px 0 0; }
+
+    .stamp-card { background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-2) 100%); color: #fff; border-radius: var(--r-2xl); padding: 17px; margin-bottom: 14px; box-shadow: var(--shadow-blue); }
+    .stamp-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .stamp-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .stamp-dot { aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,0.42); display: grid; place-items: center; font-size: 12px; opacity: 0.55; transition: all 0.2s ease; }
+    .stamp-dot.lit { background: #fff; border-style: solid; border-color: #fff; color: var(--cobalt); opacity: 1; transform: scale(1.05); font-weight: 800; }
+    .qa-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); margin-bottom: 7px; cursor: pointer; border: 1px solid var(--line); }
+    .qa-box { width: 19px; height: 19px; min-width: 19px; border-radius: 50%; border: 2px solid var(--cobalt); display: grid; place-items: center; font-size: 10px; color: transparent; margin-top: 1px; }
+    .qa-item.done .qa-box { background: var(--cobalt); color: #fff; font-weight: 800; }
+    .qa-item.done .qa-txt { opacity: 0.55; text-decoration: line-through; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--ink);
+      color: var(--bg-top);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Sleek Cobalt Pill Bottom Nav (Monii style) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 488px;
+      background: var(--cobalt);
+      border-radius: 999px;
+      padding: 5px 7px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      box-shadow: var(--shadow-blue);
+      z-index: 50;
+    }
+    .bottom-nav button {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .bottom-nav button .ni { font-size: 14px; line-height: 1.1; }
+    .bottom-nav button.active { background: rgba(255, 255, 255, 0.20); color: #fff; }
+
+    #hiddenFile { display: none; }
+    @media (max-width: 390px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .recipes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast">Done!</div>
+  <input type="file" id="hiddenFile" accept=".json,application/json" />
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Lorebook<em>.</em></strong>
+        <span class="dot-tag">LUMI · ST</span>
+      </div>
+      <div class="top-ctrl">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-set-lang="id">ID</button>
+          <button type="button" data-set-lang="both">ID+EN</button>
+          <button type="button" data-set-lang="en" class="active">EN</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeBtn" title="Light / Dark">☾</button>
+      </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: SCANNER, SMART FIXES & RECURSION-AWARE SIMULATOR     -->
+    <!-- ============================================================ -->
+    <main class="view active" id="view-audit">
+      <section class="cafe-hero">
+        <div>
+          <span class="kicker">CAFÉ EDITION · WORLD BOOK STUDIO</span>
+          <h1>
+            <span class="lang-id">Rapikan Lorebook-mu</span>
+            <span class="lang-en">Brew a Cleaner Lorebook</span>
+          </h1>
+          <p class="lang-id">Import JSON, dapatkan saran perbaikan keyword otomatis, cek rantai Recursion, lalu export.</p>
+          <p class="lang-en">Import JSON, get smart entry-based keyword fixes, inspect recursion chains, and export.</p>
+        </div>
+        <!-- Delicate Hand-Drawn Iced Milk Cup & Cherry Stamp (Monii vibe) -->
+        <svg class="hero-art" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 18L59 8L68 8" stroke="#165DB3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 28H74L70 84C69.6 88 66.5 91 62.5 91H47.5C43.5 91 40.4 88 40 84L36 28Z" fill="#FFFFFF" stroke="#165DB3" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M33 28C33 24.5 35.5 22 39 22H71C74.5 22 77 24.5 77 28H33Z" fill="#EAF2FB" stroke="#165DB3" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M38 47H72M39 69H71" stroke="#165DB3" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
+          <text x="44" y="61" fill="#165DB3" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">LORE</text>
+          <!-- Cute red cherry/apple stamp -->
+          <circle cx="28" cy="74" r="12" fill="#FDF0EE" stroke="#D14D41" stroke-width="2.2"/>
+          <path d="M28 62C29 57 32 55 35 56" stroke="#D14D41" stroke-width="2" stroke-linecap="round"/>
+          <text x="23" y="78" fill="#D14D41" font-family="Outfit, sans-serif" font-size="11" font-weight="700">✓</text>
+          <!-- Tiny sparkles -->
+          <path d="M88 30L90 25L92 30L97 32L92 34L90 39L88 34L83 32L88 30Z" fill="#D14D41"/>
+          <circle cx="86" cy="52" r="2.2" fill="#165DB3"/>
+        </svg>
+      </section>
+
+      <!-- Signature 3-Column Cobalt Action Bar -->
+      <div class="cobalt-bar" id="dropzone">
+        <button type="button" class="cobalt-btn" id="importTriggerBtn">
+          <svg viewBox="0 0 36 36" fill="none"><rect x="6" y="10" width="24" height="19" rx="4.5" stroke="#fff" stroke-width="2"/><path d="M18 22V13.5M18 13.5L14.5 17M18 13.5L21.5 17" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Import JSON</span>
+          <small>Lumi / ST</small>
+        </button>
+        <button type="button" class="cobalt-btn" id="loadSampleBtn">
+          <svg viewBox="0 0 36 36" fill="none"><rect x="8" y="9" width="20" height="19" rx="4.5" stroke="#fff" stroke-width="2"/><path d="M13 15.5H23M13 20.5H19" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="23.5" cy="21" r="2" fill="#fff"/></svg>
+          <span>Try Sample</span>
+          <small>Demo Audit</small>
+        </button>
+        <button type="button" class="cobalt-btn" id="newEntryBtn">
+          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10.5" stroke="#fff" stroke-width="2"/><path d="M18 13.5V22.5M13.5 18H22.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>New Entry</span>
+          <small>+ Create</small>
+        </button>
+      </div>
+
+      <!-- Slim Cobalt Strip -->
+      <div class="strip">
+        <span id="fileMeta" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Target Engine</span>
+        <div class="mode-pills">
+          <button type="button" class="mode-btn active" data-mode="lumi-plain">Lumi Plain</button>
+          <button type="button" class="mode-btn" data-mode="lumi-regex">Lumi Rx</button>
+          <button type="button" class="mode-btn" data-mode="st">ST</button>
+        </div>
+      </div>
+
+      <!-- Loaded Workspace -->
+      <div id="workspace" style="display:none;">
+        <!-- VIP Health Card -->
+        <section class="card">
+          <div class="vip-head">
+            <div>
+              <span class="eyebrow">LOREBOOK HEALTH</span>
+              <div class="score-num" id="scoreNum">100%</div>
+            </div>
+            <!-- Cute twin mascot doodle -->
+            <svg width="82" height="50" viewBox="0 0 92 56" fill="none">
+              <circle cx="30" cy="34" r="13" fill="#EAF2FB" stroke="#165DB3" stroke-width="2"/>
+              <circle cx="58" cy="34" r="13" fill="#EAF2FB" stroke="#165DB3" stroke-width="2"/>
+              <circle cx="26" cy="32" r="1.8" fill="#165DB3"/><circle cx="34" cy="32" r="1.8" fill="#165DB3"/>
+              <path d="M27 37.5Q30 40 33 37.5" stroke="#165DB3" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="54" cy="32" r="1.8" fill="#165DB3"/><circle cx="62" cy="32" r="1.8" fill="#165DB3"/>
+              <path d="M55 37.5Q58 40 61 37.5" stroke="#165DB3" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="23" cy="35.5" r="2" fill="#D14D41" opacity="0.35"/><circle cx="65" cy="35.5" r="2" fill="#D14D41" opacity="0.35"/>
+              <text x="16" y="13" fill="#165DB3" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.08em">LORE CHECK</text>
+            </svg>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong id="stCount">0</strong><span>Entries</span></div>
+            <div class="stat"><strong id="stErr" style="color:var(--cherry);">0</strong><span>Errors</span></div>
+            <div class="stat"><strong id="stWarn" style="color:var(--amber);">0</strong><span>Warnings</span></div>
+            <div class="stat"><strong id="stCol" style="color:var(--cobalt);">0</strong><span>Collisions</span></div>
+          </div>
+
+          <div style="margin-top:13px;padding-top:11px;border-top:1px dashed var(--line-2);">
+            <span class="eyebrow">1-CLICK TOOLS & EXPORT</span>
+            <div class="btn-row" style="margin-top:6px;">
+              <button type="button" class="btn sm" id="fixWW">✔ Whole Words</button>
+              <button type="button" class="btn sm" id="fixDupes">🧹 Dupes</button>
+              <button type="button" class="btn sm" id="toPlain">Aa → Plain</button>
+              <button type="button" class="btn sm" id="toSmartRegex">/b/ → Regex</button>
+              <button type="button" class="btn sm" id="fixNsfw">🔒 NSFW</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="exportBtn">⬇ Export JSON</button>
+              <button type="button" class="btn" id="copyJsonBtn">📋 Copy JSON</button>
+            </div>
+          </div>
+
+          <div id="collisionBox" style="display:none;margin-top:12px;padding:10px 12px;border-radius:var(--r-md);background:var(--cobalt-soft);color:var(--cobalt);font-size:12px;"></div>
+        </section>
+
+        <!-- Live Chat Trigger Simulator (with Recursion Toggle & Chain Source!) -->
+        <section class="card">
+          <span class="eyebrow">LIVE CHAT SIMULATOR</span>
+          <h2>
+            <span class="lang-id">Simulasi Pesan RP</span>
+            <span class="lang-en">Simulate Chat Triggers</span>
+          </h2>
+          <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Lihat entry mana yang nyala langsung dari chat, mana yang ketarik <strong>Recursion</strong> (dan siapa pemicunya!), atau ketahan Selective/Delay.</p>
+          <p class="lang-en" style="color:var(--ink-2);font-size:12px;">See which entries fire directly from chat, which chain via <strong>Recursion</strong> (and exactly which entry pulled them in), or get gated by Selective/Delay.</p>
+
+          <textarea id="simInput" class="textarea" style="margin-top:8px;" placeholder="e.g. A body discovery announcement echoed on the gymnasium..."></textarea>
+
+          <div class="sim-controls">
+            <div class="sim-left">
+              <label>Turn #: <input type="number" id="simTurn" class="input" value="1" min="1" style="width:54px;padding:3px 7px;font-size:11.5px;" /></label>
+              <label><input type="checkbox" id="simRecToggle" checked /> Recursive Scan</label>
+            </div>
+            <span id="simTokens" style="font-size:11.5px;font-weight:700;color:var(--cobalt);">0 fired · ~0 tokens</span>
+          </div>
+
+          <div id="simResults"></div>
+        </section>
+
+        <!-- Entries Inspector -->
+        <section class="card">
+          <span class="eyebrow">ENTRIES & SMART FIXES</span>
+          <div class="pill-row" id="filterBar" style="margin-top:4px;">
+            <button type="button" class="pill active" data-filter="all">All</button>
+            <button type="button" class="pill" data-filter="issues">Has Issues</button>
+            <button type="button" class="pill" data-filter="nsfw">NSFW</button>
+            <button type="button" class="pill" data-filter="clean">Clean ✓</button>
+          </div>
+          <div class="entry-list" id="entryList"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: SMART REGEX LAB                                      -->
+    <!-- ============================================================ -->
+    <main class="view" id="view-regex">
+      <section class="cobalt-card">
+        <span class="eyebrow">SMART REGEX BUILDER</span>
+        <h2>
+          <span class="lang-id">Pembuat Regex Pintar</span>
+          <span class="lang-en">Smart Stem-Compressing Builder</span>
+        </h2>
+        <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Ketik variasi kata dipisah koma (misal <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Otomatis diringkas jadi 1 regex rapi.</p>
+        <p class="lang-en" style="font-size:12.5px;">Type word variations separated by commas (e.g. <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Auto-factors stems, accents & hyphens.</p>
+
+        <div style="margin-top:11px;">
+          <label class="label" for="bWords">Words / Variations (comma-separated)</label>
+          <input id="bWords" class="input" value="Rayshift, rayshifts, rayshifted, rayshifting" />
+        </div>
+
+        <div style="margin-top:9px;">
+          <span class="label">Quick Suffixes</span>
+          <div class="pill-row" id="suffixPills">
+            <button type="button" class="pill" data-suf="s">+s</button>
+            <button type="button" class="pill" data-suf="es">+es</button>
+            <button type="button" class="pill" data-suf="ed">+ed</button>
+            <button type="button" class="pill" data-suf="ing">+ing</button>
+            <button type="button" class="pill" data-suf="er">+er</button>
+            <button type="button" class="pill" data-suf="yies">y→ies</button>
+          </div>
+        </div>
+
+        <div style="margin-top:9px;">
+          <span class="label">Smart Options</span>
+          <div class="pill-row" id="builderOpts">
+            <button type="button" class="pill active" data-opt="compress">Stem Compress</button>
+            <button type="button" class="pill active" data-opt="boundary">\b Whole Word</button>
+            <button type="button" class="pill active" data-opt="icase">/i Ignore Case</button>
+            <button type="button" class="pill" data-opt="accents">Auto Accents</button>
+          </div>
+        </div>
+
+        <div style="margin-top:9px;">
+          <label class="label" for="bBlock">Block False Continuations (Optional)</label>
+          <input id="bBlock" class="input mono" placeholder="e.g. ulative, bersome, ber → cum(?!ulative|bersome|ber)" />
+        </div>
+
+        <div class="code-out"><span id="bOutput">/\bRayshift(?:s|ed|ing)?\b/i</span></div>
+        <div id="bJsonOut" style="font-size:10.5px;color:var(--on-cobalt-2);margin-top:5px;font-family:var(--mono);"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn white sm" id="bCopyBtn">📋 Copy Regex</button>
+          <button type="button" class="btn ghost sm" id="bCopyJsonBtn">{} Copy JSON</button>
+          <button type="button" class="btn ghost sm" id="bSendTestBtn">▶ Test Below</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="eyebrow">LIVE TESTER</span>
+        <h2>
+          <span class="lang-id">Uji Coba Regex</span>
+          <span class="lang-en">Test Pattern on Sample RP Text</span>
+        </h2>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+          <div><label class="label" for="rxPattern">Regex Pattern</label><input id="rxPattern" class="input mono" value="/\bRayshift(?:s|ed|ing)?\b/i" /></div>
+          <div><label class="label" for="rxSample">Sample RP Text</label><textarea id="rxSample" class="textarea">We are about to Rayshift into Fuyuki! Earlier we rayshifted twice, and Mash says rayshifting always makes her dizzy.</textarea></div>
+        </div>
+        <div id="rxStatus" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
+        <div id="rxPreview" class="preview-box"></div>
+      </section>
+
+      <section class="card">
+        <span class="eyebrow">PATTERNS LIBRARY</span>
+        <h2>
+          <span class="lang-id">Contoh Pola Regex</span>
+          <span class="lang-en">Ready-to-Use Regex Patterns</span>
+        </h2>
+        <div id="rxExamples" style="margin-top:10px;"></div>
+      </section>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: GUIDE                                                -->
+    <!-- ============================================================ -->
+    <main class="view" id="view-guide">
+      <section class="card">
+        <span class="eyebrow">01 · PLATFORM DIFFERENCES</span>
+        <h2>
+          <span class="lang-id">Lumiverse vs SillyTavern</span>
+          <span class="lang-en">Lumiverse vs SillyTavern</span>
+        </h2>
+        <table class="tbl">
+          <thead><tr><th>Feature</th><th>SillyTavern</th><th>Lumiverse</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Regex</strong></td><td>Auto-detected automatically.</td><td>Must check <strong>Use Regex</strong> ON (off by default).</td></tr>
+            <tr><td><strong>Plain Words</strong></td><td>Case-insensitive, Whole Words ON.</td><td>Turn <strong>Match Whole Words</strong> ON so short keys don't misfire.</td></tr>
+            <tr><td><strong>Constant</strong></td><td>Always injected; skips keys.</td><td>Same — Always On entries skip keyword matching.</td></tr>
+            <tr><td><strong>Recursion</strong></td><td>Triggered entry's text can fire other entries.</td><td>Same! Check <strong>Prevent Recursion</strong> to stop chain blowouts.</td></tr>
+            <tr><td><strong>Empty Secondary</strong></td><td>Selective ON + empty Secondary still fires on Primary Keys.</td><td>Same — only add Secondary Keys when gating NSFW/broad words.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <span class="eyebrow">02 · SPECIFICITY TIERS</span>
+        <h2>
+          <span class="lang-id">4 Level Kata Kunci</span>
+          <span class="lang-en">Keyword Specificity Tiers</span>
+        </h2>
+        <div class="tier t1"><div class="tier-n">1</div><div><span class="badge ok">Safest · Anchor</span><div class="lang-id" style="margin-top:3px;"><strong>Nama Khusus:</strong> NPC, lokasi, organisasi, senjata (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>).</div><div class="lang-en" style="margin-top:3px;"><strong>Proper Nouns:</strong> NPCs, places, organizations, weapons (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>). Always safe standalone.</div></div></div>
+        <div class="tier"><div class="tier-n">2</div><div><span class="badge info">Good · Topic</span><div class="lang-id" style="margin-top:3px;"><strong>Istilah Dunia:</strong> Jargon setting (<code class="tag">Rayshift</code>, <code class="tag">Class Trial</code>). Hindari kata yang muncul di 80% chat.</div><div class="lang-en" style="margin-top:3px;"><strong>Setting Terms:</strong> Genre and world jargon (<code class="tag">Rayshift</code>, <code class="tag">Class Trial</code>). Avoid ambient words that appear in every scene.</div></div></div>
+        <div class="tier t3"><div class="tier-n">3</div><div><span class="badge warn">Careful · Context</span><div class="lang-id" style="margin-top:3px;"><strong>Emosi & Status:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>. Tes dulu di kalimat biasa.</div><div class="lang-en" style="margin-top:3px;"><strong>Emotions & States:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>. Test on mundane sentences first.</div></div></div>
+        <div class="tier t4"><div class="tier-n">4</div><div><span class="badge err">Banned Standalone</span><div class="lang-id" style="margin-top:3px;"><strong>Kata Umum & Tubuh:</strong> <code class="tag">body</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Pakai frasa spesifik atau kunci dengan Secondary Keys.</div><div class="lang-en" style="margin-top:3px;"><strong>Everyday & Body Words:</strong> <code class="tag">body</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Use specific compounds or gate with Secondary Keys.</div></div></div>
+      </section>
+
+      <section class="card">
+        <span class="eyebrow">03 · QUICK RECIPES</span>
+        <h2>
+          <span class="lang-id">Setting Cepat per Kategori</span>
+          <span class="lang-en">Recommended Setup by Entry Type</span>
+        </h2>
+        <div class="recipes">
+          <div class="recipe"><div class="rt">🌍 World</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Aturan dasar dunia. Nyalakan <code class="tag">matchScenario</code>.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Core world rules. Enable <code class="tag">matchScenario</code>.</div><div><span class="rtag">Order 20–30</span><span class="rtag">Prevent Rec</span></div></div>
+          <div class="recipe"><div class="rt">📍 Location</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama tempat + benda khas. Hindari "walk/go".</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Place name + signature items. Avoid "walk/go".</div><div><span class="rtag">Order 85–110</span><span class="rtag">matchScenario</span></div></div>
+          <div class="recipe"><div class="rt">👤 NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama lengkap, panggilan, gelar/senjata.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Full name, nicknames, title, and weapon.</div><div><span class="rtag">Order 120–150</span><span class="rtag">10–16 Keys</span></div></div>
+          <div class="recipe"><div class="rt">🤫 Secret</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Petunjuk spesifik (bukan kata "secret").</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Topic-specific clues (never "secret").</div><div><span class="rtag">Order 170+</span><span class="rtag">Delay 12–25</span><span class="rtag">No Rec</span></div></div>
+          <div class="recipe" style="grid-column: 1 / -1;"><div class="rt">🔥 NSFW / Intimacy</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Wajib <strong>Selective: ON</strong> + Secondary eksplisit biar tidak bocor ke SFW.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Always pair <strong>Selective: ON</strong> with explicit Secondary Keys so it never leaks into SFW romance.</div><div><span class="rtag">Order 220+</span><span class="rtag">Selective ON</span><span class="rtag">Sticky 5</span><span class="rtag">No Rec</span></div></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 4: STAMP-CARD QA CHECKLIST                              -->
+    <!-- ============================================================ -->
+    <main class="view" id="view-qa">
+      <section class="stamp-card">
+        <div class="stamp-head">
+          <div>
+            <span class="eyebrow" style="color:rgba(255,255,255,0.75);">PRE-FLIGHT STAMP CARD</span>
+            <strong style="font-family:var(--display);font-size:20px;">
+              <span class="lang-id">Ceklis Siap Pakai</span>
+              <span class="lang-en">Ready-to-RP Stamp Card</span>
+            </strong>
+          </div>
+          <strong id="qaCount" style="font-family:var(--display);font-size:20px;">0/7</strong>
+        </div>
+        <div class="stamp-row" id="stampRow"></div>
+      </section>
+
+      <section class="card">
+        <div id="qaList">
+          <div class="qa-item" data-id="q1"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id"><strong>Match Whole Words</strong> ON (atau semua regex pakai <code class="tag">\b...\b</code> + <code class="tag">/i</code>).</div><div class="lang-en"><strong>Match Whole Words</strong> is ON (or all regexes use <code class="tag">\b...\b</code> with <code class="tag">/i</code>).</div></div></div>
+          <div class="qa-item" data-id="q2"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Di Lumiverse: tombol <strong>Use Regex</strong> sesuai isi keyword (OFF untuk plain, ON untuk regex).</div><div class="lang-en">In Lumiverse: <strong>Use Regex</strong> matches your keys (OFF for plain words, ON for regex).</div></div></div>
+          <div class="qa-item" data-id="q3"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Tidak ada entry non-constant dengan <strong>Primary Keys kosong</strong> atau <code class="tag">Probability: 0%</code>.</div><div class="lang-en">No non-constant entries have <strong>empty Primary Keys</strong> or <code class="tag">Probability: 0%</code>.</div></div></div>
+          <div class="qa-item" data-id="q4"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Tidak ada kata umum (<code class="tag">body, eyes, hands, bed, walk</code>) tanpa gerbang <strong>Secondary Keys</strong>.</div><div class="lang-en">No banned everyday words (<code class="tag">body, eyes, hands, bed, walk</code>) used without <strong>Secondary Keys</strong>.</div></div></div>
+          <div class="qa-item" data-id="q5"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Nama <code class="tag">{{char}}</code> & <code class="tag">{{user}}</code> tidak dipakai jadi keyword.</div><div class="lang-en"><code class="tag">{{char}}</code> and <code class="tag">{{user}}</code> names are not used as keywords.</div></div></div>
+          <div class="qa-item" data-id="q6"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Entry <strong>NSFW</strong> punya <code class="tag">Selective: ON</code>, Secondary eksplisit, <code class="tag">Sticky: 5</code>, dan non-recursive.</div><div class="lang-en">All <strong>NSFW</strong> entries have <code class="tag">Selective: ON</code>, explicit secondaries, <code class="tag">Sticky: 5</code>, and non-recursive flags.</div></div></div>
+          <div class="qa-item" data-id="q7"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Cek rantai <strong>Recursion</strong> di Simulator — centang <code class="tag">Prevent Recursion</code> di entry panjang biar nggak boros token.</div><div class="lang-en">Check <strong>Recursion</strong> chains in Simulator — enable <code class="tag">Prevent Recursion</code> on long entries to stop token blowouts.</div></div></div>
+        </div>
+        <button type="button" class="btn sm" id="resetQaBtn" style="margin-top:6px;">↺ Reset Stamps</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sleek Cobalt Floating Bottom Nav -->
+  <nav class="bottom-nav">
+    <button type="button" class="active" data-view="audit"><span class="ni">✦</span><span>Scanner</span></button>
+    <button type="button" data-view="regex"><span class="ni">/b/</span><span>Regex</span></button>
+    <button type="button" data-view="guide"><span class="ni">📖</span><span>Guide</span></button>
+    <button type="button" data-view="qa"><span class="ni">★</span><span>Stamps</span></button>
+  </nav>
+
+  <script>
+    const htmlEl = document.documentElement;
+    let rawLorebookObj = null, entriesList = [], currentFileName = 'lorebook.json';
+    let targetMode = 'lumi-plain', activeFilter = 'all';
+
+    const BANNED = new Set([
+      'eyes','eye','hands','hand','fingers','finger','voice','breathing','breath','lips','mouth','tongue','skin','neck','body','heart','chest','legs','leg','hair','face','head','throat','stomach','back',
+      'want','hold','stay','close','after','wrap','touch','pull','push','press','grab','feel','carry','take','run','walk','sit','stand','open','turn','look','watch','move','keep','leave','put','give','get','come','go','make','let','try','say','tell','ask','call',
+      'wall','mirror','bed','pillow','door','floor','chair','table','room','car','house','window','phone','glass','water','drink','food','clothes','shirt','dress','shoes',
+      'hard','wet','tight','hot','deep','soft','warm','safe','cold','dark','quiet','loud','fast','slow','rough','smooth','heavy','light','sweet','bitter','clean','dirty','real','small','big','new','old','good','bad','nice','pretty','beautiful','strong',
+      'said','says','words','talking','tone','name','baby','angel','honey','sweetheart','girl','boy','man','woman','friend','brother','sister',
+      'morning','evening','afternoon','night','day','today','yesterday','tomorrow','always','never','sometimes','now','then','early','late','weekend',
+      'he','she','they','i','you','we','it','him','her','them','my','your','his','their','a','an','the','do','in','on','at','to','of'
+    ]);
+    const STOPWORDS = new Set([
+      'about','above','across','again','against','almost','alone','along','already','also','although','among','another','around','because','before','behind','below','beneath','beside','between','beyond','both','cannot','could','during','either','enough','every','everything','everyone','first','found','from','further','given','great','having','hence','however','inside','instead','itself','large','later','least','little','might','never','nothing','often','other','others','outside','perhaps','place','point','quite','rather','really','right','several','should','since','small','someone','something','still','their','there','these','thing','things','think','those','though','three','through','together','toward','towards','under','until','using','usually','where','whether','which','while','whose','within','without','would','young','years','char','user','entry','being','becomes','become','makes','takes','comes','goes','knows','looks','seems','feels','tells','calls','keeps','means','needs','wants','shows','starts','begins'
+    ]);
+    const NSFW_RE = /\b(nsfw|sex|smut|kink|intimacy|intimate|bondage|erotic|arous|horny|cock|pussy|orgasm|breed|creampie|foreplay|cockwarm|facesit)\b/i;
+    const SECRET_RE = /\b(secret|hidden|spoiler|twist|reveal)\b/i;
+    const WORLD_RE = /\b(world setting|ai instructions|system|global)\b/i;
+
+    const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2100); };
+    const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const stripAccents = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const isRegexKey = k => typeof k === 'string' && k.length >= 3 && k.startsWith('/') && /\/[gimsuy]*$/.test(k);
+    const parseRegexKey = k => { const m = k.match(/^\/(.+)\/([gimsuy]*)$/); if (!m) return null; try { return { re: new RegExp(m[1], m[2]), pattern: m[1], flags: m[2] }; } catch (e) { return { error: e.message, pattern: m[1], flags: m[2] }; } };
+    const getKeys = (e, sec = false) => { const v = sec ? (e.keysecondary ?? e.secondary_keys ?? []) : (e.key ?? e.keys ?? []); return Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : (typeof v === 'string' ? v.split(',').map(x => x.trim()).filter(Boolean) : []); };
+    const setKeys = (e, arr, sec = false) => { if (sec) { if ('secondary_keys' in e && !('keysecondary' in e)) e.secondary_keys = arr; else e.keysecondary = arr; } else { if ('keys' in e && !('key' in e)) e.keys = arr; else e.key = arr; } };
+
+    // Smart Content-Based Suggestions
+    function extractContentSuggestions(entry, existingKeys) {
+      const existingSet = new Set(existingKeys.map(k => k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase()));
+      const title = (entry.comment || entry.name || '').replace(/\{\{[^}]+\}\}/g, ' ');
+      const body = (entry.content || '').replace(/\{\{[^}]+\}\}/g, ' ');
+      const full = title + '\n' + body;
+      const scores = new Map();
+      const bump = (term, pts) => {
+        const clean = term.trim().replace(/^[^a-zA-Z0-9áéíóúÁÉÍÓÚ]+|[^a-zA-Z0-9áéíóúÁÉÍÓÚ]+$/g, '');
+        const low = clean.toLowerCase();
+        if (!clean || low.length < 4 || existingSet.has(low) || BANNED.has(low) || STOPWORDS.has(low)) return;
+        if (!scores.has(low)) scores.set(low, { label: clean, score: 0 });
+        scores.get(low).score += pts;
+      };
+      (full.match(/\b[A-Z][a-zA-Z'áéíóú]+(?:\s+[A-Z][a-zA-Z'áéíóú]+){1,2}\b/g) || []).forEach(p => { if (!p.split(/\s+/).every(w => STOPWORDS.has(w.toLowerCase()))) bump(p, 8); });
+      (title.match(/[a-zA-ZáéíóúÁÉÍÓÚ'-]{4,}/g) || []).forEach(w => bump(w, 6));
+      (body.match(/(?<=[a-z,;:]\s)[A-Z][a-zA-Záéíóú'-]{3,}\b/g) || []).forEach(w => bump(w, 5));
+      (body.match(/[a-zA-ZáéíóúÁÉÍÓÚ-]{5,}/g) || []).forEach(w => bump(w.toLowerCase(), w.length >= 7 ? 2.5 : 1.5));
+      return [...scores.values()].sort((a, b) => b.score - a.score).slice(0, 7).map(x => x.label);
+    }
+
+    function buildBroadWordRec(broadKey, entry, existingKeys) {
+      const low = broadKey.toLowerCase();
+      const full = ((entry.comment || entry.name || '') + ' ' + (entry.content || '')).replace(/\{\{[^}]+\}\}/g, ' ');
+      const exLow = new Set(existingKeys.map(k => k.toLowerCase()));
+      const alreadyCoveredBy = existingKeys.filter(k => k.toLowerCase() !== low && !isRegexKey(k) && new RegExp(`\\b${escRx(low)}\\b`, 'i').test(k));
+      const compounds = new Set();
+      let m;
+      const reB = new RegExp(`\\b([a-zA-Z]{3,})\\s+${escRx(low)}\\b`, 'gi');
+      const reA = new RegExp(`\\b${escRx(low)}\\s+([a-zA-Z]{3,})\\b`, 'gi');
+      while ((m = reB.exec(full)) !== null) { if (!STOPWORDS.has(m[1].toLowerCase()) && !BANNED.has(m[1].toLowerCase())) { const ph = `${m[1].toLowerCase()} ${low}`; if (!exLow.has(ph)) compounds.add(ph); } }
+      while ((m = reA.exec(full)) !== null) { if (!STOPWORDS.has(m[1].toLowerCase()) && !BANNED.has(m[1].toLowerCase())) { const ph = `${low} ${m[1].toLowerCase()}`; if (!exLow.has(ph)) compounds.add(ph); } }
+      const contentWords = extractContentSuggestions(entry, existingKeys);
+      return { broadKey, alreadyCoveredBy, compounds: [...compounds].slice(0, 4), replacements: contentWords.slice(0, 4), gateWords: contentWords.slice(0, 4) };
+    }
+
+    // Smart Stem-Compressing Regex Engine
+    const applyAutoAccents = p => p.replace(/[áéíóúöüä]/gi, ch => ({ 'á':'[aá]', 'é':'[eé]', 'í':'[ií]', 'ó':'[oó]', 'ú':'[uú]', 'ö':'[oö]', 'ü':'[uü]', 'ä':'[aä]' }[ch.toLowerCase()] || ch));
+    const commonPrefixLen = (a, b) => { const la = a.toLowerCase(), lb = b.toLowerCase(); let i = 0; while (i < la.length && i < lb.length && la[i] === lb[i]) i++; return i; };
+    function mergeAccentVariants(list) {
+      const g = new Map(); list.forEach(w => { const k = stripAccents(w).toLowerCase(); if (!g.has(k)) g.set(k, []); g.get(k).push(w); });
+      const out = [];
+      g.forEach(vs => {
+        if (vs.length === 1) { out.push(vs[0]); return; }
+        const b = vs[0];
+        if (vs.every(v => v.length === b.length)) {
+          let s = ''; for (let i = 0; i < b.length; i++) { const cs = [...new Set(vs.map(v => v[i].toLowerCase()))]; s += cs.length === 1 ? b[i] : `[${cs.join('')}]`; }
+          out.push(s);
+        } else out.push(...vs);
+      });
+      return out;
+    }
+    function mergeSeparatorVariants(list) {
+      const g = new Map(); list.forEach(w => { const k = w.replace(/[- ]+/g, '').toLowerCase(); if (!g.has(k)) g.set(k, []); g.get(k).push(w); });
+      const out = [];
+      g.forEach(vs => {
+        if (vs.length === 1) { out.push(vs[0]); return; }
+        const ws = vs.find(v => /[- ]/.test(v)); if (!ws) { out.push(vs[0]); return; }
+        const h = vs.some(v => v.includes('-')), sp = vs.some(v => v.includes(' ')), n = vs.some(v => !/[- ]/.test(v));
+        out.push(ws.replace(/[- ]+/g, (h && sp) ? `[- ]${n?'?':''}` : (h ? `-${n?'?':''}` : `\\s${n?'?':'+'}`)));
+      });
+      return out;
+    }
+    function smartBuildRegex(rawWords, opts = {}) {
+      const { compress = true, boundary = true, icase = true, accents = false, extraSuffixes = [], blockList = [] } = opts;
+      let words = [...new Set(rawWords.map(w => w.trim()).filter(Boolean))];
+      if (!words.length) return '';
+      if (extraSuffixes.length && words.length >= 1) {
+        const base = words[0];
+        extraSuffixes.forEach(suf => { if (suf === 'yies' && /y$/i.test(base)) words.push(base.slice(0, -1) + 'ies'); else if (suf !== 'yies') words.push(base + suf); });
+        words = [...new Set(words)];
+      }
+      const fmt = s => { let o = /\[[^\]]+\]|\\s/.test(s) ? s : escRx(s).replace(/\s+/g, '\\s?'); return accents ? applyAutoAccents(o) : o; };
+      let parts = [];
+      if (!compress) parts = words.map(fmt);
+      else {
+        const clusters = [];
+        [...mergeSeparatorVariants(mergeAccentVariants(words))].sort((a, b) => a.length - b.length).forEach(w => {
+          let ok = false;
+          for (const cl of clusters) {
+            const c = commonPrefixLen(cl.stem, w), min = (c === cl.stem.length && cl.stem.length >= 3) ? 3 : 4;
+            if (c >= min && !/\[|\\/.test(cl.stem) && !/\[|\\/.test(w)) { cl.stem = cl.stem.slice(0, c); cl.items.push(w); ok = true; break; }
+          }
+          if (!ok) clusters.push({ stem: w, items: [w] });
+        });
+        clusters.forEach(cl => {
+          if (cl.items.length === 1) { parts.push(fmt(cl.items[0])); return; }
+          const stem = fmt(cl.stem); let empty = false; const sufs = [];
+          cl.items.forEach(it => { const sf = it.slice(cl.stem.length); if (!sf) empty = true; else if (!sufs.includes(sf.toLowerCase())) sufs.push(sf); });
+          if (!sufs.length) parts.push(stem);
+          else if (sufs.length === 1 && sufs[0].length === 1 && empty) parts.push(`${stem}${escRx(sufs[0])}?`);
+          else parts.push(`${stem}(?:${sufs.map(escRx).join('|')})${empty ? '?' : ''}`);
+        });
+      }
+      const body = parts.length === 1 ? parts[0] : `(?:${parts.join('|')})`;
+      const blocks = blockList.map(b => b.trim()).filter(Boolean).map(escRx);
+      const la = blocks.length ? `(?!${blocks.join('|')})` : '';
+      return `/${boundary ? '\\b' : ''}${body}${la}${(boundary && !la) ? '\\b' : ''}/${icase ? 'i' : ''}`;
+    }
+
+    // Navigation, Lang & Theme
+    document.querySelectorAll('.bottom-nav button').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+    const langBtns = document.querySelectorAll('[data-set-lang]');
+    const setLang = l => { htmlEl.setAttribute('data-lang', l); localStorage.setItem('lb_c2_lang', l); langBtns.forEach(b => b.classList.toggle('active', b.dataset.setLang === l)); };
+    setLang(localStorage.getItem('lb_c2_lang') || 'en');
+    langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+    const themeBtn = document.getElementById('themeBtn');
+    const setTheme = t => { htmlEl.setAttribute('data-theme', t); localStorage.setItem('lb_c2_theme', t); themeBtn.textContent = t === 'dark' ? '☀' : '☾'; };
+    setTheme(localStorage.getItem('lb_c2_theme') || 'light');
+    themeBtn.addEventListener('click', () => setTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      targetMode = btn.dataset.mode; if (entriesList.length) { runAudit(); runSim(); }
+    }));
+
+    // Import / Sample / New Entry
+    const hiddenFile = document.getElementById('hiddenFile');
+    const dropzone = document.getElementById('dropzone');
+    document.getElementById('importTriggerBtn').addEventListener('click', () => hiddenFile.click());
+
+    function loadJSON(text, filename) {
+      try {
+        const data = JSON.parse(text);
+        let list = [];
+        if (data?.entries && !Array.isArray(data.entries) && typeof data.entries === 'object') list = Object.values(data.entries);
+        else if (Array.isArray(data?.entries)) list = data.entries;
+        else if (Array.isArray(data)) list = data;
+        else throw new Error('Expected { "entries": {...} } or array.');
+        rawLorebookObj = data; entriesList = list; currentFileName = filename || 'lorebook.json';
+        document.getElementById('fileMeta').textContent = `📂 ${currentFileName} (${entriesList.length})`;
+        document.getElementById('workspace').style.display = 'block';
+        runAudit(); runSim(); toast(`Loaded ${entriesList.length} entries!`);
+      } catch (e) { alert('JSON Error: ' + e.message); }
+    }
+    hiddenFile.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => loadJSON(ev.target.result, f.name); r.readAsText(f); });
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.style.opacity = '0.88'; });
+    dropzone.addEventListener('dragleave', () => { dropzone.style.opacity = '1'; });
+    dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.style.opacity = '1'; const f = e.dataTransfer.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => loadJSON(ev.target.result, f.name); r.readAsText(f); });
+
+    document.getElementById('loadSampleBtn').addEventListener('click', () => {
+      const sample = {
+        entries: {
+          "0": { uid: 0, comment: "Body Discovery Announcement", key: ["body discovery", "body", "corpse", "dead body", "found a body"], keysecondary: [], content: "A ding-dong chime plays over the campus monitors whenever three students witness a murder victim. Monokuma broadcasts the announcement and opens the investigation phase.", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false },
+          "1": { uid: 1, comment: "Gymnasium (1F)", key: ["gymnasium", "gym", "stage", "podium"], keysecondary: [], content: "The main assembly hall where the Entrance Ceremony takes place and Monokuma delivers announcements.", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false },
+          "2": { uid: 2, comment: "Monokuma - Headmaster", key: ["Monokuma", "headmaster", "black and white bear"], keysecondary: [], content: "The sadistic robotic bear presiding over the killing game and enforcing campus rules.", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false },
+          "3": { uid: 3, comment: "Day One - Entrance Ceremony", key: ["entrance ceremony", "orientation"], keysecondary: [], content: "All students gather in the Gymnasium for their first meeting.", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false }
+        }
+      };
+      loadJSON(JSON.stringify(sample), 'sample_danganronpa.json');
+      document.getElementById('simInput').value = "A body discovery announcement echoed on the gymnasium";
+      runSim();
+    });
+
+    document.getElementById('newEntryBtn').addEventListener('click', () => {
+      if (!rawLorebookObj) { rawLorebookObj = { entries: {} }; entriesList = []; currentFileName = 'new_lorebook.json'; document.getElementById('workspace').style.display = 'block'; }
+      const nextUid = entriesList.length ? Math.max(...entriesList.map(e => Number(e.uid) || 0)) + 1 : 0;
+      const e = { uid: nextUid, comment: `New Entry #${nextUid}`, key: ["ExampleName"], keysecondary: [], content: "", constant: false, selective: false, selectiveLogic: 0, order: 100, position: 0, disable: false, excludeRecursion: false, preventRecursion: false, delayUntilRecursion: false, probability: 100, useProbability: true, depth: 4, matchWholeWords: true, caseSensitive: false, sticky: 0, cooldown: 0, delay: 0, matchScenario: false };
+      if (rawLorebookObj.entries && !Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries[String(nextUid)] = e;
+      else if (Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries.push(e);
+      else rawLorebookObj.push(e);
+      entriesList.push(e); runAudit(); toast('Added new entry!');
+    });
+
+    // Auditor Engine
+    function auditEntry(entry) {
+      const errors = [], warns = [], broadRecs = [];
+      const keys = getKeys(entry, false), secKeys = getKeys(entry, true);
+      const title = entry.comment || entry.name || `Entry #${entry.uid ?? '?'}`;
+      const isConst = Boolean(entry.constant), isSel = Boolean(entry.selective);
+      const isNsfw = NSFW_RE.test(title) || NSFW_RE.test(keys.join(' ')) || NSFW_RE.test(secKeys.join(' '));
+      const isSecret = SECRET_RE.test(title), isWorld = WORLD_RE.test(title);
+      if (entry.disable || entry.enabled === false) warns.push('Entry is disabled.');
+      if (entry.useProbability && Number(entry.probability) === 0) errors.push('DEAD ENTRY: Probability is 0%.');
+      let lowKeySuggestions = [];
+
+      if (!isConst) {
+        if (keys.length === 0) errors.push('DEAD ENTRY: Primary keys are empty on a non-constant entry.');
+        if (keys.length > 0 && keys.length < 5) { warns.push(`Low keyword count (${keys.length}). Consider adding more specific triggers.`); lowKeySuggestions = extractContentSuggestions(entry, keys); }
+        if (keys.length > 22) warns.push(`High keyword count (${keys.length}). Risk of false triggers.`);
+
+        const seen = new Set();
+        keys.forEach(k => {
+          if (isRegexKey(k)) {
+            const p = parseRegexKey(k);
+            if (!p || p.error) errors.push(`Broken Regex "${k}": ${p ? p.error : 'invalid'}`);
+            else {
+              if (!p.flags.includes('i')) warns.push(`Regex "${k}" missing /i flag.`);
+              if (targetMode === 'lumi-plain') warns.push(`Regex "${k}" in Lumi Plain mode — won't fire unless Use Regex is ON.`);
+              const norm = p.pattern.replace(/\\b/g, '').toLowerCase();
+              if (seen.has(norm)) warns.push(`Duplicate/overlapping key: "${k}".`);
+              seen.add(norm);
+            }
+          } else {
+            const low = k.toLowerCase();
+            if (seen.has(low)) warns.push(`Duplicate key: "${k}".`);
+            seen.add(low);
+            if (low.length <= 2) errors.push(`Too short ("${k}"): 1–2 char keys fire constantly.`);
+            else if (BANNED.has(low) && !(isSel && secKeys.length > 0)) {
+              errors.push(`Too broad ("${k}"): Everyday/body word used standalone without Secondary Keys.`);
+              broadRecs.push(buildBroadWordRec(k, entry, keys));
+            } else if (low.length === 3 && entry.matchWholeWords !== true && targetMode !== 'st') {
+              warns.push(`Short 3-letter key ("${k}"): Enable Match Whole Words.`);
+            }
+            if (k.includes('{{char}}') || k.includes('{{user}}')) errors.push(`Never put {{char}}/{{user}} macro in keywords.`);
+          }
+        });
+        if (targetMode === 'lumi-plain' && entry.matchWholeWords !== true) warns.push('Match Whole Words is OFF/null (recommended ON for Lumi Plain).');
+      }
+
+      if (isNsfw && !isConst) {
+        if (!isSel || secKeys.length === 0) errors.push('NSFW LEAK RISK: Add explicit Secondary Keys with Selective ON.');
+        if (!entry.sticky || Number(entry.sticky) < 3) warns.push('NSFW Sticky low/0: Set Sticky to 5.');
+        if (!entry.preventRecursion || !entry.excludeRecursion) warns.push('NSFW Recursion: Enable Prevent & Exclude Recursion.');
+      }
+      if (isSecret && !isConst) {
+        if (!entry.delay || Number(entry.delay) < 5) warns.push('Secret has no Delay (recommended 12–25).');
+        if (!entry.preventRecursion || !entry.excludeRecursion) warns.push('Secret: Enable Prevent & Exclude Recursion.');
+        if (keys.some(k => k.toLowerCase() === 'secret')) warns.push('Avoid meta word "secret" as trigger.');
+      }
+      if (isWorld && !entry.preventRecursion) warns.push('World Setting should have Prevent Recursion ON.');
+      return { entry, title, keys, secKeys, errors, warns, broadRecs, lowKeySuggestions, isNsfw, isConst };
+    }
+
+    function runAudit() {
+      const results = entriesList.map(auditEntry);
+      const keyMap = new Map();
+      results.forEach(r => {
+        if (r.isConst) return;
+        new Set(r.keys.map(k => k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase())).forEach(nk => {
+          if (!nk) return; if (!keyMap.has(nk)) keyMap.set(nk, []); keyMap.get(nk).push(r.title);
+        });
+      });
+      const collisions = []; keyMap.forEach((titles, k) => { if (titles.length > 1) collisions.push({ key: k, titles }); });
+
+      let totalErr = 0, totalWarn = 0; results.forEach(r => { totalErr += r.errors.length; totalWarn += r.warns.length; });
+      const score = Math.max(0, Math.min(100, Math.round(100 - (((totalErr * 10) + (totalWarn * 3) + (collisions.length * 4)) / Math.max(1, entriesList.length * 0.6)))));
+
+      document.getElementById('stCount').textContent = entriesList.length;
+      document.getElementById('stErr').textContent = totalErr;
+      document.getElementById('stWarn').textContent = totalWarn;
+      document.getElementById('stCol').textContent = collisions.length;
+      document.getElementById('scoreNum').textContent = score + '%';
+
+      const colBox = document.getElementById('collisionBox');
+      if (collisions.length) {
+        colBox.style.display = 'block';
+        colBox.innerHTML = `<strong>⚠ ${collisions.length} Collisions:</strong><br>` + collisions.slice(0, 6).map(c => `• <code class="tag">${escHtml(c.key)}</code> → ${c.titles.map(escHtml).join(' & ')}`).join('<br>');
+      } else colBox.style.display = 'none';
+
+      const listEl = document.getElementById('entryList'); listEl.innerHTML = '';
+      const filtered = results.filter(r => activeFilter === 'issues' ? (r.errors.length || r.warns.length) : activeFilter === 'nsfw' ? r.isNsfw : activeFilter === 'clean' ? (!r.errors.length && !r.warns.length) : true);
+      if (!filtered.length) { listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--ink-2);font-size:12.5px;">No entries match this filter.</div>`; return; }
+
+      filtered.forEach(r => {
+        const det = document.createElement('details'); det.className = 'entry';
+        if (r.broadRecs.length > 0) det.open = true;
+        const badge = r.errors.length ? `<span class="badge err">${r.errors.length} ERR</span>` : (r.warns.length ? `<span class="badge warn">${r.warns.length} WARN</span>` : `<span class="badge ok">CLEAN</span>`);
+        const issHtml = [
+          ...r.errors.map(e => `<div class="issue err">✕ ${escHtml(e)}</div>`),
+          ...r.warns.map(w => `<div class="issue warn">⚠ ${escHtml(w)}</div>`),
+          ...(!r.errors.length && !r.warns.length ? [`<div class="issue ok">✓ ${r.isConst ? 'Always On (Constant) — clean' : 'Clean for ' + targetMode}</div>`] : [])
+        ].join('');
+
+        det.innerHTML = `
+          <summary>
+            <div>
+              <div class="e-title">${escHtml(r.title)}</div>
+              <div class="e-meta">${r.isConst ? 'Always On' : r.keys.length + ' keys'} · Order ${r.entry.order ?? 100}${r.entry.preventRecursion ? ' · No-Rec' : ''}${r.entry.sticky ? ' · Sticky ' + r.entry.sticky : ''}</div>
+            </div>
+            ${badge}
+          </summary>
+          <div class="issues">${issHtml}</div>
+          <div class="recs-container"></div>
+          <div class="edit-form">
+            <div><label class="label">Primary Keys</label><textarea class="textarea mono ed-k">${escHtml(r.keys.join(', '))}</textarea></div>
+            <div><label class="label">Secondary Keys (Optional Gate)</label><input class="input mono ed-s" value="${escHtml(r.secKeys.join(', '))}" placeholder="Leave empty unless gating NSFW/broad words" /></div>
+            <div class="grid-3">
+              <div><label class="label">Order</label><input type="number" class="input ed-o" value="${r.entry.order ?? 100}" /></div>
+              <div><label class="label">Sticky</label><input type="number" class="input ed-st" value="${r.entry.sticky ?? 0}" /></div>
+              <div><label class="label">Delay</label><input type="number" class="input ed-dl" value="${r.entry.delay ?? 0}" /></div>
+            </div>
+            <div class="checks">
+              <label><input type="checkbox" class="ed-con" ${r.entry.constant ? 'checked' : ''} /> Constant</label>
+              <label><input type="checkbox" class="ed-sel" ${r.entry.selective ? 'checked' : ''} /> Selective</label>
+              <label><input type="checkbox" class="ed-ww" ${r.entry.matchWholeWords ? 'checked' : ''} /> Whole Words</label>
+              <label><input type="checkbox" class="ed-pr" ${r.entry.preventRecursion ? 'checked' : ''} /> Prevent Rec</label>
+              <label><input type="checkbox" class="ed-er" ${r.entry.excludeRecursion ? 'checked' : ''} /> Exclude Rec</label>
+            </div>
+            <div class="btn-row" style="margin-top:2px;"><button type="button" class="btn sm mint ed-save">💾 Apply & Re-Scan</button></div>
+          </div>
+        `;
+
+        const host = det.querySelector('.recs-container');
+        r.broadRecs.forEach(rec => {
+          const box = document.createElement('div'); box.className = 'rec-box';
+          const desc = rec.alreadyCoveredBy.length
+            ? `<span class="lang-id">Kata <strong>"${escHtml(rec.broadKey)}"</strong> sudah tercover oleh frasa (<code class="tag">${escHtml(rec.alreadyCoveredBy.slice(0,3).join(', '))}</code>). Hapus saja kata tunggalnya!</span><span class="lang-en"><strong>"${escHtml(rec.broadKey)}"</strong> is already covered by your specific phrases (<code class="tag">${escHtml(rec.alreadyCoveredBy.slice(0,3).join(', '))}</code>). Safest fix: remove it!</span>`
+            : `<span class="lang-id">Ganti <strong>"${escHtml(rec.broadKey)}"</strong> dengan frasa dari isi entry ini, atau kunci pakai Secondary Keys:</span><span class="lang-en">Replace <strong>"${escHtml(rec.broadKey)}"</strong> with a specific term from this entry, or gate with Secondary Keys:</span>`;
+          box.innerHTML = `<div class="rec-title">✨ Smart Fix for "${escHtml(rec.broadKey)}"</div><div class="rec-desc">${desc}</div><div class="rec-chips"></div>`;
+          const chips = box.querySelector('.rec-chips');
+
+          const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rec-chip rm'; rm.textContent = `✕ Remove "${rec.broadKey}"`;
+          rm.addEventListener('click', () => { setKeys(r.entry, getKeys(r.entry, false).filter(k => k.toLowerCase() !== rec.broadKey.toLowerCase()), false); runAudit(); runSim(); toast(`Removed "${rec.broadKey}"!`); });
+          chips.appendChild(rm);
+
+          [...rec.compounds, ...rec.replacements].slice(0, 4).forEach(sug => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-chip'; b.textContent = `⇄ Use "${sug}"`;
+            b.addEventListener('click', () => { const cur = getKeys(r.entry, false).filter(k => k.toLowerCase() !== rec.broadKey.toLowerCase()); if (!cur.some(x => x.toLowerCase() === sug.toLowerCase())) cur.push(sug); setKeys(r.entry, cur, false); runAudit(); runSim(); toast(`Replaced with "${sug}"!`); });
+            chips.appendChild(b);
+          });
+
+          if (rec.gateWords.length) {
+            const g = document.createElement('button'); g.type = 'button'; g.className = 'rec-chip gt'; g.textContent = `🔒 Gate w/ ${rec.gateWords.slice(0, 3).join(', ')}`;
+            g.addEventListener('click', () => { r.entry.selective = true; r.entry.selectiveLogic = 0; const s = getKeys(r.entry, true); rec.gateWords.forEach(gw => { if (!s.some(x => x.toLowerCase() === gw.toLowerCase())) s.push(gw); }); setKeys(r.entry, s, true); runAudit(); runSim(); toast(`Gated "${rec.broadKey}"!`); });
+            chips.appendChild(g);
+          }
+          host.appendChild(box);
+        });
+
+        if (r.lowKeySuggestions.length) {
+          const box = document.createElement('div'); box.className = 'rec-box';
+          box.innerHTML = `<div class="rec-title">💡 Suggested Keywords from Entry Text</div><div class="rec-chips"></div>`;
+          const chips = box.querySelector('.rec-chips');
+          r.lowKeySuggestions.slice(0, 6).forEach(sug => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-chip'; b.textContent = `+ ${sug}`;
+            b.addEventListener('click', () => { const cur = getKeys(r.entry, false); if (!cur.some(x => x.toLowerCase() === sug.toLowerCase())) cur.push(sug); setKeys(r.entry, cur, false); runAudit(); runSim(); toast(`Added "${sug}"!`); });
+            chips.appendChild(b);
+          });
+          host.appendChild(box);
+        }
+
+        det.querySelector('.ed-save').addEventListener('click', () => {
+          setKeys(r.entry, det.querySelector('.ed-k').value.split(',').map(s => s.trim()).filter(Boolean), false);
+          setKeys(r.entry, det.querySelector('.ed-s').value.split(',').map(s => s.trim()).filter(Boolean), true);
+          r.entry.order = Number(det.querySelector('.ed-o').value) || 0;
+          r.entry.sticky = Number(det.querySelector('.ed-st').value) || 0;
+          r.entry.delay = Number(det.querySelector('.ed-dl').value) || 0;
+          r.entry.constant = det.querySelector('.ed-con').checked;
+          r.entry.selective = det.querySelector('.ed-sel').checked;
+          r.entry.matchWholeWords = det.querySelector('.ed-ww').checked;
+          r.entry.preventRecursion = det.querySelector('.ed-pr').checked;
+          r.entry.excludeRecursion = det.querySelector('.ed-er').checked;
+          runAudit(); runSim(); toast('Saved & re-scanned!');
+        });
+        listEl.appendChild(det);
+      });
+    }
+
+    document.querySelectorAll('#filterBar .pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#filterBar .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); activeFilter = p.dataset.filter; runAudit();
+    }));
+
+    // =========================================================================
+    // RECURSION-AWARE LIVE CHAT SIMULATOR (SHOWS EXACT CHAIN SOURCE!)
+    // =========================================================================
+    function matchKeyAgainst(haystack, key, entry) {
+      if (isRegexKey(key)) { if (targetMode === 'lumi-plain') return false; const p = parseRegexKey(key); return p && !p.error && p.re.test(haystack); }
+      const cs = Boolean(entry.caseSensitive), ww = entry.matchWholeWords !== false;
+      const h = cs ? haystack : haystack.toLowerCase(), k = cs ? key : key.toLowerCase();
+      if (ww && !k.includes(' ')) { try { return new RegExp(`(?:^|\\W)${escRx(k)}(?:$|\\W)`).test(h); } catch { return h.includes(k); } }
+      return h.includes(k);
+    }
+
+    function runSim() {
+      const text = document.getElementById('simInput').value;
+      const turn = Number(document.getElementById('simTurn').value) || 1;
+      const recOn = document.getElementById('simRecToggle').checked;
+      const resBox = document.getElementById('simResults');
+      const tokEl = document.getElementById('simTokens');
+      resBox.innerHTML = '';
+      if (!entriesList.length || !text.trim()) { tokEl.textContent = '0 fired · ~0 tokens'; return; }
+
+      const fired = new Map(), blocked = [];
+
+      // Pass 1: Direct Chat Scan
+      entriesList.forEach(e => {
+        if (e.disable || e.enabled === false) return;
+        const title = e.comment || e.name || `Entry #${e.uid}`;
+        if (e.constant) { fired.set(e, { entry: e, title, via: 'constant', key: 'Always On', source: 'Constant' }); return; }
+        const hitKey = getKeys(e, false).find(k => matchKeyAgainst(text, k, e));
+        if (!hitKey) return;
+        if (e.delay && turn < Number(e.delay)) { blocked.push({ title, reason: `Delay (${turn}/${e.delay})` }); return; }
+        const sec = getKeys(e, true);
+        if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(text, sk, e))) {
+          blocked.push({ title, reason: `Matched "${hitKey}" · gated by Secondary Keys` }); return;
+        }
+        fired.set(e, { entry: e, title, via: 'chat', key: hitKey, source: 'Your chat message' });
+      });
+
+      // Pass 2: Recursion Scan (tracks EXACTLY which entry triggered it!)
+      let recCount = 0;
+      if (recOn) {
+        const directSources = [...fired.values()].filter(f => !f.entry.preventRecursion && (f.entry.content || '').trim());
+        entriesList.forEach(e => {
+          if (fired.has(e) || e.disable || e.enabled === false || e.excludeRecursion || e.constant) return;
+          const title = e.comment || e.name || `Entry #${e.uid}`;
+          for (const src of directSources) {
+            const hitKey = getKeys(e, false).find(k => matchKeyAgainst(src.entry.content, k, e));
+            if (hitKey) {
+              if (e.delay && turn < Number(e.delay)) break;
+              const sec = getKeys(e, true);
+              if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(text + '\n' + src.entry.content, sk, e))) break;
+              fired.set(e, { entry: e, title, via: 'recursion', key: hitKey, source: `Chained from "${src.title}"` });
+              recCount++;
+              break;
+            }
+          }
+        });
+      }
+
+      let tokens = 0;
+      [...fired.values()].sort((a, b) => (b.entry.order ?? 0) - (a.entry.order ?? 0)).forEach(f => {
+        tokens += Math.ceil((f.entry.content || '').length / 4);
+        const card = document.createElement('div');
+        card.className = 'sim-card ' + (f.via === 'recursion' ? 'rec' : 'direct');
+        card.innerHTML = `
+          <div class="sim-main">
+            <div class="sim-title">${f.via === 'recursion' ? '🔗 ' : (f.via === 'constant' ? '★ ' : '✓ ')}${escHtml(f.title)}</div>
+            <div class="sim-sub">${escHtml(f.source)}</div>
+          </div>
+          <code class="tag">${escHtml(f.key)}</code>
+        `;
+        resBox.appendChild(card);
+      });
+
+      blocked.forEach(b => {
+        const card = document.createElement('div'); card.className = 'sim-card blocked';
+        card.innerHTML = `<div class="sim-main"><div class="sim-title">🔒 ${escHtml(b.title)}</div><div class="sim-sub">${escHtml(b.reason)}</div></div>`;
+        resBox.appendChild(card);
+      });
+
+      if (recCount >= 4) {
+        const warn = document.createElement('div'); warn.className = 'sim-warn-banner';
+        warn.innerHTML = `<strong>⚠ Recursion Blowout (${recCount} chained entries!):</strong> Your direct entries' text mentions keywords from ${recCount} other entries. Turn ON <strong>Prevent Recursion</strong> on broad/location entries or disable Recursive Scanning in Lumiverse to save tokens.`;
+        resBox.prepend(warn);
+      }
+
+      tokEl.textContent = `${fired.size} fired · ~${tokens} tokens`;
+    }
+    document.getElementById('simInput').addEventListener('input', runSim);
+    document.getElementById('simTurn').addEventListener('input', runSim);
+    document.getElementById('simRecToggle').addEventListener('change', runSim);
+
+    // 1-Click Tools & Export
+    document.getElementById('fixWW').addEventListener('click', () => { entriesList.forEach(e => { e.matchWholeWords = true; e.caseSensitive = false; }); runAudit(); runSim(); toast('Match Whole Words = ON!'); });
+    document.getElementById('fixDupes').addEventListener('click', () => {
+      let n = 0; entriesList.forEach(e => { const seen = new Set(), out = []; getKeys(e, false).forEach(k => { const norm = k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase().trim(); if (seen.has(norm)) { n++; return; } seen.add(norm); out.push(k); }); setKeys(e, out, false); });
+      runAudit(); runSim(); toast(`Removed ${n} duplicates!`);
+    });
+    document.getElementById('toPlain').addEventListener('click', () => {
+      entriesList.forEach(e => {
+        const out = [], seen = new Set();
+        getKeys(e, false).forEach(k => {
+          let items = [k];
+          if (isRegexKey(k)) { let inner = k.replace(/^\//, '').replace(/\/[gimsuy]*$/, '').replace(/\\b/g, '').replace(/\\s\??/g, ' '); const alt = inner.match(/^\(\?:([^()]+)\)$/); items = alt ? alt[1].split('|') : [inner.replace(/\(\?:[^)]+\)\??/g, '').replace(/\[[^\]]+\]/g, '').replace(/[\\^$*+?()|]/g, '').trim()]; }
+          items.forEach(x => { const c = x.trim(); if (c && !seen.has(c.toLowerCase())) { seen.add(c.toLowerCase()); out.push(c); } });
+        });
+        setKeys(e, out, false); e.matchWholeWords = true;
+      });
+      targetMode = 'lumi-plain'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'lumi-plain'));
+      runAudit(); runSim(); toast('Converted to plain words!');
+    });
+    document.getElementById('toSmartRegex').addEventListener('click', () => {
+      entriesList.forEach(e => {
+        const keys = getKeys(e, false), exRx = keys.filter(isRegexKey), pl = keys.filter(k => !isRegexKey(k));
+        if (!pl.length) return;
+        const clusters = [];
+        [...pl].sort((a, b) => a.length - b.length).forEach(w => {
+          let ok = false; for (const cl of clusters) { const c = commonPrefixLen(stripAccents(cl[0]), stripAccents(w)); if (c >= 4 || (c === cl[0].length && cl[0].length >= 3)) { cl.push(w); ok = true; break; } }
+          if (!ok) clusters.push([w]);
+        });
+        setKeys(e, [...exRx, ...clusters.map(cl => smartBuildRegex(cl, { compress: true, boundary: true, icase: true }))], false);
+      });
+      targetMode = 'st'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'st'));
+      runAudit(); runSim(); toast('Smart-compressed to ST Regex!');
+    });
+    document.getElementById('fixNsfw').addEventListener('click', () => {
+      const sec = ['cock','dick','pussy','cunt','cum','orgasm','thrust','fuck','moan','nipple']; let c = 0;
+      entriesList.forEach(e => {
+        if (e.constant) return;
+        if (NSFW_RE.test(e.comment || e.name || '') || NSFW_RE.test(getKeys(e, false).join(' '))) {
+          e.selective = true; e.selectiveLogic = 0; if (!getKeys(e, true).length) setKeys(e, [...sec], true); if (!e.sticky || e.sticky < 5) e.sticky = 5; e.preventRecursion = true; e.excludeRecursion = true; c++;
+        }
+      });
+      runAudit(); runSim(); toast(c ? `Hardened ${c} NSFW entries!` : 'No NSFW entries found.');
+    });
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      if (!rawLorebookObj) return;
+      const blob = new Blob([JSON.stringify(rawLorebookObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = currentFileName.replace(/\.json$/i, '') + '-audited.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast('Exported JSON!');
+    });
+    document.getElementById('copyJsonBtn').addEventListener('click', () => { if (rawLorebookObj) navigator.clipboard.writeText(JSON.stringify(rawLorebookObj, null, 2)).then(() => toast('Copied JSON!')); });
+
+    // Smart Regex Lab
+    const bWords = document.getElementById('bWords'), bBlock = document.getElementById('bBlock'), bOutput = document.getElementById('bOutput'), bJsonOut = document.getElementById('bJsonOut');
+    const activeSuffixes = new Set(), builderOpts = { compress: true, boundary: true, icase: true, accents: false };
+    function updateBuilder() {
+      const out = smartBuildRegex(bWords.value.split(',').map(s => s.trim()).filter(Boolean), { ...builderOpts, extraSuffixes: [...activeSuffixes], blockList: bBlock.value.split(',').map(s => s.trim()).filter(Boolean) }) || '/\\bword\\b/i';
+      bOutput.textContent = out; bJsonOut.textContent = 'JSON: ' + JSON.stringify(out);
+    }
+    document.querySelectorAll('#suffixPills .pill').forEach(p => p.addEventListener('click', () => { p.classList.toggle('active'); const s = p.dataset.suf; activeSuffixes.has(s) ? activeSuffixes.delete(s) : activeSuffixes.add(s); updateBuilder(); }));
+    document.querySelectorAll('#builderOpts .pill').forEach(p => p.addEventListener('click', () => { p.classList.toggle('active'); builderOpts[p.dataset.opt] = p.classList.contains('active'); updateBuilder(); }));
+    bWords.addEventListener('input', updateBuilder); bBlock.addEventListener('input', updateBuilder); updateBuilder();
+    document.getElementById('bCopyBtn').addEventListener('click', () => navigator.clipboard.writeText(bOutput.textContent).then(() => toast('Copied regex!')));
+    document.getElementById('bCopyJsonBtn').addEventListener('click', () => navigator.clipboard.writeText(JSON.stringify(bOutput.textContent)).then(() => toast('Copied JSON!')));
+    document.getElementById('bSendTestBtn').addEventListener('click', () => { document.getElementById('rxPattern').value = bOutput.textContent; updateTester(); document.getElementById('rxPattern').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+    const rxPattern = document.getElementById('rxPattern'), rxSample = document.getElementById('rxSample'), rxStatus = document.getElementById('rxStatus'), rxPreview = document.getElementById('rxPreview');
+    function updateTester() {
+      const p = parseRegexKey(rxPattern.value.trim()), txt = rxSample.value;
+      if (!p || p.error) { rxStatus.style.color = 'var(--cherry)'; rxStatus.textContent = `✕ Invalid Regex: ${p ? p.error : 'Wrap in /.../i'}`; rxPreview.textContent = txt; return; }
+      const matches = [...txt.matchAll(new RegExp(p.pattern, p.flags.includes('g') ? p.flags : p.flags + 'g'))];
+      rxStatus.style.color = matches.length ? 'var(--mint)' : 'var(--amber)';
+      rxStatus.textContent = matches.length ? `✓ Matched ${matches.length} time(s)` : '⚠ Valid pattern, 0 matches';
+      let html = '', idx = 0; matches.forEach(m => { if (!m[0].length) return; html += escHtml(txt.slice(idx, m.index)) + `<mark class="hl">${escHtml(m[0])}</mark>`; idx = m.index + m[0].length; });
+      rxPreview.innerHTML = html + escHtml(txt.slice(idx));
+    }
+    rxPattern.addEventListener('input', updateTester); rxSample.addEventListener('input', updateTester); updateTester();
+
+    const RX_LIB = [
+      { tId: '1. Kata Persis', tEn: '1. Exact Whole Word', pat: '/\\bLancer\\b/i', ex: 'Lancer threw his spear while a freelancer watched.', dId: '<code class="tag">\\b</code> = batas kata (menolak "freelancer"). <code class="tag">/i</code> = abaikan kapital.', dEn: '<code class="tag">\\b</code> = word boundary (blocks "freelancer"). <code class="tag">/i</code> = ignore case.' },
+      { tId: '2. Variasi Akhiran', tEn: '2. Plurals & Verb Endings', pat: '/\\bRayshift(?:s|ed|ing)?\\b/i', ex: 'We Rayshift now, rayshifted earlier, and hate rayshifting.', dId: '<code class="tag">(?:s|ed|ing)?</code> = akhiran opsional. 4 kata diringkas jadi 1 slot!', dEn: '<code class="tag">(?:s|ed|ing)?</code> = optional endings. Bundles 4 forms into 1 slot.' },
+      { tId: '3. Aksen & Ejaan', tEn: '3. Accents & Diacritics', pat: '/\\bSc[aá]thach\\b/i', ex: 'Scathach and Scáthach both trigger this entry.', dId: '<code class="tag">[aá]</code> = terima huruf biasa atau beraksen.', dEn: '<code class="tag">[aá]</code> = matches plain or accented vowels cleanly.' },
+      { tId: '4. Sinonim 1 Slot', tEn: '4. Synonyms (Alternation)', pat: '/\\b(?:angry|furious|pissed|enraged)\\b/i', ex: 'He looked furious and pissed, barely hiding how angry he was.', dId: '<code class="tag">|</code> artinya ATAU. Hemat slot keyword.', dEn: '<code class="tag">|</code> means OR. Combines synonyms into a single slot.' },
+      { tId: '5. Spasi / Strip Opsional', tEn: '5. Optional Space or Hyphen', pat: '/\\bex[- ]?girlfriend\\b/i', ex: 'My ex-girlfriend, ex girlfriend, and exgirlfriend all showed up.', dId: '<code class="tag">[- ]?</code> = cocok pakai strip, spasi, atau digabung.', dEn: '<code class="tag">[- ]?</code> = matches hyphenated, spaced, or joined forms.' },
+      { tId: '6. Anti Salah Tangkap (NSFW)', tEn: '6. Negative Lookahead (NSFW Safe)', pat: '/\\bcum(?!ulative|bersome|ber)/i', ex: 'Cucumber is cumbersome, cumulative stats — vs explicit cum.', dId: '<code class="tag">(?!...)</code> = tolak jika diikuti huruf tertentu.', dEn: '<code class="tag">(?!...)</code> = blocks false positives like "cucumber".' }
+    ];
+    const rxExBox = document.getElementById('rxExamples');
+    RX_LIB.forEach(item => {
+      const c = document.createElement('div'); c.className = 'rx-card';
+      c.innerHTML = `<div class="rx-head"><div><strong class="lang-id">${item.tId}</strong><strong class="lang-en" style="display:block;">${item.tEn}</strong></div><div style="display:flex;gap:5px;"><button type="button" class="btn sm try-btn">▶ Try</button><button type="button" class="btn sm cp-btn">📋</button></div></div><div class="code-out" style="margin:7px 0;padding:8px 10px;"><span>${escHtml(item.pat)}</span></div><div class="lang-id" style="font-size:12px;">${item.dId}</div><div class="lang-en" style="font-size:12px;">${item.dEn}</div>`;
+      c.querySelector('.try-btn').addEventListener('click', () => { rxPattern.value = item.pat; rxSample.value = item.ex; updateTester(); rxPattern.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      c.querySelector('.cp-btn').addEventListener('click', () => navigator.clipboard.writeText(item.pat).then(() => toast('Copied ' + item.pat)));
+      rxExBox.appendChild(c);
+    });
+
+    // Stamp Card QA
+    const qaItems = document.querySelectorAll('#qaList .qa-item'), stampRow = document.getElementById('stampRow');
+    const savedQa = JSON.parse(localStorage.getItem('lb_c2_qa') || '{}');
+    qaItems.forEach(() => { const d = document.createElement('div'); d.className = 'stamp-dot'; d.textContent = '★'; stampRow.appendChild(d); });
+    const dots = document.querySelectorAll('.stamp-dot');
+    const updateQa = () => { let d = 0; qaItems.forEach(i => { if (i.classList.contains('done')) d++; }); document.getElementById('qaCount').textContent = `${d}/${qaItems.length}`; dots.forEach((x, idx) => x.classList.toggle('lit', idx < d)); };
+    qaItems.forEach(i => { if (savedQa[i.dataset.id]) i.classList.add('done'); i.addEventListener('click', () => { i.classList.toggle('done'); savedQa[i.dataset.id] = i.classList.contains('done'); localStorage.setItem('lb_c2_qa', JSON.stringify(savedQa)); updateQa(); }); });
+    document.getElementById('resetQaBtn').addEventListener('click', () => { qaItems.forEach(i => { i.classList.remove('done'); delete savedQa[i.dataset.id]; }); localStorage.setItem('lb_c2_qa', JSON.stringify(savedQa)); updateQa(); });
+    updateQa();
+  </script>
+</body>
+</html>
