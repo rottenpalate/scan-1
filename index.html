@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Lorebook. · Lumiverse & SillyTavern Studio</title>
+  <title>Lorebook. · Lumiverse, SillyTavern & Janitor AI Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -133,7 +133,7 @@
     .brand .dot-tag {
       font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--cherry);
       background: var(--cherry-soft);
       padding: 2px 7px;
@@ -181,7 +181,7 @@
     .view.active { display: block; }
     @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Boutique Café Hero (Airy Cream + Delicate Line-Art Cup & Cherry) */
+    /* Boutique Café Hero */
     .cafe-hero {
       display: flex;
       align-items: center;
@@ -209,7 +209,7 @@
     .cafe-hero p { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; max-width: 280px; }
     .hero-art { width: 96px; height: 96px; flex-shrink: 0; }
 
-    /* Signature 3-Column Cobalt Action Tile (Soul Thai / Monii exact vibe) */
+    /* Signature 3-Column Cobalt Action Tile */
     .cobalt-bar {
       background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-2) 100%);
       color: #fff;
@@ -252,12 +252,13 @@
       background: var(--cobalt);
       color: #fff;
       border-radius: var(--r-lg);
-      padding: 8px 12px;
+      padding: 8px 11px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 11.5px;
       font-weight: 600;
       box-shadow: 0 6px 18px rgba(22, 93, 179, 0.16);
@@ -277,11 +278,27 @@
       font-family: var(--sans);
       font-size: 10px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 7.5px;
       border-radius: 999px;
       cursor: pointer;
     }
     .mode-btn.active { background: #fff; color: var(--cobalt-2); }
+
+    /* JAI Mode Quick Banner */
+    .jai-banner {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed var(--cobalt);
+      border-radius: var(--r-lg);
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .jai-banner strong { color: var(--cobalt); }
+    [data-theme="dark"] .jai-banner strong { color: #8AC4FF; }
+    .jai-banner.show { display: block; }
 
     /* Crisp Boutique Cards */
     .card {
@@ -451,7 +468,7 @@
     [data-theme="dark"] .badge.info { color: #8AC4FF; }
 
     /* =====================================================================
-       SLEEK SIMULATOR HITS (SHOWS EXACT RECURSION CHAIN SOURCE!)
+       SLEEK SIMULATOR HITS
        ===================================================================== */
     .sim-controls {
       display: flex;
@@ -461,7 +478,7 @@
       gap: 8px;
       margin-top: 9px;
     }
-    .sim-left { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+    .sim-left { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--ink-2); font-weight: 600; flex-wrap: wrap; }
     .sim-left label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 
     .sim-card {
@@ -496,6 +513,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .sim-tags { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .sim-warn-banner {
       margin-top: 9px;
       padding: 9px 11px;
@@ -563,9 +581,10 @@
     .rx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
     /* Guide & Stamp Card */
-    .tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 420px; }
     .tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .tbl th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+    .tbl th { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
     .tier { display: flex; gap: 10px; background: var(--surface-2); border-radius: var(--r-md); padding: 10px 12px; border-left: 3.5px solid var(--cobalt); margin-top: 8px; }
     .tier.t1 { border-left-color: var(--mint); }
     .tier.t3 { border-left-color: var(--amber); }
@@ -607,7 +626,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Sleek Cobalt Pill Bottom Nav (Monii style) */
+    /* Sleek Cobalt Pill Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 14px;
@@ -657,7 +676,7 @@
     <header class="topbar">
       <div class="brand">
         <strong>Lorebook<em>.</em></strong>
-        <span class="dot-tag">LUMI · ST</span>
+        <span class="dot-tag">LUMI · ST · JAI</span>
       </div>
       <div class="top-ctrl">
         <div class="seg" role="group" aria-label="Language">
@@ -670,7 +689,7 @@
     </header>
 
     <!-- ============================================================ -->
-    <!-- VIEW 1: SCANNER, SMART FIXES & RECURSION-AWARE SIMULATOR     -->
+    <!-- VIEW 1: SCANNER, SMART FIXES & SIMULATOR                     -->
     <!-- ============================================================ -->
     <main class="view active" id="view-audit">
       <section class="cafe-hero">
@@ -680,21 +699,19 @@
             <span class="lang-id">Rapikan Lorebook-mu</span>
             <span class="lang-en">Brew a Cleaner Lorebook</span>
           </h1>
-          <p class="lang-id">Import JSON, dapatkan saran perbaikan keyword otomatis, cek rantai Recursion, lalu export.</p>
-          <p class="lang-en">Import JSON, get smart entry-based keyword fixes, inspect recursion chains, and export.</p>
+          <p class="lang-id">Import JSON, dapatkan saran perbaikan keyword otomatis, cek Recursion atau setting Janitor AI, lalu export.</p>
+          <p class="lang-en">Import JSON, get smart entry-based keyword fixes, inspect Recursion or Janitor AI rules, and export.</p>
         </div>
-        <!-- Delicate Hand-Drawn Iced Milk Cup & Cherry Stamp (Monii vibe) -->
+        <!-- Delicate Hand-Drawn Iced Milk Cup & Cherry Stamp -->
         <svg class="hero-art" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M55 18L59 8L68 8" stroke="#165DB3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M36 28H74L70 84C69.6 88 66.5 91 62.5 91H47.5C43.5 91 40.4 88 40 84L36 28Z" fill="#FFFFFF" stroke="#165DB3" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M33 28C33 24.5 35.5 22 39 22H71C74.5 22 77 24.5 77 28H33Z" fill="#EAF2FB" stroke="#165DB3" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M38 47H72M39 69H71" stroke="#165DB3" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
           <text x="44" y="61" fill="#165DB3" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">LORE</text>
-          <!-- Cute red cherry/apple stamp -->
           <circle cx="28" cy="74" r="12" fill="#FDF0EE" stroke="#D14D41" stroke-width="2.2"/>
           <path d="M28 62C29 57 32 55 35 56" stroke="#D14D41" stroke-width="2" stroke-linecap="round"/>
           <text x="23" y="78" fill="#D14D41" font-family="Outfit, sans-serif" font-size="11" font-weight="700">✓</text>
-          <!-- Tiny sparkles -->
           <path d="M88 30L90 25L92 30L97 32L92 34L90 39L88 34L83 32L88 30Z" fill="#D14D41"/>
           <circle cx="86" cy="52" r="2.2" fill="#165DB3"/>
         </svg>
@@ -705,7 +722,7 @@
         <button type="button" class="cobalt-btn" id="importTriggerBtn">
           <svg viewBox="0 0 36 36" fill="none"><rect x="6" y="10" width="24" height="19" rx="4.5" stroke="#fff" stroke-width="2"/><path d="M18 22V13.5M18 13.5L14.5 17M18 13.5L21.5 17" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Import JSON</span>
-          <small>Lumi / ST</small>
+          <small>Lumi / ST / JAI</small>
         </button>
         <button type="button" class="cobalt-btn" id="loadSampleBtn">
           <svg viewBox="0 0 36 36" fill="none"><rect x="8" y="9" width="20" height="19" rx="4.5" stroke="#fff" stroke-width="2"/><path d="M13 15.5H23M13 20.5H19" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="23.5" cy="21" r="2" fill="#fff"/></svg>
@@ -721,12 +738,19 @@
 
       <!-- Slim Cobalt Strip -->
       <div class="strip">
-        <span id="fileMeta" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Target Engine</span>
+        <span id="fileMeta" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px;">Target Engine</span>
         <div class="mode-pills">
           <button type="button" class="mode-btn active" data-mode="lumi-plain">Lumi Plain</button>
           <button type="button" class="mode-btn" data-mode="lumi-regex">Lumi Rx</button>
           <button type="button" class="mode-btn" data-mode="st">ST</button>
+          <button type="button" class="mode-btn" data-mode="jai">JAI</button>
         </div>
+      </div>
+
+      <!-- JAI Mode Context Tip -->
+      <div class="jai-banner" id="jaiBanner">
+        <span class="lang-id"><strong>Mode Janitor AI aktif:</strong> Cek keyword plain-word (tanpa regex), tanpa Sticky/Recursion, cek <strong>Message Depth</strong> (1 = user saja, 3–5 = default), <strong>Min Messages</strong>, <strong>Inclusion Groups</strong>, & pakai tombol <strong>Copy JAI []</strong> untuk langsung paste ke editor <code class="tag">&lt;&gt;</code> JAI.</span>
+        <span class="lang-en"><strong>Janitor AI Mode active:</strong> Audits plain-word keys (no regex), skips Sticky/Recursion, checks <strong>Message Depth</strong> (1 = user-only, 3–5 = default), <strong>Min Messages</strong>, <strong>Inclusion Groups</strong>, & use <strong>Copy JAI []</strong> to paste straight into JAI's <code class="tag">&lt;&gt;</code> JSON editor.</span>
       </div>
 
       <!-- Loaded Workspace -->
@@ -738,7 +762,6 @@
               <span class="eyebrow">LOREBOOK HEALTH</span>
               <div class="score-num" id="scoreNum">100%</div>
             </div>
-            <!-- Cute twin mascot doodle -->
             <svg width="82" height="50" viewBox="0 0 92 56" fill="none">
               <circle cx="30" cy="34" r="13" fill="#EAF2FB" stroke="#165DB3" stroke-width="2"/>
               <circle cx="58" cy="34" r="13" fill="#EAF2FB" stroke="#165DB3" stroke-width="2"/>
@@ -766,32 +789,34 @@
               <button type="button" class="btn sm" id="toPlain">Aa → Plain</button>
               <button type="button" class="btn sm" id="toSmartRegex">/b/ → Regex</button>
               <button type="button" class="btn sm" id="fixNsfw">🔒 NSFW</button>
+              <button type="button" class="btn sm" id="fixJai">⚡ JAI Ready</button>
             </div>
             <div class="btn-row">
               <button type="button" class="btn primary" id="exportBtn">⬇ Export JSON</button>
               <button type="button" class="btn" id="copyJsonBtn">📋 Copy JSON</button>
+              <button type="button" class="btn" id="copyJaiBtn">📋 Copy JAI []</button>
             </div>
           </div>
 
           <div id="collisionBox" style="display:none;margin-top:12px;padding:10px 12px;border-radius:var(--r-md);background:var(--cobalt-soft);color:var(--cobalt);font-size:12px;"></div>
         </section>
 
-        <!-- Live Chat Trigger Simulator (with Recursion Toggle & Chain Source!) -->
+        <!-- Live Chat Trigger Simulator -->
         <section class="card">
           <span class="eyebrow">LIVE CHAT SIMULATOR</span>
           <h2>
             <span class="lang-id">Simulasi Pesan RP</span>
             <span class="lang-en">Simulate Chat Triggers</span>
           </h2>
-          <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Lihat entry mana yang nyala langsung dari chat, mana yang ketarik <strong>Recursion</strong> (dan siapa pemicunya!), atau ketahan Selective/Delay.</p>
-          <p class="lang-en" style="color:var(--ink-2);font-size:12px;">See which entries fire directly from chat, which chain via <strong>Recursion</strong> (and exactly which entry pulled them in), or get gated by Selective/Delay.</p>
+          <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Lihat entry yang nyala langsung dari chat, rantai <strong>Recursion</strong>, pemenang <strong>Inclusion Group</strong>, atau yang ketahan Selective / Min Messages.</p>
+          <p class="lang-en" style="color:var(--ink-2);font-size:12px;">See entries firing directly from chat, <strong>Recursion</strong> chains, <strong>Inclusion Group</strong> winners, or entries gated by Selective / Min Messages.</p>
 
           <textarea id="simInput" class="textarea" style="margin-top:8px;" placeholder="e.g. A body discovery announcement echoed on the gymnasium..."></textarea>
 
           <div class="sim-controls">
             <div class="sim-left">
-              <label>Turn #: <input type="number" id="simTurn" class="input" value="1" min="1" style="width:54px;padding:3px 7px;font-size:11.5px;" /></label>
-              <label><input type="checkbox" id="simRecToggle" checked /> Recursive Scan</label>
+              <label><span id="simTurnLabel">Turn #</span>: <input type="number" id="simTurn" class="input" value="1" min="1" style="width:54px;padding:3px 7px;font-size:11.5px;" /></label>
+              <label><input type="checkbox" id="simRecToggle" checked /> Recursive Scan <span id="simRecHint" style="font-size:10px;opacity:0.75;"></span></label>
             </div>
             <span id="simTokens" style="font-size:11.5px;font-weight:700;color:var(--cobalt);">0 fired · ~0 tokens</span>
           </div>
@@ -823,8 +848,8 @@
           <span class="lang-id">Pembuat Regex Pintar</span>
           <span class="lang-en">Smart Stem-Compressing Builder</span>
         </h2>
-        <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Ketik variasi kata dipisah koma (misal <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Otomatis diringkas jadi 1 regex rapi.</p>
-        <p class="lang-en" style="font-size:12.5px;">Type word variations separated by commas (e.g. <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Auto-factors stems, accents & hyphens.</p>
+        <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Ketik variasi kata dipisah koma (misal <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Otomatis diringkas jadi 1 regex rapi untuk ST / Lumi Rx.</p>
+        <p class="lang-en" style="font-size:12.5px;">Type word variations separated by commas (e.g. <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Auto-factors stems, accents & hyphens for ST / Lumi Rx.</p>
 
         <div style="margin-top:11px;">
           <label class="label" for="bWords">Words / Variations (comma-separated)</label>
@@ -899,19 +924,21 @@
       <section class="card">
         <span class="eyebrow">01 · PLATFORM DIFFERENCES</span>
         <h2>
-          <span class="lang-id">Lumiverse vs SillyTavern</span>
-          <span class="lang-en">Lumiverse vs SillyTavern</span>
+          <span class="lang-id">SillyTavern vs Lumiverse vs Janitor AI</span>
+          <span class="lang-en">SillyTavern vs Lumiverse vs Janitor AI</span>
         </h2>
-        <table class="tbl">
-          <thead><tr><th>Feature</th><th>SillyTavern</th><th>Lumiverse</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Regex</strong></td><td>Auto-detected automatically.</td><td>Must check <strong>Use Regex</strong> ON (off by default).</td></tr>
-            <tr><td><strong>Plain Words</strong></td><td>Case-insensitive, Whole Words ON.</td><td>Turn <strong>Match Whole Words</strong> ON so short keys don't misfire.</td></tr>
-            <tr><td><strong>Constant</strong></td><td>Always injected; skips keys.</td><td>Same — Always On entries skip keyword matching.</td></tr>
-            <tr><td><strong>Recursion</strong></td><td>Triggered entry's text can fire other entries.</td><td>Same! Check <strong>Prevent Recursion</strong> to stop chain blowouts.</td></tr>
-            <tr><td><strong>Empty Secondary</strong></td><td>Selective ON + empty Secondary still fires on Primary Keys.</td><td>Same — only add Secondary Keys when gating NSFW/broad words.</td></tr>
-          </tbody>
-        </table>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Feature</th><th>SillyTavern</th><th>Lumiverse</th><th>Janitor AI</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Regex</strong></td><td>Auto-detected.</td><td>Must toggle <strong>Use Regex</strong> ON.</td><td>Plain words only (regex needs Advanced Script).</td></tr>
+              <tr><td><strong>Sticky / Depth</strong></td><td>Has Sticky + Scan Depth.</td><td>Has Sticky + Scan Depth.</td><td><strong>No Sticky</strong> (rerolls every turn). Use <strong>Message Depth</strong> (1 = user only, 3–5 = default).</td></tr>
+              <tr><td><strong>Recursion</strong></td><td>Supported (use Prevent Rec).</td><td>Supported (use Prevent Rec).</td><td>No native recursion.</td></tr>
+              <tr><td><strong>Groups</strong></td><td>Inclusion Groups + Weight.</td><td>Inclusion Groups.</td><td>Inclusion Groups + Weight (only 1 winner per group).</td></tr>
+              <tr><td><strong>JSON Import</strong></td><td><code class="tag">{ "entries": {} }</code></td><td><code class="tag">{ "entries": {} }</code></td><td>Paste array <code class="tag">[ ... ]</code> into <code class="tag">&lt;&gt;</code> JSON Editor.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="card">
@@ -933,11 +960,11 @@
           <span class="lang-en">Recommended Setup by Entry Type</span>
         </h2>
         <div class="recipes">
-          <div class="recipe"><div class="rt">🌍 World</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Aturan dasar dunia. Nyalakan <code class="tag">matchScenario</code>.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Core world rules. Enable <code class="tag">matchScenario</code>.</div><div><span class="rtag">Order 20–30</span><span class="rtag">Prevent Rec</span></div></div>
-          <div class="recipe"><div class="rt">📍 Location</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama tempat + benda khas. Hindari "walk/go".</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Place name + signature items. Avoid "walk/go".</div><div><span class="rtag">Order 85–110</span><span class="rtag">matchScenario</span></div></div>
+          <div class="recipe"><div class="rt">🌍 World</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Aturan dasar dunia. Di JAI: 1–3 kalimat singkat.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Core world rules. In JAI: keep to 1–3 concise sentences.</div><div><span class="rtag">Order 20–30</span><span class="rtag">Prevent Rec</span></div></div>
+          <div class="recipe"><div class="rt">📍 Location</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama tempat + benda khas. Di JAI bisa pakai Inclusion Group.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Place name + signature items. Group competing locations in JAI.</div><div><span class="rtag">Order 85–110</span><span class="rtag">Depth 3</span></div></div>
           <div class="recipe"><div class="rt">👤 NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama lengkap, panggilan, gelar/senjata.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Full name, nicknames, title, and weapon.</div><div><span class="rtag">Order 120–150</span><span class="rtag">10–16 Keys</span></div></div>
-          <div class="recipe"><div class="rt">🤫 Secret</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Petunjuk spesifik (bukan kata "secret").</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Topic-specific clues (never "secret").</div><div><span class="rtag">Order 170+</span><span class="rtag">Delay 12–25</span><span class="rtag">No Rec</span></div></div>
-          <div class="recipe" style="grid-column: 1 / -1;"><div class="rt">🔥 NSFW / Intimacy</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Wajib <strong>Selective: ON</strong> + Secondary eksplisit biar tidak bocor ke SFW.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Always pair <strong>Selective: ON</strong> with explicit Secondary Keys so it never leaks into SFW romance.</div><div><span class="rtag">Order 220+</span><span class="rtag">Selective ON</span><span class="rtag">Sticky 5</span><span class="rtag">No Rec</span></div></div>
+          <div class="recipe"><div class="rt">🤫 Secret</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Petunjuk spesifik (bukan kata "secret"). Pakai Delay / Min Messages.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Topic-specific clues (never "secret"). Use Delay / Min Messages.</div><div><span class="rtag">Order 170+</span><span class="rtag">Min Msg 12–25</span></div></div>
+          <div class="recipe" style="grid-column: 1 / -1;"><div class="rt">🔥 NSFW / Intimacy</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Wajib <strong>Selective: ON</strong> + Secondary eksplisit biar tidak bocor ke SFW. Di JAI pakai <strong>Depth 1–2</strong>; di ST/Lumi pakai <strong>Sticky 5</strong>.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Always pair <strong>Selective: ON</strong> with explicit Secondary Keys. Use <strong>Depth 1–2</strong> in JAI; <strong>Sticky 5 + No Rec</strong> in ST/Lumi.</div><div><span class="rtag">Order 220+</span><span class="rtag">Selective ON</span><span class="rtag">JAI Depth 1–2</span><span class="rtag">ST Sticky 5</span></div></div>
         </div>
       </section>
     </main>
@@ -963,12 +990,12 @@
       <section class="card">
         <div id="qaList">
           <div class="qa-item" data-id="q1"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id"><strong>Match Whole Words</strong> ON (atau semua regex pakai <code class="tag">\b...\b</code> + <code class="tag">/i</code>).</div><div class="lang-en"><strong>Match Whole Words</strong> is ON (or all regexes use <code class="tag">\b...\b</code> with <code class="tag">/i</code>).</div></div></div>
-          <div class="qa-item" data-id="q2"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Di Lumiverse: tombol <strong>Use Regex</strong> sesuai isi keyword (OFF untuk plain, ON untuk regex).</div><div class="lang-en">In Lumiverse: <strong>Use Regex</strong> matches your keys (OFF for plain words, ON for regex).</div></div></div>
+          <div class="qa-item" data-id="q2"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Format keyword cocok dengan engine: <strong>Plain</strong> untuk Lumi Plain & JAI, <strong>Regex</strong> untuk ST & Lumi Rx.</div><div class="lang-en">Keyword format matches target engine: <strong>Plain</strong> for Lumi Plain & JAI, <strong>Regex</strong> for ST & Lumi Rx.</div></div></div>
           <div class="qa-item" data-id="q3"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Tidak ada entry non-constant dengan <strong>Primary Keys kosong</strong> atau <code class="tag">Probability: 0%</code>.</div><div class="lang-en">No non-constant entries have <strong>empty Primary Keys</strong> or <code class="tag">Probability: 0%</code>.</div></div></div>
           <div class="qa-item" data-id="q4"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Tidak ada kata umum (<code class="tag">body, eyes, hands, bed, walk</code>) tanpa gerbang <strong>Secondary Keys</strong>.</div><div class="lang-en">No banned everyday words (<code class="tag">body, eyes, hands, bed, walk</code>) used without <strong>Secondary Keys</strong>.</div></div></div>
           <div class="qa-item" data-id="q5"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Nama <code class="tag">{{char}}</code> & <code class="tag">{{user}}</code> tidak dipakai jadi keyword.</div><div class="lang-en"><code class="tag">{{char}}</code> and <code class="tag">{{user}}</code> names are not used as keywords.</div></div></div>
-          <div class="qa-item" data-id="q6"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Entry <strong>NSFW</strong> punya <code class="tag">Selective: ON</code>, Secondary eksplisit, <code class="tag">Sticky: 5</code>, dan non-recursive.</div><div class="lang-en">All <strong>NSFW</strong> entries have <code class="tag">Selective: ON</code>, explicit secondaries, <code class="tag">Sticky: 5</code>, and non-recursive flags.</div></div></div>
-          <div class="qa-item" data-id="q7"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Cek rantai <strong>Recursion</strong> di Simulator — centang <code class="tag">Prevent Recursion</code> di entry panjang biar nggak boros token.</div><div class="lang-en">Check <strong>Recursion</strong> chains in Simulator — enable <code class="tag">Prevent Recursion</code> on long entries to stop token blowouts.</div></div></div>
+          <div class="qa-item" data-id="q6"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Entry <strong>NSFW</strong> punya <code class="tag">Selective: ON</code> + Secondary eksplisit (ST/Lumi: Sticky 5 & No Rec; JAI: Depth 1–2).</div><div class="lang-en">All <strong>NSFW</strong> entries have <code class="tag">Selective: ON</code> + explicit secondaries (ST/Lumi: Sticky 5 & No Rec; JAI: Depth 1–2).</div></div></div>
+          <div class="qa-item" data-id="q7"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Sudah dites di Simulator (cek rantai <strong>Recursion</strong> di ST/Lumi, atau <strong>Inclusion Groups & Depth</strong> di JAI).</div><div class="lang-en">Tested in Simulator (checked <strong>Recursion</strong> chains for ST/Lumi, or <strong>Inclusion Groups & Depth</strong> for JAI).</div></div></div>
         </div>
         <button type="button" class="btn sm" id="resetQaBtn" style="margin-top:6px;">↺ Reset Stamps</button>
       </section>
@@ -1004,7 +1031,7 @@
     const SECRET_RE = /\b(secret|hidden|spoiler|twist|reveal)\b/i;
     const WORLD_RE = /\b(world setting|ai instructions|system|global)\b/i;
 
-    const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2100); };
+    const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2200); };
     const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const stripAccents = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1012,6 +1039,9 @@
     const parseRegexKey = k => { const m = k.match(/^\/(.+)\/([gimsuy]*)$/); if (!m) return null; try { return { re: new RegExp(m[1], m[2]), pattern: m[1], flags: m[2] }; } catch (e) { return { error: e.message, pattern: m[1], flags: m[2] }; } };
     const getKeys = (e, sec = false) => { const v = sec ? (e.keysecondary ?? e.secondary_keys ?? []) : (e.key ?? e.keys ?? []); return Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : (typeof v === 'string' ? v.split(',').map(x => x.trim()).filter(Boolean) : []); };
     const setKeys = (e, arr, sec = false) => { if (sec) { if ('secondary_keys' in e && !('keysecondary' in e)) e.secondary_keys = arr; else e.keysecondary = arr; } else { if ('keys' in e && !('key' in e)) e.keys = arr; else e.key = arr; } };
+    const getMinMsgs = e => Number(e.minMessages ?? e.delay ?? 0);
+    const getGroup = e => String(e.group ?? e.inclusionGroup ?? '').trim();
+    const getProb = e => (e.probability === undefined || e.probability === null) ? 100 : Number(e.probability);
 
     // Smart Content-Based Suggestions
     function extractContentSuggestions(entry, existingKeys) {
@@ -1130,9 +1160,26 @@
     setTheme(localStorage.getItem('lb_c2_theme') || 'light');
     themeBtn.addEventListener('click', () => setTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
+    function syncModeUI() {
+      const isJai = targetMode === 'jai';
+      document.getElementById('jaiBanner').classList.toggle('show', isJai);
+      document.getElementById('simTurnLabel').textContent = isJai ? 'Msg #' : 'Turn #';
+      const recBox = document.getElementById('simRecToggle');
+      const recHint = document.getElementById('simRecHint');
+      if (isJai) {
+        recBox.checked = false;
+        recHint.textContent = '(off in JAI)';
+      } else {
+        recBox.checked = true;
+        recHint.textContent = '';
+      }
+    }
+
     document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
-      targetMode = btn.dataset.mode; if (entriesList.length) { runAudit(); runSim(); }
+      targetMode = btn.dataset.mode;
+      syncModeUI();
+      if (entriesList.length) { runAudit(); runSim(); }
     }));
 
     // Import / Sample / New Entry
@@ -1147,7 +1194,7 @@
         if (data?.entries && !Array.isArray(data.entries) && typeof data.entries === 'object') list = Object.values(data.entries);
         else if (Array.isArray(data?.entries)) list = data.entries;
         else if (Array.isArray(data)) list = data;
-        else throw new Error('Expected { "entries": {...} } or array.');
+        else throw new Error('Expected { "entries": {...} } or a JSON array [ ... ].');
         rawLorebookObj = data; entriesList = list; currentFileName = filename || 'lorebook.json';
         document.getElementById('fileMeta').textContent = `📂 ${currentFileName} (${entriesList.length})`;
         document.getElementById('workspace').style.display = 'block';
@@ -1162,10 +1209,10 @@
     document.getElementById('loadSampleBtn').addEventListener('click', () => {
       const sample = {
         entries: {
-          "0": { uid: 0, comment: "Body Discovery Announcement", key: ["body discovery", "body", "corpse", "dead body", "found a body"], keysecondary: [], content: "A ding-dong chime plays over the campus monitors whenever three students witness a murder victim. Monokuma broadcasts the announcement and opens the investigation phase.", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false },
-          "1": { uid: 1, comment: "Gymnasium (1F)", key: ["gymnasium", "gym", "stage", "podium"], keysecondary: [], content: "The main assembly hall where the Entrance Ceremony takes place and Monokuma delivers announcements.", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false },
-          "2": { uid: 2, comment: "Monokuma - Headmaster", key: ["Monokuma", "headmaster", "black and white bear"], keysecondary: [], content: "The sadistic robotic bear presiding over the killing game and enforcing campus rules.", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false },
-          "3": { uid: 3, comment: "Day One - Entrance Ceremony", key: ["entrance ceremony", "orientation"], keysecondary: [], content: "All students gather in the Gymnasium for their first meeting.", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, disable: false }
+          "0": { uid: 0, comment: "Body Discovery Announcement", key: ["body discovery", "body", "corpse", "dead body", "found a body"], keysecondary: [], content: "A ding-dong chime plays over the campus monitors whenever three students witness a murder victim. Monokuma broadcasts the announcement and opens the investigation phase.", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
+          "1": { uid: 1, comment: "Gymnasium (1F)", key: ["gymnasium", "gym", "stage", "podium"], keysecondary: [], content: "The main assembly hall where the Entrance Ceremony takes place and Monokuma delivers announcements.", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false },
+          "2": { uid: 2, comment: "Monokuma - Headmaster", key: ["Monokuma", "headmaster", "black and white bear"], keysecondary: [], content: "The sadistic robotic bear presiding over the killing game and enforcing campus rules.", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
+          "3": { uid: 3, comment: "Day One - Entrance Ceremony", key: ["entrance ceremony", "orientation", "gymnasium"], keysecondary: [], content: "All students gather in the Gymnasium for their first meeting.", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 80, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false }
         }
       };
       loadJSON(JSON.stringify(sample), 'sample_danganronpa.json');
@@ -1176,23 +1223,29 @@
     document.getElementById('newEntryBtn').addEventListener('click', () => {
       if (!rawLorebookObj) { rawLorebookObj = { entries: {} }; entriesList = []; currentFileName = 'new_lorebook.json'; document.getElementById('workspace').style.display = 'block'; }
       const nextUid = entriesList.length ? Math.max(...entriesList.map(e => Number(e.uid) || 0)) + 1 : 0;
-      const e = { uid: nextUid, comment: `New Entry #${nextUid}`, key: ["ExampleName"], keysecondary: [], content: "", constant: false, selective: false, selectiveLogic: 0, order: 100, position: 0, disable: false, excludeRecursion: false, preventRecursion: false, delayUntilRecursion: false, probability: 100, useProbability: true, depth: 4, matchWholeWords: true, caseSensitive: false, sticky: 0, cooldown: 0, delay: 0, matchScenario: false };
+      const e = { uid: nextUid, comment: `New Entry #${nextUid}`, key: ["ExampleName"], keysecondary: [], content: "", constant: false, selective: false, selectiveLogic: 0, order: 100, position: 0, disable: false, excludeRecursion: false, preventRecursion: false, delayUntilRecursion: false, probability: 100, useProbability: true, depth: targetMode === 'jai' ? 3 : 4, matchWholeWords: true, caseSensitive: false, sticky: 0, cooldown: 0, delay: 0, group: "", matchScenario: false };
       if (rawLorebookObj.entries && !Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries[String(nextUid)] = e;
       else if (Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries.push(e);
       else rawLorebookObj.push(e);
       entriesList.push(e); runAudit(); toast('Added new entry!');
     });
 
-    // Auditor Engine
+    // Auditor Engine (ST, Lumiverse & Janitor AI)
     function auditEntry(entry) {
       const errors = [], warns = [], broadRecs = [];
       const keys = getKeys(entry, false), secKeys = getKeys(entry, true);
       const title = entry.comment || entry.name || `Entry #${entry.uid ?? '?'}`;
       const isConst = Boolean(entry.constant), isSel = Boolean(entry.selective);
+      const isJai = targetMode === 'jai';
       const isNsfw = NSFW_RE.test(title) || NSFW_RE.test(keys.join(' ')) || NSFW_RE.test(secKeys.join(' '));
       const isSecret = SECRET_RE.test(title), isWorld = WORLD_RE.test(title);
+      const prob = getProb(entry);
+      const minMsgs = getMinMsgs(entry);
+      const depth = entry.depth !== undefined ? Number(entry.depth) : 3;
+      const tokens = Math.ceil((entry.content || '').length / 4);
+
       if (entry.disable || entry.enabled === false) warns.push('Entry is disabled.');
-      if (entry.useProbability && Number(entry.probability) === 0) errors.push('DEAD ENTRY: Probability is 0%.');
+      if ((entry.useProbability || isJai) && prob === 0) errors.push('DEAD ENTRY: Probability is 0%.');
       let lowKeySuggestions = [];
 
       if (!isConst) {
@@ -1208,6 +1261,7 @@
             else {
               if (!p.flags.includes('i')) warns.push(`Regex "${k}" missing /i flag.`);
               if (targetMode === 'lumi-plain') warns.push(`Regex "${k}" in Lumi Plain mode — won't fire unless Use Regex is ON.`);
+              if (isJai) warns.push(`Regex "${k}" in JAI mode — standard JAI Lorebooks use plain words (click "Aa → Plain" or use an Advanced Script).`);
               const norm = p.pattern.replace(/\\b/g, '').toLowerCase();
               if (seen.has(norm)) warns.push(`Duplicate/overlapping key: "${k}".`);
               seen.add(norm);
@@ -1226,21 +1280,37 @@
             if (k.includes('{{char}}') || k.includes('{{user}}')) errors.push(`Never put {{char}}/{{user}} macro in keywords.`);
           }
         });
-        if (targetMode === 'lumi-plain' && entry.matchWholeWords !== true) warns.push('Match Whole Words is OFF/null (recommended ON for Lumi Plain).');
+        if ((targetMode === 'lumi-plain' || isJai) && entry.matchWholeWords !== true) {
+          warns.push(`Match Whole Words is OFF/null (recommended ON for ${isJai ? 'Janitor AI' : 'Lumi Plain'}).`);
+        }
+        if (isJai && entry.caseSensitive === true) {
+          warns.push('JAI Case Sensitive is ON — entries will silently miss if user types different capitalization.');
+        }
+      }
+
+      // Janitor AI Specific Mechanics
+      if (isJai) {
+        if (entry.sticky && Number(entry.sticky) > 0) warns.push(`JAI ignores Sticky (${entry.sticky}) — entries reroll every turn. Use Message Depth instead.`);
+        if (depth > 6) warns.push(`High Message Depth (${depth}) — JAI recommends 3–5 (or 1 for user-only triggers) to avoid bot echo loops.`);
+        if (tokens > 160) warns.push(`Long entry (~${tokens} tokens) — JAI works best with concise 1–3 sentence entries.`);
       }
 
       if (isNsfw && !isConst) {
         if (!isSel || secKeys.length === 0) errors.push('NSFW LEAK RISK: Add explicit Secondary Keys with Selective ON.');
-        if (!entry.sticky || Number(entry.sticky) < 3) warns.push('NSFW Sticky low/0: Set Sticky to 5.');
-        if (!entry.preventRecursion || !entry.excludeRecursion) warns.push('NSFW Recursion: Enable Prevent & Exclude Recursion.');
+        if (isJai) {
+          if (depth > 2) warns.push(`JAI NSFW Tip: Set Message Depth to 1–2 (currently ${depth}) so bot replies don't loop triggers.`);
+        } else {
+          if (!entry.sticky || Number(entry.sticky) < 3) warns.push('NSFW Sticky low/0: Set Sticky to 5.');
+          if (!entry.preventRecursion || !entry.excludeRecursion) warns.push('NSFW Recursion: Enable Prevent & Exclude Recursion.');
+        }
       }
       if (isSecret && !isConst) {
-        if (!entry.delay || Number(entry.delay) < 5) warns.push('Secret has no Delay (recommended 12–25).');
-        if (!entry.preventRecursion || !entry.excludeRecursion) warns.push('Secret: Enable Prevent & Exclude Recursion.');
+        if (minMsgs < 5) warns.push(`Secret has no ${isJai ? 'Min Messages' : 'Delay'} (recommended 12–25).`);
+        if (!isJai && (!entry.preventRecursion || !entry.excludeRecursion)) warns.push('Secret: Enable Prevent & Exclude Recursion.');
         if (keys.some(k => k.toLowerCase() === 'secret')) warns.push('Avoid meta word "secret" as trigger.');
       }
-      if (isWorld && !entry.preventRecursion) warns.push('World Setting should have Prevent Recursion ON.');
-      return { entry, title, keys, secKeys, errors, warns, broadRecs, lowKeySuggestions, isNsfw, isConst };
+      if (isWorld && !isJai && !entry.preventRecursion) warns.push('World Setting should have Prevent Recursion ON.');
+      return { entry, title, keys, secKeys, errors, warns, broadRecs, lowKeySuggestions, isNsfw, isConst, tokens, prob, minMsgs, depth, group: getGroup(entry) };
     }
 
     function runAudit() {
@@ -1266,13 +1336,15 @@
       const colBox = document.getElementById('collisionBox');
       if (collisions.length) {
         colBox.style.display = 'block';
-        colBox.innerHTML = `<strong>⚠ ${collisions.length} Collisions:</strong><br>` + collisions.slice(0, 6).map(c => `• <code class="tag">${escHtml(c.key)}</code> → ${c.titles.map(escHtml).join(' & ')}`).join('<br>');
+        const jaiTip = targetMode === 'jai' ? `<div style="margin-top:5px;font-size:11px;opacity:0.85;">💡 JAI Tip: Put competing entries in the same <strong>Inclusion Group</strong> so only one fires per turn.</div>` : '';
+        colBox.innerHTML = `<strong>⚠ ${collisions.length} Collisions:</strong><br>` + collisions.slice(0, 6).map(c => `• <code class="tag">${escHtml(c.key)}</code> → ${c.titles.map(escHtml).join(' & ')}`).join('<br>') + jaiTip;
       } else colBox.style.display = 'none';
 
       const listEl = document.getElementById('entryList'); listEl.innerHTML = '';
       const filtered = results.filter(r => activeFilter === 'issues' ? (r.errors.length || r.warns.length) : activeFilter === 'nsfw' ? r.isNsfw : activeFilter === 'clean' ? (!r.errors.length && !r.warns.length) : true);
       if (!filtered.length) { listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--ink-2);font-size:12.5px;">No entries match this filter.</div>`; return; }
 
+      const isJai = targetMode === 'jai';
       filtered.forEach(r => {
         const det = document.createElement('details'); det.className = 'entry';
         if (r.broadRecs.length > 0) det.open = true;
@@ -1280,14 +1352,23 @@
         const issHtml = [
           ...r.errors.map(e => `<div class="issue err">✕ ${escHtml(e)}</div>`),
           ...r.warns.map(w => `<div class="issue warn">⚠ ${escHtml(w)}</div>`),
-          ...(!r.errors.length && !r.warns.length ? [`<div class="issue ok">✓ ${r.isConst ? 'Always On (Constant) — clean' : 'Clean for ' + targetMode}</div>`] : [])
+          ...(!r.errors.length && !r.warns.length ? [`<div class="issue ok">✓ ${r.isConst ? 'Always On (Constant) — clean' : 'Clean for ' + targetMode.toUpperCase()}</div>`] : [])
         ].join('');
+
+        const metaBits = [
+          r.isConst ? 'Always On' : `${r.keys.length} keys`,
+          `Order ${r.entry.order ?? 100}`,
+          isJai ? `Depth ${r.depth}` : (r.entry.preventRecursion ? 'No-Rec' : ''),
+          r.prob < 100 ? `${r.prob}%` : '',
+          r.group ? `Grp: ${r.group}` : '',
+          (!isJai && r.entry.sticky) ? `Sticky ${r.entry.sticky}` : ''
+        ].filter(Boolean).join(' · ');
 
         det.innerHTML = `
           <summary>
             <div>
               <div class="e-title">${escHtml(r.title)}</div>
-              <div class="e-meta">${r.isConst ? 'Always On' : r.keys.length + ' keys'} · Order ${r.entry.order ?? 100}${r.entry.preventRecursion ? ' · No-Rec' : ''}${r.entry.sticky ? ' · Sticky ' + r.entry.sticky : ''}</div>
+              <div class="e-meta">${escHtml(metaBits)}</div>
             </div>
             ${badge}
           </summary>
@@ -1298,13 +1379,19 @@
             <div><label class="label">Secondary Keys (Optional Gate)</label><input class="input mono ed-s" value="${escHtml(r.secKeys.join(', '))}" placeholder="Leave empty unless gating NSFW/broad words" /></div>
             <div class="grid-3">
               <div><label class="label">Order</label><input type="number" class="input ed-o" value="${r.entry.order ?? 100}" /></div>
-              <div><label class="label">Sticky</label><input type="number" class="input ed-st" value="${r.entry.sticky ?? 0}" /></div>
-              <div><label class="label">Delay</label><input type="number" class="input ed-dl" value="${r.entry.delay ?? 0}" /></div>
+              <div><label class="label">${isJai ? 'Min Msgs' : 'Delay'}</label><input type="number" class="input ed-dl" value="${r.minMsgs}" /></div>
+              <div><label class="label">Prob %</label><input type="number" class="input ed-pb" min="0" max="100" value="${r.prob}" /></div>
+            </div>
+            <div class="grid-3">
+              <div><label class="label">Depth</label><input type="number" class="input ed-dp" min="1" value="${r.depth}" /></div>
+              <div><label class="label">Sticky</label><input type="number" class="input ed-st" min="0" value="${r.entry.sticky ?? 0}" /></div>
+              <div><label class="label">Inc. Group</label><input class="input ed-grp" value="${escHtml(r.group)}" placeholder="e.g. tavern" /></div>
             </div>
             <div class="checks">
               <label><input type="checkbox" class="ed-con" ${r.entry.constant ? 'checked' : ''} /> Constant</label>
               <label><input type="checkbox" class="ed-sel" ${r.entry.selective ? 'checked' : ''} /> Selective</label>
               <label><input type="checkbox" class="ed-ww" ${r.entry.matchWholeWords ? 'checked' : ''} /> Whole Words</label>
+              <label><input type="checkbox" class="ed-cs" ${r.entry.caseSensitive ? 'checked' : ''} /> Case Sens.</label>
               <label><input type="checkbox" class="ed-pr" ${r.entry.preventRecursion ? 'checked' : ''} /> Prevent Rec</label>
               <label><input type="checkbox" class="ed-er" ${r.entry.excludeRecursion ? 'checked' : ''} /> Exclude Rec</label>
             </div>
@@ -1356,10 +1443,16 @@
           setKeys(r.entry, det.querySelector('.ed-s').value.split(',').map(s => s.trim()).filter(Boolean), true);
           r.entry.order = Number(det.querySelector('.ed-o').value) || 0;
           r.entry.sticky = Number(det.querySelector('.ed-st').value) || 0;
-          r.entry.delay = Number(det.querySelector('.ed-dl').value) || 0;
+          const dlVal = Number(det.querySelector('.ed-dl').value) || 0;
+          r.entry.delay = dlVal;
+          if ('minMessages' in r.entry || targetMode === 'jai') r.entry.minMessages = dlVal;
+          r.entry.probability = Math.max(0, Math.min(100, Number(det.querySelector('.ed-pb').value) || 0));
+          r.entry.depth = Math.max(1, Number(det.querySelector('.ed-dp').value) || 3);
+          r.entry.group = det.querySelector('.ed-grp').value.trim();
           r.entry.constant = det.querySelector('.ed-con').checked;
           r.entry.selective = det.querySelector('.ed-sel').checked;
           r.entry.matchWholeWords = det.querySelector('.ed-ww').checked;
+          r.entry.caseSensitive = det.querySelector('.ed-cs').checked;
           r.entry.preventRecursion = det.querySelector('.ed-pr').checked;
           r.entry.excludeRecursion = det.querySelector('.ed-er').checked;
           runAudit(); runSim(); toast('Saved & re-scanned!');
@@ -1373,10 +1466,10 @@
     }));
 
     // =========================================================================
-    // RECURSION-AWARE LIVE CHAT SIMULATOR (SHOWS EXACT CHAIN SOURCE!)
+    // RECURSION & INCLUSION-GROUP AWARE LIVE CHAT SIMULATOR
     // =========================================================================
     function matchKeyAgainst(haystack, key, entry) {
-      if (isRegexKey(key)) { if (targetMode === 'lumi-plain') return false; const p = parseRegexKey(key); return p && !p.error && p.re.test(haystack); }
+      if (isRegexKey(key)) { if (targetMode === 'lumi-plain' || targetMode === 'jai') return false; const p = parseRegexKey(key); return p && !p.error && p.re.test(haystack); }
       const cs = Boolean(entry.caseSensitive), ww = entry.matchWholeWords !== false;
       const h = cs ? haystack : haystack.toLowerCase(), k = cs ? key : key.toLowerCase();
       if (ww && !k.includes(' ')) { try { return new RegExp(`(?:^|\\W)${escRx(k)}(?:$|\\W)`).test(h); } catch { return h.includes(k); } }
@@ -1398,10 +1491,12 @@
       entriesList.forEach(e => {
         if (e.disable || e.enabled === false) return;
         const title = e.comment || e.name || `Entry #${e.uid}`;
+        if ((e.useProbability || targetMode === 'jai') && getProb(e) === 0) return;
         if (e.constant) { fired.set(e, { entry: e, title, via: 'constant', key: 'Always On', source: 'Constant' }); return; }
         const hitKey = getKeys(e, false).find(k => matchKeyAgainst(text, k, e));
         if (!hitKey) return;
-        if (e.delay && turn < Number(e.delay)) { blocked.push({ title, reason: `Delay (${turn}/${e.delay})` }); return; }
+        const minM = getMinMsgs(e);
+        if (minM && turn < minM) { blocked.push({ title, reason: `${targetMode === 'jai' ? 'Min Messages' : 'Delay'} (${turn}/${minM})` }); return; }
         const sec = getKeys(e, true);
         if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(text, sk, e))) {
           blocked.push({ title, reason: `Matched "${hitKey}" · gated by Secondary Keys` }); return;
@@ -1409,7 +1504,7 @@
         fired.set(e, { entry: e, title, via: 'chat', key: hitKey, source: 'Your chat message' });
       });
 
-      // Pass 2: Recursion Scan (tracks EXACTLY which entry triggered it!)
+      // Pass 2: Recursion Scan (ST / Lumiverse)
       let recCount = 0;
       if (recOn) {
         const directSources = [...fired.values()].filter(f => !f.entry.preventRecursion && (f.entry.content || '').trim());
@@ -1419,7 +1514,8 @@
           for (const src of directSources) {
             const hitKey = getKeys(e, false).find(k => matchKeyAgainst(src.entry.content, k, e));
             if (hitKey) {
-              if (e.delay && turn < Number(e.delay)) break;
+              const minM = getMinMsgs(e);
+              if (minM && turn < minM) break;
               const sec = getKeys(e, true);
               if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(text + '\n' + src.entry.content, sk, e))) break;
               fired.set(e, { entry: e, title, via: 'recursion', key: hitKey, source: `Chained from "${src.title}"` });
@@ -1430,9 +1526,33 @@
         });
       }
 
+      // Pass 3: Inclusion Group Resolution (1 winner per group by highest Order / Weight)
+      const groups = new Map();
+      fired.forEach(f => {
+        const grp = getGroup(f.entry);
+        if (!grp) return;
+        grp.split(',').map(g => g.trim()).filter(Boolean).forEach(gName => {
+          if (!groups.has(gName)) groups.set(gName, []);
+          groups.get(gName).push(f);
+        });
+      });
+      groups.forEach((members, gName) => {
+        const activeMembers = members.filter(m => fired.has(m.entry));
+        if (activeMembers.length <= 1) return;
+        activeMembers.sort((a, b) => ((b.entry.order ?? 0) - (a.entry.order ?? 0)) || ((b.entry.groupWeight ?? 100) - (a.entry.groupWeight ?? 100)));
+        const winner = activeMembers[0];
+        winner.source += ` · Won group "${gName}"`;
+        activeMembers.slice(1).forEach(loser => {
+          fired.delete(loser.entry);
+          blocked.push({ title: loser.title, reason: `Suppressed by Inclusion Group "${gName}" (won by "${winner.title}")` });
+        });
+      });
+
       let tokens = 0;
       [...fired.values()].sort((a, b) => (b.entry.order ?? 0) - (a.entry.order ?? 0)).forEach(f => {
         tokens += Math.ceil((f.entry.content || '').length / 4);
+        const prob = getProb(f.entry);
+        const probTag = prob < 100 ? `<span class="badge warn">${prob}%</span>` : '';
         const card = document.createElement('div');
         card.className = 'sim-card ' + (f.via === 'recursion' ? 'rec' : 'direct');
         card.innerHTML = `
@@ -1440,7 +1560,7 @@
             <div class="sim-title">${f.via === 'recursion' ? '🔗 ' : (f.via === 'constant' ? '★ ' : '✓ ')}${escHtml(f.title)}</div>
             <div class="sim-sub">${escHtml(f.source)}</div>
           </div>
-          <code class="tag">${escHtml(f.key)}</code>
+          <div class="sim-tags">${probTag}<code class="tag">${escHtml(f.key)}</code></div>
         `;
         resBox.appendChild(card);
       });
@@ -1453,7 +1573,7 @@
 
       if (recCount >= 4) {
         const warn = document.createElement('div'); warn.className = 'sim-warn-banner';
-        warn.innerHTML = `<strong>⚠ Recursion Blowout (${recCount} chained entries!):</strong> Your direct entries' text mentions keywords from ${recCount} other entries. Turn ON <strong>Prevent Recursion</strong> on broad/location entries or disable Recursive Scanning in Lumiverse to save tokens.`;
+        warn.innerHTML = `<strong>⚠ Recursion Blowout (${recCount} chained entries!):</strong> Your direct entries' text mentions keywords from ${recCount} other entries. Turn ON <strong>Prevent Recursion</strong> on broad/location entries or disable Recursive Scanning to save tokens.`;
         resBox.prepend(warn);
       }
 
@@ -1463,13 +1583,8 @@
     document.getElementById('simTurn').addEventListener('input', runSim);
     document.getElementById('simRecToggle').addEventListener('change', runSim);
 
-    // 1-Click Tools & Export
-    document.getElementById('fixWW').addEventListener('click', () => { entriesList.forEach(e => { e.matchWholeWords = true; e.caseSensitive = false; }); runAudit(); runSim(); toast('Match Whole Words = ON!'); });
-    document.getElementById('fixDupes').addEventListener('click', () => {
-      let n = 0; entriesList.forEach(e => { const seen = new Set(), out = []; getKeys(e, false).forEach(k => { const norm = k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase().trim(); if (seen.has(norm)) { n++; return; } seen.add(norm); out.push(k); }); setKeys(e, out, false); });
-      runAudit(); runSim(); toast(`Removed ${n} duplicates!`);
-    });
-    document.getElementById('toPlain').addEventListener('click', () => {
+    // Helper: Convert Regex Keys to Plain Words
+    function convertAllToPlain() {
       entriesList.forEach(e => {
         const out = [], seen = new Set();
         getKeys(e, false).forEach(k => {
@@ -1477,9 +1592,24 @@
           if (isRegexKey(k)) { let inner = k.replace(/^\//, '').replace(/\/[gimsuy]*$/, '').replace(/\\b/g, '').replace(/\\s\??/g, ' '); const alt = inner.match(/^\(\?:([^()]+)\)$/); items = alt ? alt[1].split('|') : [inner.replace(/\(\?:[^)]+\)\??/g, '').replace(/\[[^\]]+\]/g, '').replace(/[\\^$*+?()|]/g, '').trim()]; }
           items.forEach(x => { const c = x.trim(); if (c && !seen.has(c.toLowerCase())) { seen.add(c.toLowerCase()); out.push(c); } });
         });
-        setKeys(e, out, false); e.matchWholeWords = true;
+        setKeys(e, out, false);
+        e.matchWholeWords = true;
       });
-      targetMode = 'lumi-plain'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'lumi-plain'));
+    }
+
+    // 1-Click Tools & Export
+    document.getElementById('fixWW').addEventListener('click', () => { entriesList.forEach(e => { e.matchWholeWords = true; e.caseSensitive = false; }); runAudit(); runSim(); toast('Match Whole Words = ON!'); });
+    document.getElementById('fixDupes').addEventListener('click', () => {
+      let n = 0; entriesList.forEach(e => { const seen = new Set(), out = []; getKeys(e, false).forEach(k => { const norm = k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase().trim(); if (seen.has(norm)) { n++; return; } seen.add(norm); out.push(k); }); setKeys(e, out, false); });
+      runAudit(); runSim(); toast(`Removed ${n} duplicates!`);
+    });
+    document.getElementById('toPlain').addEventListener('click', () => {
+      convertAllToPlain();
+      if (targetMode !== 'jai') {
+        targetMode = 'lumi-plain';
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'lumi-plain'));
+        syncModeUI();
+      }
       runAudit(); runSim(); toast('Converted to plain words!');
     });
     document.getElementById('toSmartRegex').addEventListener('click', () => {
@@ -1493,7 +1623,7 @@
         });
         setKeys(e, [...exRx, ...clusters.map(cl => smartBuildRegex(cl, { compress: true, boundary: true, icase: true }))], false);
       });
-      targetMode = 'st'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'st'));
+      targetMode = 'st'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'st')); syncModeUI();
       runAudit(); runSim(); toast('Smart-compressed to ST Regex!');
     });
     document.getElementById('fixNsfw').addEventListener('click', () => {
@@ -1501,18 +1631,47 @@
       entriesList.forEach(e => {
         if (e.constant) return;
         if (NSFW_RE.test(e.comment || e.name || '') || NSFW_RE.test(getKeys(e, false).join(' '))) {
-          e.selective = true; e.selectiveLogic = 0; if (!getKeys(e, true).length) setKeys(e, [...sec], true); if (!e.sticky || e.sticky < 5) e.sticky = 5; e.preventRecursion = true; e.excludeRecursion = true; c++;
+          e.selective = true; e.selectiveLogic = 0;
+          if (!getKeys(e, true).length) setKeys(e, [...sec], true);
+          if (targetMode === 'jai') {
+            e.depth = 1;
+            e.sticky = 0;
+          } else {
+            if (!e.sticky || e.sticky < 5) e.sticky = 5;
+            e.preventRecursion = true; e.excludeRecursion = true;
+          }
+          c++;
         }
       });
       runAudit(); runSim(); toast(c ? `Hardened ${c} NSFW entries!` : 'No NSFW entries found.');
     });
+    document.getElementById('fixJai').addEventListener('click', () => {
+      convertAllToPlain();
+      entriesList.forEach(e => {
+        e.matchWholeWords = true;
+        e.caseSensitive = false;
+        e.sticky = 0;
+        if (!e.depth || Number(e.depth) > 5) e.depth = 3;
+      });
+      targetMode = 'jai';
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'jai'));
+      syncModeUI();
+      runAudit(); runSim(); toast('Optimized all entries for Janitor AI!');
+    });
+
     document.getElementById('exportBtn').addEventListener('click', () => {
       if (!rawLorebookObj) return;
-      const blob = new Blob([JSON.stringify(rawLorebookObj, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = currentFileName.replace(/\.json$/i, '') + '-audited.json';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast('Exported JSON!');
+      const payload = targetMode === 'jai' ? entriesList : rawLorebookObj;
+      const suffix = targetMode === 'jai' ? '-jai.json' : '-audited.json';
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = currentFileName.replace(/\.json$/i, '') + suffix;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast(`Exported ${targetMode === 'jai' ? 'JAI Array' : 'JSON'}!`);
     });
     document.getElementById('copyJsonBtn').addEventListener('click', () => { if (rawLorebookObj) navigator.clipboard.writeText(JSON.stringify(rawLorebookObj, null, 2)).then(() => toast('Copied JSON!')); });
+    document.getElementById('copyJaiBtn').addEventListener('click', () => {
+      if (!entriesList.length) return;
+      navigator.clipboard.writeText(JSON.stringify(entriesList, null, 2)).then(() => toast('Copied JAI Array [ ... ] for <> editor!'));
+    });
 
     // Smart Regex Lab
     const bWords = document.getElementById('bWords'), bBlock = document.getElementById('bBlock'), bOutput = document.getElementById('bOutput'), bJsonOut = document.getElementById('bJsonOut');
