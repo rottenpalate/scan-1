@@ -332,6 +332,38 @@
 
     h2 { font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 5px; }
 
+    /* Collapsible Lorebook Info Box */
+    details.lb-meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 10px 12px;
+      margin-bottom: 13px;
+    }
+    details.lb-meta-box summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    details.lb-meta-box summary::-webkit-details-marker { display: none; }
+    details.lb-meta-box summary .meta-hint { font-size: 10.5px; font-weight: 600; color: var(--cobalt); }
+    [data-theme="dark"] details.lb-meta-box summary .meta-hint { color: #8AC4FF; }
+    .lb-meta-fields {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
     /* VIP Health Card */
     .vip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .score-num {
@@ -387,6 +419,7 @@
       outline: none;
       transition: border-color 0.15s ease;
     }
+    .lb-meta-box .input { background: var(--surface); padding: 7px 10px; font-size: 12.5px; }
     .input:focus, .textarea:focus { border-color: var(--cobalt); }
     .cobalt-card .input, .cobalt-card .textarea {
       background: rgba(255, 255, 255, 0.96);
@@ -695,6 +728,7 @@
     @media (max-width: 390px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
       .recipes { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -784,8 +818,31 @@
 
       <!-- Loaded Workspace -->
       <div id="workspace" style="display:none;">
-        <!-- VIP Health Card -->
+        <!-- VIP Health Card + Lorebook Info Editor -->
         <section class="card">
+          <details class="lb-meta-box" id="lbMetaBox">
+            <summary>
+              <span id="lbMetaSummary">🏷️ Lorebook Info</span>
+              <span class="meta-hint">✎ Edit Name / File</span>
+            </summary>
+            <div class="lb-meta-fields">
+              <div class="grid-2">
+                <div>
+                  <label class="label" for="lbName">Lorebook Name</label>
+                  <input id="lbName" class="input" placeholder="e.g. Dear Despair" />
+                </div>
+                <div>
+                  <label class="label" for="lbFile">Export Filename</label>
+                  <input id="lbFile" class="input mono" placeholder="lorebook.json" />
+                </div>
+              </div>
+              <div>
+                <label class="label" for="lbDesc">Description (Optional)</label>
+                <input id="lbDesc" class="input" placeholder="Short note about this worldbook..." />
+              </div>
+            </div>
+          </details>
+
           <div class="vip-head">
             <div>
               <span class="eyebrow">LOREBOOK HEALTH</span>
@@ -824,6 +881,7 @@
               <button type="button" class="btn primary" id="exportBtn">⬇ Export JSON</button>
               <button type="button" class="btn" id="copyJsonBtn">📋 Copy JSON</button>
               <button type="button" class="btn" id="copyJaiBtn">📋 Copy JAI []</button>
+              <button type="button" class="btn danger" id="clearAllBtn">🗑 Clear / New LB</button>
             </div>
           </div>
 
@@ -1044,6 +1102,7 @@
     const htmlEl = document.documentElement;
     let rawLorebookObj = null, entriesList = [], currentFileName = 'lorebook.json';
     let targetMode = 'lumi-plain', activeFilter = 'all';
+    let lbMeta = { name: '', description: '' };
     const openEntries = new Set();
 
     const BANNED = new Set([
@@ -1075,13 +1134,77 @@
     const getProb = e => (e.probability === undefined || e.probability === null) ? 100 : Number(e.probability);
     const isWholeWordsSafe = e => targetMode === 'st' ? (e.matchWholeWords !== false) : (e.matchWholeWords === true);
 
+    const lbNameEl = document.getElementById('lbName');
+    const lbFileEl = document.getElementById('lbFile');
+    const lbDescEl = document.getElementById('lbDesc');
+    const lbMetaSummary = document.getElementById('lbMetaSummary');
+
     function updateFileMeta() {
-      document.getElementById('fileMeta').textContent = `📂 ${currentFileName} (${entriesList.length})`;
+      const label = lbMeta.name || currentFileName;
+      document.getElementById('fileMeta').textContent = rawLorebookObj ? `📂 ${label} (${entriesList.length})` : 'Target Engine';
+      lbMetaSummary.textContent = `🏷️ ${lbMeta.name || 'Untitled Lorebook'}`;
+    }
+
+    function syncLbMetaToObj() {
+      if (!rawLorebookObj || Array.isArray(rawLorebookObj)) return;
+      if (lbMeta.name) rawLorebookObj.name = lbMeta.name;
+      else delete rawLorebookObj.name;
+      if (lbMeta.description) rawLorebookObj.description = lbMeta.description;
+      else delete rawLorebookObj.description;
+      if (rawLorebookObj.originalData && typeof rawLorebookObj.originalData === 'object') {
+        if (lbMeta.name) rawLorebookObj.originalData.name = lbMeta.name;
+        if (lbMeta.description) rawLorebookObj.originalData.description = lbMeta.description;
+      }
+    }
+
+    function populateLbMetaUI() {
+      lbNameEl.value = lbMeta.name;
+      lbFileEl.value = currentFileName;
+      lbDescEl.value = lbMeta.description;
+      updateFileMeta();
+    }
+
+    lbNameEl.addEventListener('input', () => {
+      const prevSlug = lbMeta.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_') + '.json';
+      lbMeta.name = lbNameEl.value.trim();
+      if (!currentFileName || currentFileName === 'new_lorebook.json' || currentFileName === prevSlug) {
+        currentFileName = (lbMeta.name ? lbMeta.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') : 'lorebook') + '.json';
+        lbFileEl.value = currentFileName;
+      }
+      syncLbMetaToObj();
+      updateFileMeta();
+    });
+    lbFileEl.addEventListener('input', () => {
+      currentFileName = lbFileEl.value.trim() || 'lorebook.json';
+      updateFileMeta();
+    });
+    lbDescEl.addEventListener('input', () => {
+      lbMeta.description = lbDescEl.value.trim();
+      syncLbMetaToObj();
+    });
+
+    function clearWorkspace() {
+      rawLorebookObj = null;
+      entriesList = [];
+      currentFileName = 'lorebook.json';
+      lbMeta = { name: '', description: '' };
+      openEntries.clear();
+      hiddenFile.value = '';
+      document.getElementById('simInput').value = '';
+      document.getElementById('simResults').innerHTML = '';
+      document.getElementById('simTokens').textContent = '0 fired · ~0 tokens';
+      document.getElementById('entryList').innerHTML = '';
+      document.getElementById('collisionBox').style.display = 'none';
+      document.getElementById('workspace').style.display = 'none';
+      document.getElementById('lbMetaBox').open = false;
+      populateLbMetaUI();
+      toast('Workspace cleared! Ready for a new lorebook.');
     }
 
     // Keep rawLorebookObj synced with entriesList order for ST / Lumiverse / JAI exports
     function syncRawOrder() {
       if (!rawLorebookObj) return;
+      syncLbMetaToObj();
       if (rawLorebookObj.entries && !Array.isArray(rawLorebookObj.entries)) {
         const rebuilt = {};
         entriesList.forEach((item, i) => {
@@ -1252,7 +1375,7 @@
       if (entriesList.length) { runAudit(); runSim(); }
     }));
 
-    // Import / Sample / New Entry
+    // Import / Sample / New Entry / Clear
     const hiddenFile = document.getElementById('hiddenFile');
     const dropzone = document.getElementById('dropzone');
     document.getElementById('importTriggerBtn').addEventListener('click', () => hiddenFile.click());
@@ -1265,20 +1388,32 @@
         else if (Array.isArray(data?.entries)) list = data.entries;
         else if (Array.isArray(data)) list = data;
         else throw new Error('Expected { "entries": {...} } or a JSON array [ ... ].');
-        rawLorebookObj = data; entriesList = list; currentFileName = filename || 'lorebook.json';
+        rawLorebookObj = data;
+        entriesList = list;
+        currentFileName = filename || 'lorebook.json';
+        lbMeta = {
+          name: (data?.name || data?.originalData?.name || currentFileName.replace(/\.json$/i, '')).trim(),
+          description: (data?.description || data?.originalData?.description || '').trim()
+        };
         openEntries.clear();
-        updateFileMeta();
+        populateLbMetaUI();
         document.getElementById('workspace').style.display = 'block';
         runAudit(); runSim(); toast(`Loaded ${entriesList.length} entries!`);
       } catch (e) { alert('JSON Error: ' + e.message); }
     }
-    hiddenFile.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => loadJSON(ev.target.result, f.name); r.readAsText(f); });
+    hiddenFile.addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => loadJSON(ev.target.result, f.name); r.readAsText(f);
+      hiddenFile.value = '';
+    });
     dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.style.opacity = '0.88'; });
     dropzone.addEventListener('dragleave', () => { dropzone.style.opacity = '1'; });
     dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.style.opacity = '1'; const f = e.dataTransfer.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => loadJSON(ev.target.result, f.name); r.readAsText(f); });
 
     document.getElementById('loadSampleBtn').addEventListener('click', () => {
       const sample = {
+        name: "Sample Danganronpa",
+        description: "Demo lorebook for testing triggers, recursion, and JAI groups.",
         entries: {
           "0": { uid: 0, comment: "Body Discovery Announcement", key: ["body discovery", "body", "corpse", "dead body", "found a body"], keysecondary: [], content: "A ding-dong chime plays over the campus monitors whenever three students witness a murder victim. Monokuma broadcasts the announcement and opens the investigation phase.", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
           "1": { uid: 1, comment: "Gymnasium (1F)", key: ["gymnasium", "gym", "1f", "tv", "stage", "podium"], keysecondary: [], content: "The main assembly hall on 1F where the Entrance Ceremony takes place and Monokuma delivers announcements over the TV monitors.", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false },
@@ -1292,7 +1427,15 @@
     });
 
     document.getElementById('newEntryBtn').addEventListener('click', () => {
-      if (!rawLorebookObj) { rawLorebookObj = { entries: {} }; entriesList = []; currentFileName = 'new_lorebook.json'; document.getElementById('workspace').style.display = 'block'; }
+      if (!rawLorebookObj) {
+        rawLorebookObj = { name: 'New Lorebook', entries: {} };
+        entriesList = [];
+        currentFileName = 'new_lorebook.json';
+        lbMeta = { name: 'New Lorebook', description: '' };
+        populateLbMetaUI();
+        document.getElementById('lbMetaBox').open = true;
+        document.getElementById('workspace').style.display = 'block';
+      }
       const nextUid = entriesList.length;
       const e = { uid: nextUid, displayIndex: nextUid, comment: `New Entry #${nextUid}`, key: ["ExampleName"], keysecondary: [], content: "", constant: false, selective: false, selectiveLogic: 0, order: 100, position: 0, disable: false, excludeRecursion: false, preventRecursion: false, delayUntilRecursion: false, probability: 100, useProbability: true, depth: targetMode === 'jai' ? 3 : 4, matchWholeWords: true, caseSensitive: false, sticky: 0, cooldown: 0, delay: 0, group: "", matchScenario: false };
       entriesList.push(e);
@@ -1301,6 +1444,13 @@
       updateFileMeta();
       runAudit();
       toast('Added new entry!');
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      if (!rawLorebookObj && !entriesList.length) return;
+      if (confirm('Clear this entire lorebook from the editor and start fresh? (Make sure you exported first!)')) {
+        clearWorkspace();
+      }
     });
 
     function deleteEntry(entry) {
@@ -1506,7 +1656,6 @@
           </div>
         `;
 
-        // Move Up / Down handlers (stop propagation so summary accordion doesn't toggle)
         det.querySelector('.mv-up').addEventListener('click', e => {
           e.preventDefault(); e.stopPropagation();
           moveEntry(r.entry, -1, visibleEntries);
@@ -1516,7 +1665,6 @@
           moveEntry(r.entry, 1, visibleEntries);
         });
 
-        // Live token counter while typing content
         const contentArea = det.querySelector('.ed-content');
         const tokSpan = det.querySelector('.ed-tok');
         contentArea.addEventListener('input', () => {
@@ -1660,7 +1808,7 @@
         });
       }
 
-      // Pass 3: Inclusion Group Resolution (1 winner per group by highest Order / Weight)
+      // Pass 3: Inclusion Group Resolution
       const groups = new Map();
       fired.forEach(f => {
         const grp = getGroup(f.entry);
@@ -1797,10 +1945,11 @@
       if (!rawLorebookObj) return;
       syncRawOrder();
       const payload = targetMode === 'jai' ? entriesList : rawLorebookObj;
-      const suffix = targetMode === 'jai' ? '-jai.json' : '-audited.json';
+      let dlName = (currentFileName || 'lorebook.json').trim();
+      if (!/\.json$/i.test(dlName)) dlName += '.json';
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = currentFileName.replace(/\.json$/i, '') + suffix;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast(`Exported ${targetMode === 'jai' ? 'JAI Array' : 'JSON'}!`);
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = dlName;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast(`Exported ${dlName}!`);
     });
     document.getElementById('copyJsonBtn').addEventListener('click', () => { if (rawLorebookObj) { syncRawOrder(); navigator.clipboard.writeText(JSON.stringify(rawLorebookObj, null, 2)).then(() => toast('Copied JSON!')); } });
     document.getElementById('copyJaiBtn').addEventListener('click', () => {
