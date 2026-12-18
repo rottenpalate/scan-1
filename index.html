@@ -364,6 +364,15 @@
       color: var(--ink-2);
       margin-bottom: 4px;
     }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .label-row .label { margin-bottom: 0; }
+    .tok-hint { font-size: 10px; font-weight: 700; color: var(--cobalt); font-family: var(--mono); }
+    [data-theme="dark"] .tok-hint { color: #8AC4FF; }
     .cobalt-card .label { color: rgba(255, 255, 255, 0.82); }
 
     .input, .textarea {
@@ -409,6 +418,7 @@
     .btn.white { background: #fff; color: var(--cobalt-2); border-color: transparent; font-weight: 700; }
     .btn.ghost { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.26); color: #fff; }
     .btn.mint { background: var(--mint); color: #fff; border-color: transparent; }
+    .btn.danger { background: var(--cherry-soft); color: var(--cherry); border-color: color-mix(in srgb, var(--cherry) 35%, transparent); }
     .btn.sm { padding: 5px 10px; font-size: 11px; }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
@@ -699,10 +709,9 @@
             <span class="lang-id">Rapikan Lorebook-mu</span>
             <span class="lang-en">Brew a Cleaner Lorebook</span>
           </h1>
-          <p class="lang-id">Import JSON, dapatkan saran perbaikan keyword otomatis, cek Recursion atau setting Janitor AI, lalu export.</p>
-          <p class="lang-en">Import JSON, get smart entry-based keyword fixes, inspect Recursion or Janitor AI rules, and export.</p>
+          <p class="lang-id">Import JSON, edit isi & keyword entry, cek Recursion atau setting Janitor AI, lalu export.</p>
+          <p class="lang-en">Import JSON, edit entries & keywords, inspect Recursion or Janitor AI rules, and export.</p>
         </div>
-        <!-- Delicate Hand-Drawn Iced Milk Cup & Cherry Stamp -->
         <svg class="hero-art" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M55 18L59 8L68 8" stroke="#165DB3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M36 28H74L70 84C69.6 88 66.5 91 62.5 91H47.5C43.5 91 40.4 88 40 84L36 28Z" fill="#FFFFFF" stroke="#165DB3" stroke-width="2.2" stroke-linejoin="round"/>
@@ -824,9 +833,9 @@
           <div id="simResults"></div>
         </section>
 
-        <!-- Entries Inspector -->
+        <!-- Entries Inspector & Editor -->
         <section class="card">
-          <span class="eyebrow">ENTRIES & SMART FIXES</span>
+          <span class="eyebrow">ENTRIES EDITOR & SMART FIXES</span>
           <div class="pill-row" id="filterBar" style="margin-top:4px;">
             <button type="button" class="pill active" data-filter="all">All</button>
             <button type="button" class="pill" data-filter="issues">Has Issues</button>
@@ -932,6 +941,7 @@
             <thead><tr><th>Feature</th><th>SillyTavern</th><th>Lumiverse</th><th>Janitor AI</th></tr></thead>
             <tbody>
               <tr><td><strong>Regex</strong></td><td>Auto-detected.</td><td>Must toggle <strong>Use Regex</strong> ON.</td><td>Plain words only (regex needs Advanced Script).</td></tr>
+              <tr><td><strong>Short Keys</strong></td><td>Safe with Whole Words ON.</td><td>Safe with Whole Words ON (OFF = substring misfire).</td><td>Safe with Whole Words ON (OFF = substring misfire).</td></tr>
               <tr><td><strong>Sticky / Depth</strong></td><td>Has Sticky + Scan Depth.</td><td>Has Sticky + Scan Depth.</td><td><strong>No Sticky</strong> (rerolls every turn). Use <strong>Message Depth</strong> (1 = user only, 3–5 = default).</td></tr>
               <tr><td><strong>Recursion</strong></td><td>Supported (use Prevent Rec).</td><td>Supported (use Prevent Rec).</td><td>No native recursion.</td></tr>
               <tr><td><strong>Groups</strong></td><td>Inclusion Groups + Weight.</td><td>Inclusion Groups.</td><td>Inclusion Groups + Weight (only 1 winner per group).</td></tr>
@@ -947,7 +957,7 @@
           <span class="lang-id">4 Level Kata Kunci</span>
           <span class="lang-en">Keyword Specificity Tiers</span>
         </h2>
-        <div class="tier t1"><div class="tier-n">1</div><div><span class="badge ok">Safest · Anchor</span><div class="lang-id" style="margin-top:3px;"><strong>Nama Khusus:</strong> NPC, lokasi, organisasi, senjata (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>).</div><div class="lang-en" style="margin-top:3px;"><strong>Proper Nouns:</strong> NPCs, places, organizations, weapons (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>). Always safe standalone.</div></div></div>
+        <div class="tier t1"><div class="tier-n">1</div><div><span class="badge ok">Safest · Anchor</span><div class="lang-id" style="margin-top:3px;"><strong>Nama & Kode Khusus:</strong> NPC, lokasi, kode lantai (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>, <code class="tag">1f</code>, <code class="tag">tv</code> dengan Whole Words ON).</div><div class="lang-en" style="margin-top:3px;"><strong>Proper Nouns & Codes:</strong> NPCs, places, short codes (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>, <code class="tag">1f</code>, <code class="tag">tv</code> with Whole Words ON).</div></div></div>
         <div class="tier"><div class="tier-n">2</div><div><span class="badge info">Good · Topic</span><div class="lang-id" style="margin-top:3px;"><strong>Istilah Dunia:</strong> Jargon setting (<code class="tag">Rayshift</code>, <code class="tag">Class Trial</code>). Hindari kata yang muncul di 80% chat.</div><div class="lang-en" style="margin-top:3px;"><strong>Setting Terms:</strong> Genre and world jargon (<code class="tag">Rayshift</code>, <code class="tag">Class Trial</code>). Avoid ambient words that appear in every scene.</div></div></div>
         <div class="tier t3"><div class="tier-n">3</div><div><span class="badge warn">Careful · Context</span><div class="lang-id" style="margin-top:3px;"><strong>Emosi & Status:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>. Tes dulu di kalimat biasa.</div><div class="lang-en" style="margin-top:3px;"><strong>Emotions & States:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>. Test on mundane sentences first.</div></div></div>
         <div class="tier t4"><div class="tier-n">4</div><div><span class="badge err">Banned Standalone</span><div class="lang-id" style="margin-top:3px;"><strong>Kata Umum & Tubuh:</strong> <code class="tag">body</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Pakai frasa spesifik atau kunci dengan Secondary Keys.</div><div class="lang-en" style="margin-top:3px;"><strong>Everyday & Body Words:</strong> <code class="tag">body</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Use specific compounds or gate with Secondary Keys.</div></div></div>
@@ -1014,6 +1024,7 @@
     const htmlEl = document.documentElement;
     let rawLorebookObj = null, entriesList = [], currentFileName = 'lorebook.json';
     let targetMode = 'lumi-plain', activeFilter = 'all';
+    const openEntries = new Set();
 
     const BANNED = new Set([
       'eyes','eye','hands','hand','fingers','finger','voice','breathing','breath','lips','mouth','tongue','skin','neck','body','heart','chest','legs','leg','hair','face','head','throat','stomach','back',
@@ -1022,7 +1033,7 @@
       'hard','wet','tight','hot','deep','soft','warm','safe','cold','dark','quiet','loud','fast','slow','rough','smooth','heavy','light','sweet','bitter','clean','dirty','real','small','big','new','old','good','bad','nice','pretty','beautiful','strong',
       'said','says','words','talking','tone','name','baby','angel','honey','sweetheart','girl','boy','man','woman','friend','brother','sister',
       'morning','evening','afternoon','night','day','today','yesterday','tomorrow','always','never','sometimes','now','then','early','late','weekend',
-      'he','she','they','i','you','we','it','him','her','them','my','your','his','their','a','an','the','do','in','on','at','to','of'
+      'he','she','they','i','you','we','it','him','her','them','my','your','his','their','a','an','the','do','in','on','at','to','of','is','as','be','by','if','or','so','up','no','me','us','am'
     ]);
     const STOPWORDS = new Set([
       'about','above','across','again','against','almost','alone','along','already','also','although','among','another','around','because','before','behind','below','beneath','beside','between','beyond','both','cannot','could','during','either','enough','every','everything','everyone','first','found','from','further','given','great','having','hence','however','inside','instead','itself','large','later','least','little','might','never','nothing','often','other','others','outside','perhaps','place','point','quite','rather','really','right','several','should','since','small','someone','something','still','their','there','these','thing','things','think','those','though','three','through','together','toward','towards','under','until','using','usually','where','whether','which','while','whose','within','without','would','young','years','char','user','entry','being','becomes','become','makes','takes','comes','goes','knows','looks','seems','feels','tells','calls','keeps','means','needs','wants','shows','starts','begins'
@@ -1042,6 +1053,11 @@
     const getMinMsgs = e => Number(e.minMessages ?? e.delay ?? 0);
     const getGroup = e => String(e.group ?? e.inclusionGroup ?? '').trim();
     const getProb = e => (e.probability === undefined || e.probability === null) ? 100 : Number(e.probability);
+    const isWholeWordsSafe = e => targetMode === 'st' ? (e.matchWholeWords !== false) : (e.matchWholeWords === true);
+
+    function updateFileMeta() {
+      document.getElementById('fileMeta').textContent = `📂 ${currentFileName} (${entriesList.length})`;
+    }
 
     // Smart Content-Based Suggestions
     function extractContentSuggestions(entry, existingKeys) {
@@ -1196,7 +1212,8 @@
         else if (Array.isArray(data)) list = data;
         else throw new Error('Expected { "entries": {...} } or a JSON array [ ... ].');
         rawLorebookObj = data; entriesList = list; currentFileName = filename || 'lorebook.json';
-        document.getElementById('fileMeta').textContent = `📂 ${currentFileName} (${entriesList.length})`;
+        openEntries.clear();
+        updateFileMeta();
         document.getElementById('workspace').style.display = 'block';
         runAudit(); runSim(); toast(`Loaded ${entriesList.length} entries!`);
       } catch (e) { alert('JSON Error: ' + e.message); }
@@ -1210,13 +1227,13 @@
       const sample = {
         entries: {
           "0": { uid: 0, comment: "Body Discovery Announcement", key: ["body discovery", "body", "corpse", "dead body", "found a body"], keysecondary: [], content: "A ding-dong chime plays over the campus monitors whenever three students witness a murder victim. Monokuma broadcasts the announcement and opens the investigation phase.", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
-          "1": { uid: 1, comment: "Gymnasium (1F)", key: ["gymnasium", "gym", "stage", "podium"], keysecondary: [], content: "The main assembly hall where the Entrance Ceremony takes place and Monokuma delivers announcements.", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false },
+          "1": { uid: 1, comment: "Gymnasium (1F)", key: ["gymnasium", "gym", "1f", "tv", "stage", "podium"], keysecondary: [], content: "The main assembly hall on 1F where the Entrance Ceremony takes place and Monokuma delivers announcements over the TV monitors.", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false },
           "2": { uid: 2, comment: "Monokuma - Headmaster", key: ["Monokuma", "headmaster", "black and white bear"], keysecondary: [], content: "The sadistic robotic bear presiding over the killing game and enforcing campus rules.", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
           "3": { uid: 3, comment: "Day One - Entrance Ceremony", key: ["entrance ceremony", "orientation", "gymnasium"], keysecondary: [], content: "All students gather in the Gymnasium for their first meeting.", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 80, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false }
         }
       };
       loadJSON(JSON.stringify(sample), 'sample_danganronpa.json');
-      document.getElementById('simInput').value = "A body discovery announcement echoed on the gymnasium";
+      document.getElementById('simInput').value = "A body discovery announcement echoed on 1f gymnasium";
       runSim();
     });
 
@@ -1227,8 +1244,33 @@
       if (rawLorebookObj.entries && !Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries[String(nextUid)] = e;
       else if (Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries.push(e);
       else rawLorebookObj.push(e);
-      entriesList.push(e); runAudit(); toast('Added new entry!');
+      entriesList.push(e);
+      openEntries.add(e);
+      updateFileMeta();
+      runAudit();
+      toast('Added new entry!');
     });
+
+    function deleteEntry(entry) {
+      const idx = entriesList.indexOf(entry);
+      if (idx > -1) entriesList.splice(idx, 1);
+      openEntries.delete(entry);
+      if (rawLorebookObj?.entries && !Array.isArray(rawLorebookObj.entries)) {
+        for (const k of Object.keys(rawLorebookObj.entries)) {
+          if (rawLorebookObj.entries[k] === entry) { delete rawLorebookObj.entries[k]; break; }
+        }
+      } else if (Array.isArray(rawLorebookObj?.entries)) {
+        const i = rawLorebookObj.entries.indexOf(entry);
+        if (i > -1) rawLorebookObj.entries.splice(i, 1);
+      } else if (Array.isArray(rawLorebookObj)) {
+        const i = rawLorebookObj.indexOf(entry);
+        if (i > -1) rawLorebookObj.splice(i, 1);
+      }
+      updateFileMeta();
+      runAudit();
+      runSim();
+      toast('Entry deleted!');
+    }
 
     // Auditor Engine (ST, Lumiverse & Janitor AI)
     function auditEntry(entry) {
@@ -1237,6 +1279,7 @@
       const title = entry.comment || entry.name || `Entry #${entry.uid ?? '?'}`;
       const isConst = Boolean(entry.constant), isSel = Boolean(entry.selective);
       const isJai = targetMode === 'jai';
+      const wwSafe = isWholeWordsSafe(entry);
       const isNsfw = NSFW_RE.test(title) || NSFW_RE.test(keys.join(' ')) || NSFW_RE.test(secKeys.join(' '));
       const isSecret = SECRET_RE.test(title), isWorld = WORLD_RE.test(title);
       const prob = getProb(entry);
@@ -1270,12 +1313,15 @@
             const low = k.toLowerCase();
             if (seen.has(low)) warns.push(`Duplicate key: "${k}".`);
             seen.add(low);
-            if (low.length <= 2) errors.push(`Too short ("${k}"): 1–2 char keys fire constantly.`);
-            else if (BANNED.has(low) && !(isSel && secKeys.length > 0)) {
-              errors.push(`Too broad ("${k}"): Everyday/body word used standalone without Secondary Keys.`);
+            if (low.length === 1) {
+              errors.push(`Too short ("${k}"): 1-char keys fire constantly.`);
+            } else if (BANNED.has(low) && !(isSel && secKeys.length > 0)) {
+              errors.push(`Too broad ("${k}"): Everyday/common word used standalone without Secondary Keys.`);
               broadRecs.push(buildBroadWordRec(k, entry, keys));
-            } else if (low.length === 3 && entry.matchWholeWords !== true && targetMode !== 'st') {
-              warns.push(`Short 3-letter key ("${k}"): Enable Match Whole Words.`);
+            } else if (low.length === 2 && !wwSafe) {
+              errors.push(`Short 2-char key ("${k}") with Whole Words OFF: Will misfire inside longer words (e.g. "3ft", "outvote"). Turn ON Match Whole Words.`);
+            } else if (low.length === 3 && !wwSafe) {
+              warns.push(`Short 3-letter key ("${k}"): Enable Match Whole Words to prevent substring misfires.`);
             }
             if (k.includes('{{char}}') || k.includes('{{user}}')) errors.push(`Never put {{char}}/{{user}} macro in keywords.`);
           }
@@ -1347,7 +1393,9 @@
       const isJai = targetMode === 'jai';
       filtered.forEach(r => {
         const det = document.createElement('details'); det.className = 'entry';
-        if (r.broadRecs.length > 0) det.open = true;
+        if (openEntries.has(r.entry) || r.broadRecs.length > 0) det.open = true;
+        det.addEventListener('toggle', () => { det.open ? openEntries.add(r.entry) : openEntries.delete(r.entry); });
+
         const badge = r.errors.length ? `<span class="badge err">${r.errors.length} ERR</span>` : (r.warns.length ? `<span class="badge warn">${r.warns.length} WARN</span>` : `<span class="badge ok">CLEAN</span>`);
         const issHtml = [
           ...r.errors.map(e => `<div class="issue err">✕ ${escHtml(e)}</div>`),
@@ -1357,6 +1405,7 @@
 
         const metaBits = [
           r.isConst ? 'Always On' : `${r.keys.length} keys`,
+          `~${r.tokens} tok`,
           `Order ${r.entry.order ?? 100}`,
           isJai ? `Depth ${r.depth}` : (r.entry.preventRecursion ? 'No-Rec' : ''),
           r.prob < 100 ? `${r.prob}%` : '',
@@ -1375,7 +1424,12 @@
           <div class="issues">${issHtml}</div>
           <div class="recs-container"></div>
           <div class="edit-form">
-            <div><label class="label">Primary Keys</label><textarea class="textarea mono ed-k">${escHtml(r.keys.join(', '))}</textarea></div>
+            <div><label class="label">Entry Title</label><input class="input ed-title" value="${escHtml(r.entry.comment ?? r.entry.name ?? '')}" placeholder="Entry name / label" /></div>
+            <div>
+              <div class="label-row"><label class="label">Entry Content</label><span class="tok-hint ed-tok">~${r.tokens} tokens</span></div>
+              <textarea class="textarea ed-content" style="min-height:90px;" placeholder="Write the lore text injected when triggered...">${escHtml(r.entry.content ?? '')}</textarea>
+            </div>
+            <div><label class="label">Primary Keys (comma-separated)</label><textarea class="textarea mono ed-k">${escHtml(r.keys.join(', '))}</textarea></div>
             <div><label class="label">Secondary Keys (Optional Gate)</label><input class="input mono ed-s" value="${escHtml(r.secKeys.join(', '))}" placeholder="Leave empty unless gating NSFW/broad words" /></div>
             <div class="grid-3">
               <div><label class="label">Order</label><input type="number" class="input ed-o" value="${r.entry.order ?? 100}" /></div>
@@ -1395,9 +1449,19 @@
               <label><input type="checkbox" class="ed-pr" ${r.entry.preventRecursion ? 'checked' : ''} /> Prevent Rec</label>
               <label><input type="checkbox" class="ed-er" ${r.entry.excludeRecursion ? 'checked' : ''} /> Exclude Rec</label>
             </div>
-            <div class="btn-row" style="margin-top:2px;"><button type="button" class="btn sm mint ed-save">💾 Apply & Re-Scan</button></div>
+            <div class="btn-row" style="margin-top:2px;justify-content:space-between;">
+              <button type="button" class="btn sm mint ed-save">💾 Apply & Re-Scan</button>
+              <button type="button" class="btn sm danger ed-del">🗑 Delete</button>
+            </div>
           </div>
         `;
+
+        // Live token counter while typing content
+        const contentArea = det.querySelector('.ed-content');
+        const tokSpan = det.querySelector('.ed-tok');
+        contentArea.addEventListener('input', () => {
+          tokSpan.textContent = `~${Math.ceil(contentArea.value.length / 4)} tokens`;
+        });
 
         const host = det.querySelector('.recs-container');
         r.broadRecs.forEach(rec => {
@@ -1439,6 +1503,10 @@
         }
 
         det.querySelector('.ed-save').addEventListener('click', () => {
+          const newTitle = det.querySelector('.ed-title').value.trim();
+          r.entry.comment = newTitle;
+          if ('name' in r.entry) r.entry.name = newTitle;
+          r.entry.content = contentArea.value;
           setKeys(r.entry, det.querySelector('.ed-k').value.split(',').map(s => s.trim()).filter(Boolean), false);
           setKeys(r.entry, det.querySelector('.ed-s').value.split(',').map(s => s.trim()).filter(Boolean), true);
           r.entry.order = Number(det.querySelector('.ed-o').value) || 0;
@@ -1455,8 +1523,14 @@
           r.entry.caseSensitive = det.querySelector('.ed-cs').checked;
           r.entry.preventRecursion = det.querySelector('.ed-pr').checked;
           r.entry.excludeRecursion = det.querySelector('.ed-er').checked;
+          openEntries.add(r.entry);
           runAudit(); runSim(); toast('Saved & re-scanned!');
         });
+
+        det.querySelector('.ed-del').addEventListener('click', () => {
+          if (confirm(`Delete "${r.title}"?`)) deleteEntry(r.entry);
+        });
+
         listEl.appendChild(det);
       });
     }
@@ -1470,7 +1544,7 @@
     // =========================================================================
     function matchKeyAgainst(haystack, key, entry) {
       if (isRegexKey(key)) { if (targetMode === 'lumi-plain' || targetMode === 'jai') return false; const p = parseRegexKey(key); return p && !p.error && p.re.test(haystack); }
-      const cs = Boolean(entry.caseSensitive), ww = entry.matchWholeWords !== false;
+      const cs = Boolean(entry.caseSensitive), ww = isWholeWordsSafe(entry);
       const h = cs ? haystack : haystack.toLowerCase(), k = cs ? key : key.toLowerCase();
       if (ww && !k.includes(' ')) { try { return new RegExp(`(?:^|\\W)${escRx(k)}(?:$|\\W)`).test(h); } catch { return h.includes(k); } }
       return h.includes(k);
