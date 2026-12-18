@@ -561,7 +561,7 @@
     .rec-chip.rm { border-color: var(--cherry); color: var(--cherry); background: var(--cherry-soft); }
     .rec-chip.gt { border-color: var(--mint); color: var(--mint); background: var(--mint-soft); }
 
-    /* Entry Accordion */
+    /* Entry Accordion & Lightweight Move Controls */
     .entry-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     details.entry {
       background: var(--surface-2);
@@ -572,7 +572,27 @@
     details.entry[open] { background: var(--surface); border-color: var(--cobalt); }
     details.entry summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     details.entry summary::-webkit-details-marker { display: none; }
-    .e-title { font-weight: 700; font-size: 13px; line-height: 1.25; }
+    .sum-main { min-width: 0; flex: 1; }
+    .sum-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .move-ctrl { display: inline-flex; align-items: center; gap: 3px; }
+    .move-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--cobalt);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    [data-theme="dark"] .move-btn { color: #8AC4FF; }
+    .move-btn:active:not(:disabled) { transform: scale(0.9); background: var(--cobalt-soft); }
+    .move-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+    .e-title { font-weight: 700; font-size: 13px; line-height: 1.25; word-break: break-word; }
     .e-meta { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
     .issues { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; }
     .issue { font-size: 11.5px; padding: 6px 10px; border-radius: var(--r-sm); line-height: 1.4; }
@@ -709,8 +729,8 @@
             <span class="lang-id">Rapikan Lorebook-mu</span>
             <span class="lang-en">Brew a Cleaner Lorebook</span>
           </h1>
-          <p class="lang-id">Import JSON, edit isi & keyword entry, cek Recursion atau setting Janitor AI, lalu export.</p>
-          <p class="lang-en">Import JSON, edit entries & keywords, inspect Recursion or Janitor AI rules, and export.</p>
+          <p class="lang-id">Import JSON, edit & atur urutan entry, cek Recursion atau setting Janitor AI, lalu export.</p>
+          <p class="lang-en">Import JSON, edit & reorder entries, inspect Recursion or Janitor AI rules, and export.</p>
         </div>
         <svg class="hero-art" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M55 18L59 8L68 8" stroke="#165DB3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1059,6 +1079,40 @@
       document.getElementById('fileMeta').textContent = `📂 ${currentFileName} (${entriesList.length})`;
     }
 
+    // Keep rawLorebookObj synced with entriesList order for ST / Lumiverse / JAI exports
+    function syncRawOrder() {
+      if (!rawLorebookObj) return;
+      if (rawLorebookObj.entries && !Array.isArray(rawLorebookObj.entries)) {
+        const rebuilt = {};
+        entriesList.forEach((item, i) => {
+          item.uid = i;
+          item.displayIndex = i;
+          rebuilt[String(i)] = item;
+        });
+        rawLorebookObj.entries = rebuilt;
+      } else if (Array.isArray(rawLorebookObj.entries)) {
+        entriesList.forEach((item, i) => { item.displayIndex = i; });
+        rawLorebookObj.entries = entriesList;
+      } else if (Array.isArray(rawLorebookObj)) {
+        entriesList.forEach((item, i) => { item.displayIndex = i; });
+      }
+    }
+
+    function moveEntry(entry, dir, visibleList) {
+      const visIdx = visibleList.indexOf(entry);
+      const targetVisIdx = visIdx + dir;
+      if (visIdx === -1 || targetVisIdx < 0 || targetVisIdx >= visibleList.length) return;
+      const swapWith = visibleList[targetVisIdx];
+      const fromIdx = entriesList.indexOf(entry);
+      const toIdx = entriesList.indexOf(swapWith);
+      if (fromIdx === -1 || toIdx === -1) return;
+      entriesList.splice(fromIdx, 1);
+      entriesList.splice(toIdx, 0, entry);
+      syncRawOrder();
+      runAudit();
+      runSim();
+    }
+
     // Smart Content-Based Suggestions
     function extractContentSuggestions(entry, existingKeys) {
       const existingSet = new Set(existingKeys.map(k => k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase()));
@@ -1239,12 +1293,10 @@
 
     document.getElementById('newEntryBtn').addEventListener('click', () => {
       if (!rawLorebookObj) { rawLorebookObj = { entries: {} }; entriesList = []; currentFileName = 'new_lorebook.json'; document.getElementById('workspace').style.display = 'block'; }
-      const nextUid = entriesList.length ? Math.max(...entriesList.map(e => Number(e.uid) || 0)) + 1 : 0;
-      const e = { uid: nextUid, comment: `New Entry #${nextUid}`, key: ["ExampleName"], keysecondary: [], content: "", constant: false, selective: false, selectiveLogic: 0, order: 100, position: 0, disable: false, excludeRecursion: false, preventRecursion: false, delayUntilRecursion: false, probability: 100, useProbability: true, depth: targetMode === 'jai' ? 3 : 4, matchWholeWords: true, caseSensitive: false, sticky: 0, cooldown: 0, delay: 0, group: "", matchScenario: false };
-      if (rawLorebookObj.entries && !Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries[String(nextUid)] = e;
-      else if (Array.isArray(rawLorebookObj.entries)) rawLorebookObj.entries.push(e);
-      else rawLorebookObj.push(e);
+      const nextUid = entriesList.length;
+      const e = { uid: nextUid, displayIndex: nextUid, comment: `New Entry #${nextUid}`, key: ["ExampleName"], keysecondary: [], content: "", constant: false, selective: false, selectiveLogic: 0, order: 100, position: 0, disable: false, excludeRecursion: false, preventRecursion: false, delayUntilRecursion: false, probability: 100, useProbability: true, depth: targetMode === 'jai' ? 3 : 4, matchWholeWords: true, caseSensitive: false, sticky: 0, cooldown: 0, delay: 0, group: "", matchScenario: false };
       entriesList.push(e);
+      syncRawOrder();
       openEntries.add(e);
       updateFileMeta();
       runAudit();
@@ -1255,17 +1307,7 @@
       const idx = entriesList.indexOf(entry);
       if (idx > -1) entriesList.splice(idx, 1);
       openEntries.delete(entry);
-      if (rawLorebookObj?.entries && !Array.isArray(rawLorebookObj.entries)) {
-        for (const k of Object.keys(rawLorebookObj.entries)) {
-          if (rawLorebookObj.entries[k] === entry) { delete rawLorebookObj.entries[k]; break; }
-        }
-      } else if (Array.isArray(rawLorebookObj?.entries)) {
-        const i = rawLorebookObj.entries.indexOf(entry);
-        if (i > -1) rawLorebookObj.entries.splice(i, 1);
-      } else if (Array.isArray(rawLorebookObj)) {
-        const i = rawLorebookObj.indexOf(entry);
-        if (i > -1) rawLorebookObj.splice(i, 1);
-      }
+      syncRawOrder();
       updateFileMeta();
       runAudit();
       runSim();
@@ -1390,8 +1432,10 @@
       const filtered = results.filter(r => activeFilter === 'issues' ? (r.errors.length || r.warns.length) : activeFilter === 'nsfw' ? r.isNsfw : activeFilter === 'clean' ? (!r.errors.length && !r.warns.length) : true);
       if (!filtered.length) { listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--ink-2);font-size:12.5px;">No entries match this filter.</div>`; return; }
 
+      const visibleEntries = filtered.map(r => r.entry);
       const isJai = targetMode === 'jai';
-      filtered.forEach(r => {
+
+      filtered.forEach((r, idx) => {
         const det = document.createElement('details'); det.className = 'entry';
         if (openEntries.has(r.entry) || r.broadRecs.length > 0) det.open = true;
         det.addEventListener('toggle', () => { det.open ? openEntries.add(r.entry) : openEntries.delete(r.entry); });
@@ -1415,11 +1459,17 @@
 
         det.innerHTML = `
           <summary>
-            <div>
+            <div class="sum-main">
               <div class="e-title">${escHtml(r.title)}</div>
               <div class="e-meta">${escHtml(metaBits)}</div>
             </div>
-            ${badge}
+            <div class="sum-right">
+              ${badge}
+              <div class="move-ctrl">
+                <button type="button" class="move-btn mv-up" title="Move Up" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                <button type="button" class="move-btn mv-dn" title="Move Down" ${idx === filtered.length - 1 ? 'disabled' : ''}>▼</button>
+              </div>
+            </div>
           </summary>
           <div class="issues">${issHtml}</div>
           <div class="recs-container"></div>
@@ -1455,6 +1505,16 @@
             </div>
           </div>
         `;
+
+        // Move Up / Down handlers (stop propagation so summary accordion doesn't toggle)
+        det.querySelector('.mv-up').addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          moveEntry(r.entry, -1, visibleEntries);
+        });
+        det.querySelector('.mv-dn').addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          moveEntry(r.entry, 1, visibleEntries);
+        });
 
         // Live token counter while typing content
         const contentArea = det.querySelector('.ed-content');
@@ -1735,15 +1795,17 @@
 
     document.getElementById('exportBtn').addEventListener('click', () => {
       if (!rawLorebookObj) return;
+      syncRawOrder();
       const payload = targetMode === 'jai' ? entriesList : rawLorebookObj;
       const suffix = targetMode === 'jai' ? '-jai.json' : '-audited.json';
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = currentFileName.replace(/\.json$/i, '') + suffix;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast(`Exported ${targetMode === 'jai' ? 'JAI Array' : 'JSON'}!`);
     });
-    document.getElementById('copyJsonBtn').addEventListener('click', () => { if (rawLorebookObj) navigator.clipboard.writeText(JSON.stringify(rawLorebookObj, null, 2)).then(() => toast('Copied JSON!')); });
+    document.getElementById('copyJsonBtn').addEventListener('click', () => { if (rawLorebookObj) { syncRawOrder(); navigator.clipboard.writeText(JSON.stringify(rawLorebookObj, null, 2)).then(() => toast('Copied JSON!')); } });
     document.getElementById('copyJaiBtn').addEventListener('click', () => {
       if (!entriesList.length) return;
+      syncRawOrder();
       navigator.clipboard.writeText(JSON.stringify(entriesList, null, 2)).then(() => toast('Copied JAI Array [ ... ] for <> editor!'));
     });
 
