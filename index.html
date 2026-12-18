@@ -6,82 +6,87 @@
   <title>Lorebook. · Lumiverse, SillyTavern & Janitor AI Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     /* =====================================================================
-       SLEEK KOREAN CAFÉ UI — LIGHT (MILK CREAM + COBALT) & DARK (STARRY CAFÉ)
+        SOUL THAI CAFÉ UI — MILK CREAM + PASTEL SKY + ROYAL COBALT
        ===================================================================== */
     :root, [data-theme="light"] {
-      --bg-top: #FDFBF5;
-      --bg-bot: #E3EEFA;
+      --bg-top: #FDFBF3;
+      --bg-mid: #F4F7FB;
+      --bg-bot: #D5E8FA;
       --surface: #FFFFFF;
-      --surface-2: #F5F8FC;
-      --cobalt: #165DB3;
-      --cobalt-2: #0F4991;
-      --cobalt-soft: rgba(22, 93, 179, 0.10);
-      --cherry: #D14D41;
+      --surface-2: #F5F9FE;
+      --cobalt: #1358B0;
+      --cobalt-2: #0D448C;
+      --cobalt-soft: rgba(19, 88, 176, 0.09);
+      --cherry: #D6453A;
       --cherry-soft: #FDF0EE;
-      --mint: #1D7E58;
-      --mint-soft: #E8F7F0;
-      --amber: #B66F17;
+      --mint: #1D825A;
+      --mint-soft: #E8F8F1;
+      --amber: #C47A19;
       --amber-soft: #FEF6E7;
-      --ink: #142235;
-      --ink-2: #5F7087;
+      --lilac: #6D5BD0;
+      --ink: #132238;
+      --ink-2: #60728A;
       --on-cobalt: #FFFFFF;
       --on-cobalt-2: rgba(255, 255, 255, 0.84);
-      --line: rgba(22, 93, 179, 0.10);
-      --line-2: rgba(22, 93, 179, 0.20);
-      --shadow: 0 10px 26px rgba(22, 93, 179, 0.07);
-      --shadow-blue: 0 12px 26px rgba(22, 93, 179, 0.24);
+      --line: rgba(19, 88, 176, 0.10);
+      --line-2: rgba(19, 88, 176, 0.18);
+      --shadow: 0 10px 26px rgba(19, 88, 176, 0.06);
+      --shadow-blue: 0 12px 26px rgba(19, 88, 176, 0.22);
       --r-2xl: 26px;
-      --r-lg: 16px;
-      --r-md: 12px;
+      --r-lg: 18px;
+      --r-md: 13px;
       --r-sm: 9px;
       --display: 'Outfit', sans-serif;
+      --script: 'Caveat', cursive;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     [data-theme="dark"] {
-      --bg-top: #101520;
-      --bg-bot: #161F31;
-      --surface: #182132;
-      --surface-2: #1F2B40;
+      --bg-top: #0F1522;
+      --bg-mid: #131B2C;
+      --bg-bot: #18253C;
+      --surface: #182234;
+      --surface-2: #202D44;
       --cobalt: #3B82D6;
-      --cobalt-2: #2B6BB8;
+      --cobalt-2: #2A68B5;
       --cobalt-soft: rgba(96, 165, 250, 0.14);
       --cherry: #F08276;
-      --cherry-soft: rgba(240, 130, 118, 0.13);
+      --cherry-soft: rgba(240, 130, 118, 0.14);
       --mint: #6FD4A8;
-      --mint-soft: rgba(111, 212, 168, 0.13);
+      --mint-soft: rgba(111, 212, 168, 0.14);
       --amber: #EDBE72;
-      --amber-soft: rgba(237, 190, 114, 0.13);
-      --ink: #F4F1E8;
-      --ink-2: #9FB0C8;
+      --amber-soft: rgba(237, 190, 114, 0.14);
+      --lilac: #A79BF2;
+      --ink: #F5F2E9;
+      --ink-2: #9FB1CA;
       --on-cobalt: #FFFFFF;
-      --on-cobalt-2: rgba(255, 255, 255, 0.85);
+      --on-cobalt-2: rgba(255, 255, 255, 0.86);
       --line: rgba(160, 185, 220, 0.11);
       --line-2: rgba(160, 185, 220, 0.22);
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.30);
-      --shadow-blue: 0 12px 26px rgba(10, 22, 42, 0.48);
+      --shadow-blue: 0 12px 26px rgba(8, 18, 36, 0.50);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-top) 38%, var(--bg-bot) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-top) 36%, var(--bg-mid) 62%, var(--bg-bot) 100%);
       background-attachment: fixed;
       color: var(--ink);
       font-family: var(--sans);
       font-size: 13.5px;
       line-height: 1.56;
       min-height: 100vh;
-      padding-bottom: 100px;
+      padding-bottom: 102px;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Clean Bilingual Handling (Zero Bleeding) */
+    /* Clean Bilingual Handling */
     [data-lang="id"] .lang-en { display: none !important; }
     [data-lang="en"] .lang-id { display: none !important; }
     [data-lang="both"] h1 .lang-en,
@@ -96,28 +101,16 @@
       margin-top: 2px;
     }
     [data-lang="both"] .cobalt-card h2 .lang-en { color: var(--on-cobalt-2); }
-    [data-lang="both"] p.lang-en,
-    [data-lang="both"] div.lang-en,
-    [data-lang="both"] ul.lang-en,
-    [data-lang="both"] span.lang-en {
-      color: var(--ink-2);
-      font-size: 12px;
-    }
-    [data-lang="both"] p.lang-en,
-    [data-lang="both"] div.lang-en,
-    [data-lang="both"] ul.lang-en { margin-top: 4px; }
-    [data-lang="both"] .cobalt-card p.lang-en,
-    [data-lang="both"] .cobalt-card span.lang-en { color: var(--on-cobalt-2); }
+    [data-lang="both"] p.lang-en, [data-lang="both"] div.lang-en, [data-lang="both"] ul.lang-en, [data-lang="both"] span.lang-en { color: var(--ink-2); font-size: 12px; }
+    [data-lang="both"] p.lang-en, [data-lang="both"] div.lang-en, [data-lang="both"] ul.lang-en { margin-top: 4px; }
+    [data-lang="both"] .cobalt-card p.lang-en, [data-lang="both"] .cobalt-card span.lang-en { color: var(--on-cobalt-2); }
     [data-lang="both"] .badge .lang-en { display: none !important; }
-    [data-lang="both"] .tip-note span.lang-en,
-    [data-lang="both"] .avoid-note span.lang-en,
-    [data-lang="both"] .jai-banner span.lang-en,
-    [data-lang="both"] .step-txt span.lang-en { display: block; margin-top: 4px; opacity: 0.86; }
+    [data-lang="both"] .tip-note span.lang-en, [data-lang="both"] .avoid-note span.lang-en, [data-lang="both"] .jai-banner span.lang-en, [data-lang="both"] .step-txt span.lang-en { display: block; margin-top: 4px; opacity: 0.86; }
     [data-lang="en"] .lang-en { color: inherit; font-size: inherit; margin-top: 0; }
 
-    .app { max-width: 520px; margin: 0 auto; padding: 8px 16px 24px; }
+    .app { max-width: 500px; margin: 0 auto; padding: 8px 16px 24px; }
 
-    /* Minimal Boutique Topbar */
+    /* Crisp Boutique Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -129,49 +122,28 @@
       padding: 10px 2px;
       margin-bottom: 6px;
       background: var(--bg-top);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px dashed var(--line-2);
     }
     .brand { display: flex; align-items: baseline; gap: 6px; }
-    .brand strong { font-family: var(--display); font-size: 21px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+    .brand strong { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
     .brand strong em { color: var(--cobalt); font-style: normal; }
     [data-theme="dark"] .brand strong em { color: #8AC4FF; }
     .brand .dot-tag {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--cherry);
       background: var(--cherry-soft);
+      border: 1px solid color-mix(in srgb, var(--cherry) 24%, transparent);
       padding: 2px 7px;
       border-radius: 999px;
     }
 
     .top-ctrl { display: flex; align-items: center; gap: 6px; }
     .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px; }
-    .seg button {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
+    .seg button { border: none; background: transparent; color: var(--ink-2); font-family: var(--sans); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; }
     .seg button.active { background: var(--cobalt); color: #fff; }
-
-    .theme-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--line-2);
-      background: var(--surface);
-      color: var(--cobalt);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 13px;
-    }
+    .theme-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--cobalt); display: grid; place-items: center; cursor: pointer; font-size: 13px; }
     [data-theme="dark"] .theme-btn { color: #F7D488; }
 
     /* Views */
@@ -179,49 +151,37 @@
     .view.active { display: block; }
     @keyframes popIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero */
-    .cafe-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px 16px; }
-    .cafe-hero .kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; display: block; }
+    /* Cute Monii Café Hero */
+    .cafe-hero { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 4px 16px; }
+    .hero-script { font-family: var(--script); font-size: 19px; font-weight: 700; color: var(--cherry); line-height: 1; display: inline-block; margin-bottom: 3px; }
     .cafe-hero h1 { font-family: var(--display); font-size: 27px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); }
-    .cafe-hero p { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; max-width: 285px; }
-    .hero-art { width: 90px; height: 90px; flex-shrink: 0; }
+    .cafe-hero p { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; max-width: 265px; }
+    .hero-art { width: 108px; height: 108px; flex-shrink: 0; }
 
-    /* 3-Column Cobalt Action Tile */
+    /* 3-Column Cobalt Action Block */
     .cobalt-bar {
       background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-2) 100%);
       color: #fff;
       border-radius: var(--r-2xl);
-      padding: 16px 6px;
+      padding: 17px 6px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       box-shadow: var(--shadow-blue);
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
-    .cobalt-btn {
-      border: none;
-      background: transparent;
-      color: #fff;
-      font-family: var(--sans);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 6px;
-      cursor: pointer;
-      position: relative;
-    }
+    .cobalt-btn { border: none; background: transparent; color: #fff; font-family: var(--sans); display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 6px; cursor: pointer; position: relative; }
     .cobalt-btn:active { transform: scale(0.95); }
     .cobalt-btn:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 14%; height: 72%; border-right: 1px dashed rgba(255, 255, 255, 0.30); }
-    .cobalt-btn svg { width: 30px; height: 30px; }
+    .cobalt-btn svg { width: 32px; height: 32px; }
     .cobalt-btn span { font-size: 11.5px; font-weight: 700; }
-    .cobalt-btn small { font-size: 9.5px; opacity: 0.76; font-weight: 500; }
+    .cobalt-btn small { font-size: 9.5px; opacity: 0.78; font-weight: 500; }
 
     /* Slim Cobalt Strip */
     .strip {
       background: var(--cobalt);
       color: #fff;
       border-radius: var(--r-lg);
-      padding: 8px 11px;
+      padding: 8px 12px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -230,77 +190,105 @@
       gap: 6px;
       font-size: 11.5px;
       font-weight: 600;
-      box-shadow: 0 6px 18px rgba(22, 93, 179, 0.16);
+      box-shadow: 0 6px 16px rgba(19, 88, 176, 0.16);
     }
-    .mode-pills { display: inline-flex; background: rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 2px; gap: 2px; flex-shrink: 0; }
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.86);
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 7.5px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
+    .mode-pills { display: inline-flex; background: rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 2px; gap: 2px; flex-shrink: 0; }
+    .mode-btn { border: none; background: transparent; color: rgba(255, 255, 255, 0.88); font-family: var(--sans); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; }
     .mode-btn.active { background: #fff; color: var(--cobalt-2); }
 
-    .jai-banner {
-      display: none;
-      background: var(--surface);
-      border: 1px dashed var(--cobalt);
-      border-radius: var(--r-lg);
-      padding: 10px 13px;
-      margin-bottom: 14px;
-      font-size: 11.5px;
-      color: var(--ink-2);
-      line-height: 1.45;
-    }
+    .jai-banner { display: none; background: var(--surface); border: 1.5px dashed var(--cobalt); border-radius: var(--r-lg); padding: 10px 13px; margin-bottom: 14px; font-size: 11.5px; color: var(--ink-2); line-height: 1.45; }
     .jai-banner strong { color: var(--cobalt); }
     [data-theme="dark"] .jai-banner strong { color: #8AC4FF; }
     .jai-banner.show { display: block; }
 
     /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-2xl);
-      padding: 18px 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-    .cobalt-card {
-      background: linear-gradient(145deg, var(--cobalt) 0%, var(--cobalt-2) 100%);
-      color: #fff;
-      border-radius: var(--r-2xl);
-      padding: 19px 17px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-blue);
-    }
-
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2xl); padding: 18px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .cobalt-card { background: linear-gradient(145deg, var(--cobalt) 0%, var(--cobalt-2) 100%); color: #fff; border-radius: var(--r-2xl); padding: 19px 17px; margin-bottom: 14px; box-shadow: var(--shadow-blue); }
     .eyebrow { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 4px; }
     [data-theme="dark"] .eyebrow { color: #8AC4FF; }
-    .cobalt-card .eyebrow { color: rgba(255, 255, 255, 0.78); }
+    .cobalt-card .eyebrow { color: rgba(255, 255, 255, 0.80); }
     h2 { font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 5px; }
 
     /* Collapsible Lorebook Info Box */
-    details.lb-meta-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 12px; margin-bottom: 13px; }
-    details.lb-meta-box summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink); }
+    details.lb-meta-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 12px; margin-bottom: 14px; }
+    details.lb-meta-box summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink); }
     details.lb-meta-box summary::-webkit-details-marker { display: none; }
     details.lb-meta-box summary .meta-hint { font-size: 10.5px; font-weight: 600; color: var(--cobalt); }
     [data-theme="dark"] details.lb-meta-box summary .meta-hint { color: #8AC4FF; }
     .lb-meta-fields { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-2); display: flex; flex-direction: column; gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
-    /* Health Card */
-    .vip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .score-num { font-family: var(--display); font-size: 38px; font-weight: 700; line-height: 1; color: var(--cobalt); letter-spacing: -0.03em; }
-    [data-theme="dark"] .score-num { color: #8AC4FF; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
-    .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 4px; text-align: center; }
-    .stat strong { display: block; font-family: var(--display); font-size: 17px; line-height: 1.1; }
-    .stat span { font-size: 10px; color: var(--ink-2); font-weight: 600; }
+    /* VIP Health + Interactive Pie / Donut Chart */
+    .vip-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .chart-toggle { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px; gap: 2px; }
+    .chart-toggle button { border: none; background: transparent; color: var(--ink-2); font-family: var(--sans); font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+    .chart-toggle button.active { background: var(--cobalt); color: #fff; }
+
+    .pie-wrap { display: flex; align-items: center; gap: 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 13px 14px; }
+    .pie-ring { width: 92px; height: 92px; min-width: 92px; border-radius: 50%; background: conic-gradient(var(--mint) 0 100%); display: grid; place-items: center; position: relative; }
+    .pie-hole { width: 64px; height: 64px; border-radius: 50%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 2px 8px rgba(19, 88, 176, 0.08); }
+    .pie-hole strong { font-family: var(--display); font-size: 18px; line-height: 1.05; color: var(--cobalt); }
+    [data-theme="dark"] .pie-hole strong { color: #8AC4FF; }
+    .pie-hole span { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+
+    .pie-legend { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .leg-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
+    .leg-l { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .leg-v { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
+    .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 7px 4px; text-align: center; }
+    .stat strong { display: block; font-family: var(--display); font-size: 16px; line-height: 1.1; }
+    .stat span { font-size: 9.5px; color: var(--ink-2); font-weight: 600; }
+
+    /* Built-in Illustrated Visual Guide Cards (Tap to Zoom!) */
+    .visual-card {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1.5px dashed var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 10px;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease;
+    }
+    .visual-card:hover { border-color: var(--cobalt); }
+    .visual-card svg, .visual-card img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .visual-cap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--ink-2);
+      margin-top: 7px;
+      padding: 0 2px;
+      font-weight: 600;
+    }
+    .visual-cap em { font-style: normal; color: var(--cobalt); font-weight: 700; }
+    [data-theme="dark"] .visual-cap em { color: #8AC4FF; }
+
+    /* Lightbox (Supports both SVG & custom PNGs) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 32, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-inner svg, .lightbox-inner img { width: 100%; height: auto; display: block; border-radius: 12px; }
 
     /* Inputs & Buttons */
     .label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
@@ -310,61 +298,27 @@
     [data-theme="dark"] .tok-hint { color: #8AC4FF; }
     .cobalt-card .label { color: rgba(255, 255, 255, 0.84); }
 
-    .input, .textarea {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--line-2);
-      border-radius: var(--r-md);
-      padding: 9px 11px;
-      font-family: var(--sans);
-      font-size: 13px;
-      outline: none;
-    }
+    .input, .textarea { width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 9px 11px; font-family: var(--sans); font-size: 13px; outline: none; }
     .lb-meta-box .input { background: var(--surface); padding: 7px 10px; font-size: 12.5px; }
     .input:focus, .textarea:focus { border-color: var(--cobalt); }
-    .cobalt-card .input, .cobalt-card .textarea { background: rgba(255, 255, 255, 0.96); color: #142235; border-color: transparent; }
+    .cobalt-card .input, .cobalt-card .textarea { background: rgba(255, 255, 255, 0.96); color: #132238; border-color: transparent; }
     .mono { font-family: var(--mono); font-size: 12px; }
     .textarea { min-height: 64px; resize: vertical; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      border: 1px solid var(--line-2);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
     .btn:active { transform: scale(0.95); }
     .btn.primary { background: var(--cobalt); color: #fff; border-color: transparent; }
     .btn.white { background: #fff; color: var(--cobalt-2); border-color: transparent; font-weight: 700; }
-    .btn.ghost { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.26); color: #fff; }
+    .btn.ghost { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.28); color: #fff; }
     .btn.mint { background: var(--mint); color: #fff; border-color: transparent; }
     .btn.danger { background: var(--cherry-soft); color: var(--cherry); border-color: color-mix(in srgb, var(--cherry) 35%, transparent); }
     .btn.sm { padding: 5px 10px; font-size: 11px; }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-    .pill {
-      border: 1px solid var(--line-2);
-      background: var(--surface-2);
-      color: var(--ink-2);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
+    .pill { border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
     .pill.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
-    .cobalt-card .pill { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.24); color: #fff; }
+    .cobalt-card .pill { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.26); color: #fff; }
     .cobalt-card .pill.active { background: #fff; border-color: #fff; color: var(--cobalt-2); }
 
     /* Code & Badges */
@@ -431,13 +385,13 @@
 
     /* Regex Preview & Examples */
     .preview-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; font-size: 13px; margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
-    mark.hl { background: #FAD77A; color: #142235; padding: 1px 4px; border-radius: 5px; font-weight: 700; }
+    mark.hl { background: #FAD77A; color: #132238; padding: 1px 4px; border-radius: 5px; font-weight: 700; }
     .rx-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 13px; margin-bottom: 8px; }
     .rx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
-    /* Guide, Blueprints & Engine Setup Styles */
+    /* Guide, Blueprints & Engine Setup */
     .tbl-wrap { overflow-x: auto; margin-top: 8px; }
-    .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 320px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 310px; }
     .tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
     .tbl th { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
 
@@ -453,49 +407,14 @@
     .step-txt { font-size: 12px; color: var(--ink-2); line-height: 1.48; }
     .step-txt strong { color: var(--ink); display: block; font-size: 12.5px; margin-bottom: 2px; }
 
-    /* Blueprint 4-Category Switcher */
-    .bp-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: var(--surface-2);
-      border: 1px solid var(--line-2);
-      border-radius: var(--r-md);
-      padding: 3px;
-      margin: 10px 0 12px;
-    }
-    .bp-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 7px 4px;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .bp-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 3px; margin: 10px 0 12px; }
+    .bp-tab { border: none; background: transparent; color: var(--ink-2); font-family: var(--sans); font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
     .bp-tab.active { background: var(--cobalt); color: #fff; }
     .bp-pane { display: none; animation: popIn 0.16s ease; }
     .bp-pane.active { display: block; }
-
-    .bp-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin: 8px 0;
-    }
+    .bp-meta { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
     .tpl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink); margin-top: 10px; }
-    .avoid-note {
-      margin-top: 9px;
-      padding: 9px 11px;
-      border-radius: var(--r-md);
-      background: var(--cherry-soft);
-      color: var(--cherry);
-      font-size: 11.5px;
-      line-height: 1.45;
-    }
+    .avoid-note { margin-top: 9px; padding: 9px 11px; border-radius: var(--r-md); background: var(--cherry-soft); color: var(--cherry); font-size: 11.5px; line-height: 1.45; }
 
     .guide-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
     details.guide-acc { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; }
@@ -513,28 +432,8 @@
     [data-theme="dark"] .tip-note { color: #9ACBFF; }
 
     /* Engine Switcher */
-    .eng-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--line-2);
-      border-radius: var(--r-lg);
-      padding: 4px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-    .eng-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: var(--display);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 6px;
-      border-radius: var(--r-md);
-      cursor: pointer;
-    }
+    .eng-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-lg); padding: 4px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .eng-tab { border: none; background: transparent; color: var(--ink-2); font-family: var(--display); font-size: 13px; font-weight: 700; padding: 8px 6px; border-radius: var(--r-md); cursor: pointer; }
     .eng-tab.active { background: var(--cobalt); color: #fff; }
     .eng-pane { display: none; animation: popIn 0.16s ease; }
     .eng-pane.active { display: block; }
@@ -553,57 +452,27 @@
     .rtag { display: inline-block; font-size: 9.5px; font-weight: 700; background: var(--surface); border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; margin: 4px 3px 0 0; }
 
     /* Toast */
-    .toast {
-      position: fixed;
-      top: 58px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      background: var(--ink);
-      color: var(--bg-top);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 90;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    }
+    .toast { position: fixed; top: 58px; left: 50%; transform: translateX(-50%) translateY(-10px); background: var(--ink); color: var(--bg-top); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 90; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Bottom Nav */
+    /* Floating Cobalt Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
-      max-width: 488px;
-      background: var(--cobalt);
+      max-width: 468px;
+      background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-2) 100%);
       border-radius: 999px;
-      padding: 5px 7px;
+      padding: 6px 8px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       box-shadow: var(--shadow-blue);
       z-index: 50;
     }
-    .bottom-nav button {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      color: rgba(255, 255, 255, 0.72);
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .bottom-nav button .ni { font-size: 14px; line-height: 1.1; }
+    .bottom-nav button { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(255, 255, 255, 0.74); font-family: var(--sans); font-size: 10px; font-weight: 700; padding: 5px 4px; border-radius: 999px; cursor: pointer; }
+    .bottom-nav button svg { width: 17px; height: 17px; }
     .bottom-nav button.active { background: rgba(255, 255, 255, 0.20); color: #fff; }
 
     #hiddenFile { display: none; }
@@ -611,18 +480,21 @@
       .stats { grid-template-columns: repeat(2, 1fr); }
       .recipes, .set-grid, .grid-2 { grid-template-columns: 1fr; }
       .bp-tabs { grid-template-columns: repeat(2, 1fr); }
+      .pie-wrap { flex-direction: column; align-items: stretch; text-align: left; }
+      .pie-ring { margin: 0 auto; }
     }
   </style>
 </head>
 <body>
   <div class="toast" id="toast">Done!</div>
+  <div class="lightbox" id="lightbox"><div class="lightbox-inner" id="lightboxInner"></div></div>
   <input type="file" id="hiddenFile" accept=".json,application/json" />
 
   <div class="app">
     <header class="topbar">
       <div class="brand">
         <strong>Lorebook<em>.</em></strong>
-        <span class="dot-tag">LUMI · ST · JAI</span>
+        <span class="dot-tag">CAFÉ STUDIO</span>
       </div>
       <div class="top-ctrl">
         <div class="seg" role="group" aria-label="Language">
@@ -635,41 +507,44 @@
     </header>
 
     <!-- ============================================================ -->
-    <!-- VIEW 1: SCANNER, SMART FIXES & SIMULATOR                     -->
+    <!-- VIEW 1: SCANNER, PIE CHART & SIMULATOR                       -->
     <!-- ============================================================ -->
     <main class="view active" id="view-audit">
       <section class="cafe-hero">
         <div>
-          <span class="kicker">CAFÉ EDITION · WORLD BOOK STUDIO</span>
+          <span class="hero-script">worldbook &amp; tea ~</span>
           <h1>
             <span class="lang-id">Rapikan Lorebook-mu</span>
             <span class="lang-en">Brew a Cleaner Lorebook</span>
           </h1>
-          <p class="lang-id">Import JSON, edit & atur urutan entry, tes trigger di simulator, lalu export rapi.</p>
-          <p class="lang-en">Import JSON, edit & reorder entries, test triggers live, and export cleanly.</p>
+          <p class="lang-id">Import JSON, cek pie chart token &amp; error, tes trigger langsung, lalu export.</p>
+          <p class="lang-en">Import JSON, inspect health &amp; token charts, simulate triggers, and export.</p>
         </div>
-        <svg class="hero-art" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M55 18L59 8L68 8" stroke="#165DB3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M36 28H74L70 84C69.6 88 66.5 91 62.5 91H47.5C43.5 91 40.4 88 40 84L36 28Z" fill="#FFFFFF" stroke="#165DB3" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M33 28C33 24.5 35.5 22 39 22H71C74.5 22 77 24.5 77 28H33Z" fill="#EAF2FB" stroke="#165DB3" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M38 47H72M39 69H71" stroke="#165DB3" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
-          <text x="44" y="61" fill="#165DB3" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">LORE</text>
-          <circle cx="28" cy="74" r="12" fill="#FDF0EE" stroke="#D14D41" stroke-width="2.2"/>
-          <path d="M28 62C29 57 32 55 35 56" stroke="#D14D41" stroke-width="2" stroke-linecap="round"/>
-          <text x="23" y="78" fill="#D14D41" font-family="Outfit, sans-serif" font-size="11" font-weight="700">✓</text>
-          <path d="M88 30L90 25L92 30L97 32L92 34L90 39L88 34L83 32L88 30Z" fill="#D14D41"/>
-          <circle cx="86" cy="52" r="2.2" fill="#165DB3"/>
+        <svg class="hero-art" viewBox="0 0 124 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M88 22L90.5 16L93 22L99 24.5L93 27L90.5 33L88 27L82 24.5L88 22Z" fill="#D6453A"/>
+          <circle cx="101" cy="44" r="2.6" fill="#1358B0"/>
+          <path d="M62 22L66 11L76 11" stroke="#1358B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 34H84L79 96C78.5 101 74.8 104 70 104H54C49.2 104 45.5 101 45 96L40 34Z" fill="#FFFFFF" stroke="#1358B0" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M36 34C36 30 39 27 43 27H81C85 27 88 30 88 34H36Z" fill="#E3EFFC" stroke="#1358B0" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M42.5 55H81.5M44 79H80" stroke="#1358B0" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <text x="50" y="70" fill="#1358B0" font-family="Outfit, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">LORE</text>
+          <path d="M58 88C58 88 60.5 91 62 91C63.5 91 66 88 66 88" stroke="#1358B0" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="55.5" cy="84.5" r="1.6" fill="#1358B0"/>
+          <circle cx="68.5" cy="84.5" r="1.6" fill="#1358B0"/>
+          <circle cx="30" cy="83" r="14.5" fill="#FDF0EE" stroke="#D6453A" stroke-width="2.3"/>
+          <path d="M30 68.5C31 63 35 61 38.5 62" stroke="#D6453A" stroke-width="2.1" stroke-linecap="round"/>
+          <text x="23" y="88" fill="#D6453A" font-family="Outfit, sans-serif" font-size="13" font-weight="700">%</text>
         </svg>
       </section>
 
       <div class="cobalt-bar" id="dropzone">
         <button type="button" class="cobalt-btn" id="importTriggerBtn">
-          <svg viewBox="0 0 36 36" fill="none"><rect x="6" y="10" width="24" height="19" rx="4.5" stroke="#fff" stroke-width="2"/><path d="M18 22V13.5M18 13.5L14.5 17M18 13.5L21.5 17" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 36 36" fill="none"><rect x="6" y="10" width="24" height="19" rx="5" stroke="#fff" stroke-width="2"/><path d="M18 22.5V14M18 14L14.5 17.5M18 14L21.5 17.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Import JSON</span>
           <small>Lumi / ST / JAI</small>
         </button>
         <button type="button" class="cobalt-btn" id="loadSampleBtn">
-          <svg viewBox="0 0 36 36" fill="none"><rect x="8" y="9" width="20" height="19" rx="4.5" stroke="#fff" stroke-width="2"/><path d="M13 15.5H23M13 20.5H19" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="23.5" cy="21" r="2" fill="#fff"/></svg>
+          <svg viewBox="0 0 36 36" fill="none"><path d="M11 12H25L23.5 26C23.3 27.7 21.9 29 20.2 29H15.8C14.1 29 12.7 27.7 12.5 26L11 12Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12C9.5 10.3 10.8 9 12.5 9H23.5C25.2 9 26.5 10.3 26.5 12H9.5Z" stroke="#fff" stroke-width="2"/><path d="M18 9L19.5 6H22" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
           <span class="lang-id">Coba Demo</span><span class="lang-en">Try Sample</span>
           <small>Chaldea + Regex</small>
         </button>
@@ -691,8 +566,8 @@
       </div>
 
       <div class="jai-banner" id="jaiBanner">
-        <span class="lang-id"><strong>Mode Janitor AI aktif:</strong> Cek keyword plain-word (tanpa regex), skip Sticky/Recursion, cek <strong>Message Depth</strong> & <strong>Inclusion Group</strong>. Pakai <strong>Copy JAI []</strong> buat langsung paste ke editor <code class="tag">&lt;&gt;</code> JAI.</span>
-        <span class="lang-en"><strong>Janitor AI Mode active:</strong> Audits plain-word keys (no regex), skips Sticky/Recursion, checks <strong>Message Depth</strong> & <strong>Inclusion Groups</strong>. Use <strong>Copy JAI []</strong> to paste straight into JAI's <code class="tag">&lt;&gt;</code> editor.</span>
+        <span class="lang-id"><strong>Mode Janitor AI aktif:</strong> Cek keyword plain-word (tanpa regex), skip Sticky/Recursion, cek <strong>Message Depth</strong> &amp; <strong>Inclusion Group</strong>. Pakai <strong>Copy JAI []</strong> buat paste ke editor <code class="tag">&lt;&gt;</code> JAI.</span>
+        <span class="lang-en"><strong>Janitor AI Mode active:</strong> Audits plain-word keys (no regex), skips Sticky/Recursion, checks <strong>Message Depth</strong> &amp; <strong>Inclusion Groups</strong>. Use <strong>Copy JAI []</strong> to paste into JAI's <code class="tag">&lt;&gt;</code> editor.</span>
       </div>
 
       <!-- Loaded Workspace -->
@@ -712,21 +587,22 @@
             </div>
           </details>
 
-          <div class="vip-head">
-            <div>
-              <span class="eyebrow"><span class="lang-id">SKOR KESEHATAN LOREBOOK</span><span class="lang-en">LOREBOOK HEALTH</span></span>
-              <div class="score-num" id="scoreNum">100%</div>
+          <div class="vip-top">
+            <span class="eyebrow" style="margin-bottom:0;">LORE CHECK · ANALYTICS</span>
+            <div class="chart-toggle" role="group" aria-label="Chart View">
+              <button type="button" class="active" data-chart="health">Health</button>
+              <button type="button" data-chart="tokens">Tokens</button>
             </div>
-            <svg width="82" height="50" viewBox="0 0 92 56" fill="none">
-              <circle cx="30" cy="34" r="13" fill="#EAF2FB" stroke="#165DB3" stroke-width="2"/>
-              <circle cx="58" cy="34" r="13" fill="#EAF2FB" stroke="#165DB3" stroke-width="2"/>
-              <circle cx="26" cy="32" r="1.8" fill="#165DB3"/><circle cx="34" cy="32" r="1.8" fill="#165DB3"/>
-              <path d="M27 37.5Q30 40 33 37.5" stroke="#165DB3" stroke-width="1.6" stroke-linecap="round"/>
-              <circle cx="54" cy="32" r="1.8" fill="#165DB3"/><circle cx="62" cy="32" r="1.8" fill="#165DB3"/>
-              <path d="M55 37.5Q58 40 61 37.5" stroke="#165DB3" stroke-width="1.6" stroke-linecap="round"/>
-              <circle cx="23" cy="35.5" r="2" fill="#D14D41" opacity="0.35"/><circle cx="65" cy="35.5" r="2" fill="#D14D41" opacity="0.35"/>
-              <text x="16" y="13" fill="#165DB3" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.08em">LORE CHECK</text>
-            </svg>
+          </div>
+
+          <div class="pie-wrap">
+            <div class="pie-ring" id="pieRing">
+              <div class="pie-hole">
+                <strong id="pieCenterVal">100%</strong>
+                <span id="pieCenterLbl">Health</span>
+              </div>
+            </div>
+            <div class="pie-legend" id="pieLegend"></div>
           </div>
 
           <div class="stats">
@@ -737,7 +613,7 @@
           </div>
 
           <div style="margin-top:13px;padding-top:11px;border-top:1px dashed var(--line-2);">
-            <span class="eyebrow"><span class="lang-id">ALAT 1-KLIK & EXPORT</span><span class="lang-en">1-CLICK TOOLS & EXPORT</span></span>
+            <span class="eyebrow"><span class="lang-id">ALAT 1-KLIK &amp; EXPORT</span><span class="lang-en">1-CLICK TOOLS &amp; EXPORT</span></span>
             <div class="btn-row" style="margin-top:6px;">
               <button type="button" class="btn sm" id="fixWW">✔ Whole Words</button>
               <button type="button" class="btn sm" id="fixDupes">🧹 Dupes</button>
@@ -759,10 +635,7 @@
 
         <section class="card">
           <span class="eyebrow">LIVE CHAT SIMULATOR</span>
-          <h2>
-            <span class="lang-id">Simulasi Pesan RP</span>
-            <span class="lang-en">Simulate Chat Triggers</span>
-          </h2>
+          <h2><span class="lang-id">Simulasi Pesan RP</span><span class="lang-en">Simulate Chat Triggers</span></h2>
           <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Ketik contoh chat buat cek entry mana yang nyala, ketarik <strong>Recursion</strong>, menang <strong>Inclusion Group</strong>, atau ketahan Selective.</p>
           <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Type a sample message to see direct hits, <strong>Recursion</strong> chains, <strong>Inclusion Group</strong> winners, or gated entries.</p>
 
@@ -780,7 +653,7 @@
         </section>
 
         <section class="card">
-          <span class="eyebrow"><span class="lang-id">EDITOR ENTRY & SARAN PINTAR</span><span class="lang-en">ENTRIES EDITOR & SMART FIXES</span></span>
+          <span class="eyebrow"><span class="lang-id">EDITOR ENTRY &amp; SARAN PINTAR</span><span class="lang-en">ENTRIES EDITOR &amp; SMART FIXES</span></span>
           <div class="pill-row" id="filterBar" style="margin-top:4px;">
             <button type="button" class="pill active" data-filter="all">All</button>
             <button type="button" class="pill" data-filter="issues">Has Issues</button>
@@ -798,12 +671,9 @@
     <main class="view" id="view-regex">
       <section class="cobalt-card">
         <span class="eyebrow">SMART REGEX BUILDER</span>
-        <h2>
-          <span class="lang-id">Pembuat Regex Pintar</span>
-          <span class="lang-en">Smart Stem-Compressing Builder</span>
-        </h2>
+        <h2><span class="lang-id">Pembuat Regex Pintar</span><span class="lang-en">Smart Stem-Compressing Builder</span></h2>
         <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Tulis variasi kata dipisah koma (misal <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Langsung diringkas jadi 1 regex rapi buat ST / Lumi Rx.</p>
-        <p class="lang-en" style="font-size:12.5px;">Type word variations separated by commas (e.g. <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Auto-factors stems, accents & hyphens for ST / Lumi Rx.</p>
+        <p class="lang-en" style="font-size:12.5px;">Type word variations separated by commas (e.g. <code class="tag" style="background:rgba(255,255,255,0.18);color:#fff;">Rayshift, rayshifting</code>). Auto-factors stems, accents &amp; hyphens for ST / Lumi Rx.</p>
 
         <div style="margin-top:11px;">
           <label class="label" for="bWords"><span class="lang-id">Kata / Variasi (pisah koma)</span><span class="lang-en">Words / Variations (comma-separated)</span></label>
@@ -849,10 +719,7 @@
 
       <section class="card">
         <span class="eyebrow">LIVE TESTER</span>
-        <h2>
-          <span class="lang-id">Tes Regex Langsung</span>
-          <span class="lang-en">Test Pattern on Sample RP Text</span>
-        </h2>
+        <h2><span class="lang-id">Tes Regex Langsung</span><span class="lang-en">Test Pattern on Sample RP Text</span></h2>
         <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
           <div><label class="label" for="rxPattern"><span class="lang-id">Pola Regex</span><span class="lang-en">Regex Pattern</span></label><input id="rxPattern" class="input mono" value="/\bRayshift(?:s|ed|ing)?\b/i" /></div>
           <div><label class="label" for="rxSample"><span class="lang-id">Contoh Teks RP</span><span class="lang-en">Sample RP Text</span></label><textarea id="rxSample" class="textarea">We are about to Rayshift into Fuyuki! Earlier we rayshifted twice, and Mash says rayshifting always makes her dizzy.</textarea></div>
@@ -863,35 +730,84 @@
 
       <section class="card">
         <span class="eyebrow"><span class="lang-id">KOLEKSI POLA</span><span class="lang-en">PATTERNS LIBRARY</span></span>
-        <h2>
-          <span class="lang-id">Contoh Pola Regex Siap Pakai</span>
-          <span class="lang-en">Ready-to-Use Regex Patterns</span>
-        </h2>
+        <h2><span class="lang-id">Contoh Pola Regex Siap Pakai</span><span class="lang-en">Ready-to-Use Regex Patterns</span></h2>
         <div id="rxExamples" style="margin-top:10px;"></div>
       </section>
     </main>
 
     <!-- ============================================================ -->
-    <!-- VIEW 3: GUIDE (TUTOR BIKIN LOREBOOK + BLUEPRINT 4 KATEGORI)  -->
+    <!-- VIEW 3: GUIDE (VISUAL FLOW + BLUEPRINTS + TUTORIAL)          -->
     <!-- ============================================================ -->
     <main class="view" id="view-guide">
       <section class="cobalt-card">
         <span class="eyebrow"><span class="lang-id">TUTORIAL LOREBOOK</span><span class="lang-en">LOREBOOK TUTORIAL</span></span>
-        <h2>
-          <span class="lang-id">Cara Bikin Lorebook yang Enak & Rapi</span>
-          <span class="lang-en">How to Write a Great Lorebook</span>
-        </h2>
+        <h2><span class="lang-id">Cara Bikin Lorebook yang Enak &amp; Rapi</span><span class="lang-en">How to Write a Great Lorebook</span></h2>
         <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Lorebook itu contekan on-demand buat AI: isinya cuma masuk ke prompt pas keyword-nya disebut di chat. Token jadi irit, bot nggak gampang lupa, dan cerita tetap konsisten.</p>
         <p class="lang-en" style="font-size:12.5px;">A Lorebook is an on-demand cheat sheet for the AI: entries only inject when their keywords appear in chat—saving tokens and keeping long RPs sharp.</p>
       </section>
 
-      <!-- 01: INTERACTIVE 4-CATEGORY BLUEPRINT (WORLD / LOCATION / NPC / NSFW) -->
+      <!-- BUILT-IN VISUAL DIAGRAM: HOW LOREBOOK WORKS -->
+      <section class="card">
+        <span class="eyebrow"><span class="lang-id">VISUAL CHEAT-SHEET</span><span class="lang-en">VISUAL CHEAT-SHEET</span></span>
+        <h2><span class="lang-id">Alur Kerja Lorebook di Prompt</span><span class="lang-en">How Lorebooks Inject Into Prompts</span></h2>
+        <div class="visual-card" data-img-slot="how_to">
+          <svg viewBox="0 0 420 218" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="218" rx="14" fill="#FDFBF3"/>
+            <!-- Step 1: Chat Message -->
+            <rect x="14" y="16" width="176" height="62" rx="12" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.8"/>
+            <text x="26" y="34" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">1. YOUR CHAT MESSAGE</text>
+            <text x="26" y="53" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="11">"Let's meet at the</text>
+            <rect x="118" y="42" width="59" height="16" rx="5" fill="#FAD77A"/>
+            <text x="123" y="53" fill="#132238" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">cafeteria</text>
+            <text x="26" y="68" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="11">after lunch!"</text>
+
+            <!-- Arrow down -->
+            <path d="M102 82V104M102 104L97 98M102 104L107 98" stroke="#D6453A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="110" y="85" width="76" height="15" rx="7.5" fill="#FDF0EE"/>
+            <text x="117" y="96" fill="#D6453A" font-family="Outfit, sans-serif" font-size="8.5" font-weight="700">KEY MATCHED!</text>
+
+            <!-- Step 2: Matched Entry -->
+            <rect x="14" y="110" width="176" height="92" rx="12" fill="#E8F8F1" stroke="#1D825A" stroke-width="1.8"/>
+            <text x="26" y="128" fill="#1D825A" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.05em">2. LOREBOOK ENTRY FIRES</text>
+            <text x="26" y="145" fill="#132238" font-family="Outfit, sans-serif" font-size="11.5" font-weight="700">📍 Chaldea Cafeteria</text>
+            <text x="26" y="160" fill="#5F7087" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">- Open 24/7, staffed by EMIYA</text>
+            <text x="26" y="173" fill="#5F7087" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">- Free hot meals &amp; coffee</text>
+            <rect x="26" y="182" width="68" height="13" rx="6.5" fill="#FFFFFF"/>
+            <text x="32" y="191" fill="#1D825A" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">Whole Words ✓</text>
+            <rect x="99" y="182" width="46" height="13" rx="6.5" fill="#FFFFFF"/>
+            <text x="106" y="191" fill="#1358B0" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">~75 tok</text>
+
+            <!-- Arrow right to Prompt Stack -->
+            <path d="M194 156H222M222 156L216 151M222 156L216 161" stroke="#1358B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Step 3: Prompt Stack Sent to AI -->
+            <rect x="228" y="16" width="178" height="186" rx="14" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.8"/>
+            <text x="240" y="34" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">3. FINAL AI PROMPT STACK</text>
+
+            <rect x="240" y="43" width="154" height="24" rx="7" fill="#E3EFFC"/>
+            <text x="249" y="58" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">★ Constant: World (Order 10)</text>
+
+            <rect x="240" y="73" width="154" height="24" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
+            <text x="249" y="88" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Character Card + Persona</text>
+
+            <rect x="240" y="103" width="154" height="32" rx="7" fill="#E8F8F1" stroke="#1D825A" stroke-width="1.4"/>
+            <text x="249" y="117" fill="#1D825A" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">✨ Injected: Cafeteria</text>
+            <text x="249" y="129" fill="#1D825A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">Only sent when triggered!</text>
+
+            <rect x="240" y="141" width="154" height="24" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
+            <text x="249" y="156" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600">Recent Chat History...</text>
+
+            <rect x="240" y="171" width="154" height="20" rx="10" fill="#1358B0"/>
+            <text x="266" y="184" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="9" font-weight="700">Top stays cached ⚡</text>
+          </svg>
+          <div class="visual-cap"><span><span class="lang-id">Diagram: Alur injeksi Lorebook</span><span class="lang-en">Diagram: Lorebook Injection Flow</span></span><em>Tap to zoom ⤢</em></div>
+        </div>
+      </section>
+
+      <!-- 01: 4-CATEGORY BLUEPRINTS -->
       <section class="card">
         <span class="eyebrow"><span class="lang-id">01 · CONTOH ENTRY YANG BAGUS</span><span class="lang-en">01 · WHAT A GOOD ENTRY LOOKS LIKE</span></span>
-        <h2>
-          <span class="lang-id">Blueprint: World, Lokasi, NPC & NSFW</span>
-          <span class="lang-en">Blueprints: World, Location, NPC & NSFW</span>
-        </h2>
+        <h2><span class="lang-id">Blueprint: World, Lokasi, NPC &amp; NSFW</span><span class="lang-en">Blueprints: World, Location, NPC &amp; NSFW</span></h2>
         <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Pilih kategori di bawah buat lihat apa yang bikin entry-nya bagus, setting wajibnya, plus template siap copas.</p>
         <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Pick a category below to see what makes it work, exact settings, a copy-ready template, and what to avoid.</p>
 
@@ -902,30 +818,21 @@
           <button type="button" class="bp-tab" data-bp="nsfw">🔥 NSFW</button>
         </div>
 
-        <!-- BP 1: WORLD LORE / SETTING -->
         <div class="bp-pane active" id="bp-world">
           <div class="guide-body" style="border-top:none;margin-top:0;padding-top:0;">
             <ul class="lang-id">
               <li><strong>Isi yang bagus:</strong> Cukup aturan main dunia yang langsung ngaruh ke RP—era, lokasi umum, vibe/tone cerita, aturan sosial/sihir, dan 1–2 istilah inti.</li>
-              <li><strong>Jangan tulis novel sejarah:</strong> Sejarah 500 tahun lalu nggak perlu dimasukin ke Constant kalau nggak pernah dibahas tiap chat. Pisah jadi entry terpisah pakai keyword khusus.</li>
-              <li><strong>Setting wajib:</strong> Nyalakan <code class="tag">Constant: ON</code> (cuma untuk aturan inti), taruh paling atas (<code class="tag">Order 5–20</code>) supaya prompt cache aman, dan nyalakan <code class="tag">Prevent Recursion</code>.</li>
+              <li><strong>Jangan tulis novel sejarah:</strong> Sejarah 500 tahun lalu nggak perlu dimasukin ke Constant kalau nggak dibahas tiap chat. Pisah jadi entry pakai keyword khusus.</li>
+              <li><strong>Setting wajib:</strong> <code class="tag">Constant: ON</code> (cuma aturan inti), <code class="tag">Order 5–20</code> paling atas buat prompt cache, dan <code class="tag">Prevent Recursion: ON</code>.</li>
             </ul>
             <ul class="lang-en">
-              <li><strong>What makes it good:</strong> Only rules that actively shape RP—era, setting, tone, magic/social rules, and core terminology.</li>
-              <li><strong>Skip history essays:</strong> Don't dump 500 years of lore into a Constant entry. Split deep history into keyword-triggered entries.</li>
+              <li><strong>What makes it good:</strong> Only rules that actively shape RP—era, setting, tone, magic/social rules, and core terms.</li>
+              <li><strong>Skip history essays:</strong> Split deep history into keyword-triggered entries instead of bloating Constant.</li>
               <li><strong>Key settings:</strong> <code class="tag">Constant: ON</code> (core rules only), <code class="tag">Order 5–20</code> at top for prefix caching, and <code class="tag">Prevent Recursion: ON</code>.</li>
             </ul>
           </div>
-          <div class="bp-meta">
-            <span class="badge ok">Constant ON</span>
-            <span class="badge info">Order 5–20</span>
-            <span class="badge info">100–220 tok</span>
-            <span class="badge warn">Prevent Rec</span>
-          </div>
-          <div class="tpl-head">
-            <span><span class="lang-id">Contoh World Setting (~95 token)</span><span class="lang-en">World Setting Example (~95 tokens)</span></span>
-            <button type="button" class="btn sm tpl-cp" data-tpl="world">📋 Copy</button>
-          </div>
+          <div class="bp-meta"><span class="badge ok">Constant ON</span><span class="badge info">Order 5–20</span><span class="badge info">100–220 tok</span><span class="badge warn">Prevent Rec</span></div>
+          <div class="tpl-head"><span><span class="lang-id">Contoh World Setting (~95 token)</span><span class="lang-en">World Setting Example (~95 tokens)</span></span><button type="button" class="btn sm tpl-cp" data-tpl="world">📋 Copy</button></div>
           <div class="code-out" id="tpl-world">&lt;world&gt;
 # World Setting: Chaldea
 - Era: Modern day. Location: Secret observatory hidden in the snowy mountains of Antarctica.
@@ -933,72 +840,48 @@
 - Premise: Chaldea monitors human history and sends Masters + summoned Heroic Spirits (Servants) via Rayshift to fix Singularities.
 - Daily Life: Between missions, Servants live freely inside the facility alongside human staff.
 &lt;/world&gt;</div>
-          <div class="avoid-note">
-            <span class="lang-id"><strong>✕ Hindari:</strong> Menaruh 5+ entry Constant panjang (total &gt;600 token) atau ngulang deskripsi yang sudah ada di Scenario Char Card.</span>
-            <span class="lang-en"><strong>✕ Avoid:</strong> Stacking 5+ bulky Constant entries (&gt;600 tokens total) or repeating facts already written in your Char Card's Scenario.</span>
-          </div>
+          <div class="avoid-note"><span class="lang-id"><strong>✕ Hindari:</strong> Menaruh 5+ entry Constant panjang (total &gt;600 token) atau ngulang deskripsi yang sudah ada di Scenario Char Card.</span><span class="lang-en"><strong>✕ Avoid:</strong> Stacking 5+ bulky Constant entries (&gt;600 tokens total) or repeating facts already in your Char Card's Scenario.</span></div>
         </div>
 
-        <!-- BP 2: LOCATION -->
         <div class="bp-pane" id="bp-loc">
           <div class="guide-body" style="border-top:none;margin-top:0;padding-top:0;">
             <ul class="lang-id">
-              <li><strong>Isi yang bagus:</strong> Kasih detail yang bisa dipakai karakter buat interaksi—tata ruang, benda khas, suasana/pencahayaan, bau/suara, dan siapa yang biasanya nongkrong di situ.</li>
-              <li><strong>Keyword:</strong> Pakai nama tempat + benda ikoniknya (<code class="tag">cafeteria, dining hall, kitchen, emiya</code>). Kalau ada banyak ruangan di satu gedung, gabung dalam satu <strong>Inclusion Group</strong> biar nggak bentrok.</li>
+              <li><strong>Isi yang bagus:</strong> Detail yang bisa dipakai karakter buat interaksi—tata ruang, benda khas, pencahayaan/suasana, dan siapa yang biasanya nongkrong di situ.</li>
+              <li><strong>Keyword:</strong> Nama tempat + benda ikonik (<code class="tag">cafeteria, dining hall, kitchen, emiya</code>). Gabung ruangan yang bersaing di 1 <strong>Inclusion Group</strong>.</li>
               <li><strong>Setting wajib:</strong> <code class="tag">Match Whole Words: ON</code>, <code class="tag">Order 85–110</code>, <code class="tag">Sticky 2–3</code> (ST/Lumi) atau <code class="tag">Depth 3</code> (JAI).</li>
             </ul>
             <ul class="lang-en">
-              <li><strong>What makes it good:</strong> Interactive details the AI can actually play with—layout, signature props, lighting/vibe, and who usually hangs out there.</li>
-              <li><strong>Keywords:</strong> Place name + iconic objects (<code class="tag">cafeteria, dining hall, kitchen, emiya</code>). Group competing rooms in an <strong>Inclusion Group</strong>.</li>
+              <li><strong>What makes it good:</strong> Interactive details the AI can actually use—layout, signature props, lighting/vibe, and regulars.</li>
+              <li><strong>Keywords:</strong> Place name + iconic items (<code class="tag">cafeteria, dining hall, kitchen, emiya</code>). Group competing rooms in an <strong>Inclusion Group</strong>.</li>
               <li><strong>Key settings:</strong> <code class="tag">Match Whole Words: ON</code>, <code class="tag">Order 85–110</code>, <code class="tag">Sticky 2–3</code> (ST/Lumi) or <code class="tag">Depth 3</code> (JAI).</li>
             </ul>
           </div>
-          <div class="bp-meta">
-            <span class="badge ok">Whole Words ON</span>
-            <span class="badge info">Order 85–110</span>
-            <span class="badge info">60–140 tok</span>
-            <span class="badge warn">Sticky 2–3 / Depth 3</span>
-          </div>
-          <div class="tpl-head">
-            <span><span class="lang-id">Contoh Location (~75 token)</span><span class="lang-en">Location Example (~75 tokens)</span></span>
-            <button type="button" class="btn sm tpl-cp" data-tpl="loc">📋 Copy</button>
-          </div>
+          <div class="bp-meta"><span class="badge ok">Whole Words ON</span><span class="badge info">Order 85–110</span><span class="badge info">60–140 tok</span><span class="badge warn">Sticky 2–3 / Depth 3</span></div>
+          <div class="tpl-head"><span><span class="lang-id">Contoh Location (~75 token)</span><span class="lang-en">Location Example (~75 tokens)</span></span><button type="button" class="btn sm tpl-cp" data-tpl="loc">📋 Copy</button></div>
           <div class="code-out" id="tpl-loc">&lt;location&gt;
 # Chaldea Cafeteria
 - Bright communal dining hall inside Chaldea HQ, open 24/7 with long tables and an open kitchen counter.
 - Staffed by EMIYA and the kitchen team; serves free hot meals and coffee around the clock.
 - Vibe: loud and chaotic during lunch rush; warm, dim, and quiet late at night.
 &lt;/location&gt;</div>
-          <div class="avoid-note">
-            <span class="lang-id"><strong>✕ Hindari:</strong> Cuma nulis "ruangan besar dan bagus" tanpa detail, atau pakai kata umum kayak <code class="tag">room</code>, <code class="tag">door</code>, <code class="tag">table</code> sebagai keyword sendirian.</span>
-            <span class="lang-en"><strong>✕ Avoid:</strong> Vague fluff ("a big nice room") or standalone generic keys like <code class="tag">room</code>, <code class="tag">door</code>, or <code class="tag">table</code>.</span>
-          </div>
+          <div class="avoid-note"><span class="lang-id"><strong>✕ Hindari:</strong> Cuma nulis "ruangan besar dan bagus" tanpa detail, atau pakai kata umum kayak <code class="tag">room</code>, <code class="tag">door</code>, <code class="tag">table</code> sebagai keyword sendirian.</span><span class="lang-en"><strong>✕ Avoid:</strong> Vague fluff ("a big nice room") or standalone generic keys like <code class="tag">room</code>, <code class="tag">door</code>, or <code class="tag">table</code>.</span></div>
         </div>
 
-        <!-- BP 3: SIDE NPC -->
         <div class="bp-pane" id="bp-npc">
           <div class="guide-body" style="border-top:none;margin-top:0;padding-top:0;">
             <ul class="lang-id">
-              <li><strong>Isi yang bagus:</strong> Cukup info yang langsung kerasa pas ngobrol—peran/jabatan, ciri fisik mencolok (1 baris), sifat & gaya bicara, serta hubungannya sama <code class="tag">{{char}}</code> atau <code class="tag">{{user}}</code>.</li>
-              <li><strong>Keyword:</strong> Nama lengkap, panggilan/nickname, dan gelar/pekerjaan (<code class="tag">Mash, Kyrielight, Shielder</code>). Hindari kata profesi terlalu umum kalau ada banyak NPC.</li>
-              <li><strong>Setting wajib:</strong> <code class="tag">Order 120–150</code>, <code class="tag">Prevent Recursion: ON</code> (biar teks background NPC nggak narik 5 entry lain sekaligus).</li>
+              <li><strong>Isi yang bagus:</strong> Info yang langsung kerasa pas ngobrol—peran/jabatan, ciri fisik mencolok (1 baris), sifat &amp; gaya bicara, plus hubungannya sama <code class="tag">{{char}}</code> / <code class="tag">{{user}}</code>.</li>
+              <li><strong>Keyword:</strong> Nama lengkap, panggilan/nickname, dan gelar khas (<code class="tag">Mash, Kyrielight, Shielder</code>).</li>
+              <li><strong>Setting wajib:</strong> <code class="tag">Order 120–150</code>, <code class="tag">Prevent Recursion: ON</code> (biar teks background NPC nggak narik entry lain).</li>
             </ul>
             <ul class="lang-en">
-              <li><strong>What makes it good:</strong> Only what matters in conversation—role, 1-line visual hooks, personality/speech quirk, and relationship to <code class="tag">{{char}}</code> / <code class="tag">{{user}}</code>.</li>
+              <li><strong>What makes it good:</strong> Only what shows up in conversation—role, 1-line visual hooks, speech quirk, and relationship to <code class="tag">{{char}}</code> / <code class="tag">{{user}}</code>.</li>
               <li><strong>Keywords:</strong> Full name, nickname, and unique title (<code class="tag">Mash, Kyrielight, Shielder</code>).</li>
               <li><strong>Key settings:</strong> <code class="tag">Order 120–150</code>, <code class="tag">Prevent Recursion: ON</code> (stops NPC lore from chaining unrelated entries).</li>
             </ul>
           </div>
-          <div class="bp-meta">
-            <span class="badge ok">5–12 Keys</span>
-            <span class="badge info">Order 120–150</span>
-            <span class="badge info">100–200 tok</span>
-            <span class="badge warn">Prevent Rec</span>
-          </div>
-          <div class="tpl-head">
-            <span><span class="lang-id">Contoh Side NPC (~95 token)</span><span class="lang-en">Side NPC Example (~95 tokens)</span></span>
-            <button type="button" class="btn sm tpl-cp" data-tpl="npc">📋 Copy</button>
-          </div>
+          <div class="bp-meta"><span class="badge ok">5–12 Keys</span><span class="badge info">Order 120–150</span><span class="badge info">100–200 tok</span><span class="badge warn">Prevent Rec</span></div>
+          <div class="tpl-head"><span><span class="lang-id">Contoh Side NPC (~95 token)</span><span class="lang-en">Side NPC Example (~95 tokens)</span></span><button type="button" class="btn sm tpl-cp" data-tpl="npc">📋 Copy</button></div>
           <div class="code-out" id="tpl-npc">&lt;npc&gt;
 # Mash Kyrielight
 - Role: Demi-Servant (Shielder) and Chaldea's primary frontline defender.
@@ -1006,36 +889,24 @@
 - Personality: polite, earnest, protective, easily flustered; always calls {{user}} "Senpai".
 - Notes: carries a massive cross-shaped shield (Lord Chaldeas) during missions.
 &lt;/npc&gt;</div>
-          <div class="avoid-note">
-            <span class="lang-id"><strong>✕ Hindari:</strong> Bikin Side NPC sepanjang Character Card utama (500+ token). Kalau terlalu detail, AI malah sering ketukar kepribadian sama <code class="tag">{{char}}</code>.</span>
-            <span class="lang-en"><strong>✕ Avoid:</strong> Writing a 500-token mini Char Card for a side NPC—it bloats context and makes the AI bleed traits into <code class="tag">{{char}}</code>.</span>
-          </div>
+          <div class="avoid-note"><span class="lang-id"><strong>✕ Hindari:</strong> Bikin Side NPC sepanjang Character Card utama (500+ token). Kalau terlalu detail, AI malah sering ketukar kepribadian sama <code class="tag">{{char}}</code>.</span><span class="lang-en"><strong>✕ Avoid:</strong> Writing a 500-token mini Char Card for a side NPC—it bloats context and makes traits bleed into <code class="tag">{{char}}</code>.</span></div>
         </div>
 
-        <!-- BP 4: NSFW / INTIMACY -->
         <div class="bp-pane" id="bp-nsfw">
           <div class="guide-body" style="border-top:none;margin-top:0;padding-top:0;">
             <ul class="lang-id">
-              <li><strong>Isi yang bagus:</strong> Fokus ke dinamika pas lagi intim—preferensi/kink, ritme (<em>pacing</em>), reaksi fisik & gaya bicara (vocal/dirty talk), plus batas keras (<em>hard limits</em>) karakter.</li>
-              <li><strong>Kunci Anti-Bocor (WAJIB):</strong> Nyalakan <code class="tag">Selective: ON (AND ANY)</code>! Taruh kata situasional di Primary (<code class="tag">undress, naked, intimate, arouse</code>) dan kata eksplisit di Secondary (<code class="tag">cock, pussy, thrust, moan, orgasm</code>). Jadi baru aktif kalau dua-duanya muncul.</li>
+              <li><strong>Isi yang bagus:</strong> Fokus ke dinamika pas lagi intim—preferensi/kink, ritme (<em>pacing</em>), reaksi fisik &amp; gaya bicara (vocal/dirty talk), plus batas keras karakter.</li>
+              <li><strong>Kunci Anti-Bocor (WAJIB):</strong> Nyalakan <code class="tag">Selective: ON (AND ANY)</code>! Taruh kata situasional di Primary (<code class="tag">undress, naked, intimate, arouse</code>) dan kata eksplisit di Secondary (<code class="tag">cock, pussy, thrust, moan, orgasm</code>).</li>
               <li><strong>Setting wajib:</strong> <code class="tag">Order 220+</code>, matikan Recursion (<code class="tag">Prevent + Exclude Rec</code>), pakai <code class="tag">Sticky 5</code> (ST/Lumi) atau <code class="tag">Depth 1–2</code> (JAI).</li>
             </ul>
             <ul class="lang-en">
-              <li><strong>What makes it good:</strong> Focus strictly on intimate dynamics—preferences/kinks, pacing, physical & vocal reactions, and character boundaries.</li>
-              <li><strong>Leak-Proof Gate (MUST DO):</strong> Turn <code class="tag">Selective: ON (AND ANY)</code>! Put situational words in Primary (<code class="tag">undress, naked, intimate</code>) and explicit words in Secondary (<code class="tag">cock, pussy, thrust, moan, orgasm</code>) so SFW romance never triggers it.</li>
+              <li><strong>What makes it good:</strong> Focus strictly on intimate dynamics—preferences/kinks, pacing, physical &amp; vocal reactions, and boundaries.</li>
+              <li><strong>Leak-Proof Gate (MUST DO):</strong> Turn <code class="tag">Selective: ON (AND ANY)</code>! Put situational words in Primary (<code class="tag">undress, naked, intimate</code>) and explicit words in Secondary (<code class="tag">cock, pussy, thrust, moan, orgasm</code>).</li>
               <li><strong>Key settings:</strong> <code class="tag">Order 220+</code>, <code class="tag">Prevent + Exclude Rec</code>, <code class="tag">Sticky 5</code> (ST/Lumi) or <code class="tag">Depth 1–2</code> (JAI).</li>
             </ul>
           </div>
-          <div class="bp-meta">
-            <span class="badge err">Selective ON</span>
-            <span class="badge info">Order 220+</span>
-            <span class="badge info">100–180 tok</span>
-            <span class="badge warn">Sticky 5 / JAI Depth 1</span>
-          </div>
-          <div class="tpl-head">
-            <span><span class="lang-id">Contoh NSFW / Intimacy (~95 token)</span><span class="lang-en">NSFW / Intimacy Example (~95 tokens)</span></span>
-            <button type="button" class="btn sm tpl-cp" data-tpl="nsfw">📋 Copy</button>
-          </div>
+          <div class="bp-meta"><span class="badge err">Selective ON</span><span class="badge info">Order 220+</span><span class="badge info">100–180 tok</span><span class="badge warn">Sticky 5 / JAI Depth 1</span></div>
+          <div class="tpl-head"><span><span class="lang-id">Contoh NSFW / Intimacy (~95 token)</span><span class="lang-en">NSFW / Intimacy Example (~95 tokens)</span></span><button type="button" class="btn sm tpl-cp" data-tpl="nsfw">📋 Copy</button></div>
           <div class="code-out" id="tpl-nsfw">&lt;intimacy&gt;
 # Intimate Behavior
 - Dynamic: Confident and attentive; starts slow and teasing before losing composure when provoked.
@@ -1043,85 +914,30 @@
 - Vocal Style: Breathy murmurs and dry teasing at first; drops formality and gets blunt/rough near climax.
 - Pacing: Never rushes straight to penetration; reacts explicitly to {{user}}'s cues and physical responses.
 &lt;/intimacy&gt;</div>
-          <div class="avoid-note">
-            <span class="lang-id"><strong>✕ Hindari:</strong> Menaruh kata <code class="tag">bed</code>, <code class="tag">kiss</code>, atau <code class="tag">touch</code> di Primary tanpa Secondary Keys. Akibatnya baru pelukan SFW aja bot langsung mendadak eksplisit.</span>
-            <span class="lang-en"><strong>✕ Avoid:</strong> Putting <code class="tag">bed</code>, <code class="tag">kiss</code>, or <code class="tag">touch</code> in Primary without Secondary Keys—SFW hugs will instantly derail into explicit scenes.</span>
-          </div>
+          <div class="avoid-note"><span class="lang-id"><strong>✕ Hindari:</strong> Menaruh kata <code class="tag">bed</code>, <code class="tag">kiss</code>, atau <code class="tag">touch</code> di Primary tanpa Secondary Keys—baru pelukan SFW aja bot langsung mendadak eksplisit.</span><span class="lang-en"><strong>✕ Avoid:</strong> Putting <code class="tag">bed</code>, <code class="tag">kiss</code>, or <code class="tag">touch</code> in Primary without Secondary Keys—SFW hugs will derail into explicit scenes.</span></div>
         </div>
       </section>
 
       <!-- 02: 5-STEP WORKFLOW -->
       <section class="card">
         <span class="eyebrow"><span class="lang-id">02 · ALUR BIKIN DARI NOL</span><span class="lang-en">02 · 5-STEP WORKFLOW</span></span>
-        <h2>
-          <span class="lang-id">Urutan Bikin Lorebook Biar Nggak Pusing</span>
-          <span class="lang-en">Build a Lorebook in 5 Steps</span>
-        </h2>
+        <h2><span class="lang-id">Urutan Bikin Lorebook Biar Nggak Pusing</span><span class="lang-en">Build a Lorebook in 5 Steps</span></h2>
         <div class="step-list">
-          <div class="step-item">
-            <div class="step-num">1</div>
-            <div class="step-txt">
-              <strong class="lang-id">Pisahkan Char Card vs Lorebook</strong>
-              <strong class="lang-en">Separate Char Card vs. Lorebook</strong>
-              <span class="lang-id">Sifat inti & tampilan <code class="tag">{{char}}</code> tetap di Char Card. Lorebook cukup buat dunia, lokasi, side NPC, dan perilaku khusus (seperti NSFW).</span>
-              <span class="lang-en">Keep <code class="tag">{{char}}</code>'s core traits on the Char Card. Use the Lorebook for world rules, locations, side NPCs, and situational modules.</span>
-            </div>
-          </div>
-          <div class="step-item">
-            <div class="step-num">2</div>
-            <div class="step-txt">
-              <strong class="lang-id">Buat 1–2 Entry Constant Dulu</strong>
-              <strong class="lang-en">Start with 1–2 Constant Entries</strong>
-              <span class="lang-id">Isi aturan dasar dunia & daftar singkat NPC biar AI selalu punya peta besar. Taruh di <code class="tag">Order 5–20</code>.</span>
-              <span class="lang-en">Add core world rules & a short cast list so the AI always has its bearings. Keep at <code class="tag">Order 5–20</code>.</span>
-            </div>
-          </div>
-          <div class="step-item">
-            <div class="step-num">3</div>
-            <div class="step-txt">
-              <strong class="lang-id">Pecah per Topik + Tulis Pakai Bullet</strong>
-              <strong class="lang-en">Split by Topic + Write in Bullets</strong>
-              <span class="lang-id">1 entry = 1 topik. Pakai format poin di dalam tag XML kayak contoh Blueprint di atas, dan jaga token tetap ramping.</span>
-              <span class="lang-en">1 entry = 1 topic. Use bulleted XML tags like the Blueprints above and keep token counts lean.</span>
-            </div>
-          </div>
-          <div class="step-item">
-            <div class="step-num">4</div>
-            <div class="step-txt">
-              <strong class="lang-id">Pasang Keyword & Kunci yang Sensitif</strong>
-              <strong class="lang-en">Set Clean Keywords & Gate Sensitive Entries</strong>
-              <span class="lang-id">Nyalakan <code class="tag">Match Whole Words</code>, hindari kata umum sendirian, dan wajib pakai Secondary Keys buat NSFW.</span>
-              <span class="lang-en">Enable <code class="tag">Match Whole Words</code>, avoid broad standalone words, and always gate NSFW with Secondary Keys.</span>
-            </div>
-          </div>
-          <div class="step-item">
-            <div class="step-num">5</div>
-            <div class="step-txt">
-              <strong class="lang-id">Tes di Simulator, Lalu Export sesuai Engine</strong>
-              <strong class="lang-en">Test in Simulator, Then Export for Your Engine</strong>
-              <span class="lang-id">Coba 3–4 kalimat RP biasa di Simulator tab Scanner. Setelah bersih, cek tab <strong>Engines</strong> buat setting ST, Lumiverse, atau JAI.</span>
-              <span class="lang-en">Run 3–4 normal RP messages in the Scanner's Simulator. Once clean, check the <strong>Engines</strong> tab for ST, Lumiverse, or JAI export steps.</span>
-            </div>
-          </div>
+          <div class="step-item"><div class="step-num">1</div><div class="step-txt"><strong class="lang-id">Pisahkan Char Card vs Lorebook</strong><strong class="lang-en">Separate Char Card vs. Lorebook</strong><span class="lang-id">Sifat inti &amp; tampilan <code class="tag">{{char}}</code> tetap di Char Card. Lorebook cukup buat dunia, lokasi, side NPC, dan perilaku khusus.</span><span class="lang-en">Keep <code class="tag">{{char}}</code>'s core traits on the Char Card. Use the Lorebook for world rules, locations, side NPCs, and situational modules.</span></div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-txt"><strong class="lang-id">Buat 1–2 Entry Constant Dulu</strong><strong class="lang-en">Start with 1–2 Constant Entries</strong><span class="lang-id">Isi aturan dasar dunia &amp; daftar singkat NPC biar AI selalu punya peta besar. Taruh di <code class="tag">Order 5–20</code>.</span><span class="lang-en">Add core world rules &amp; a short cast list so the AI always has its bearings. Keep at <code class="tag">Order 5–20</code>.</span></div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-txt"><strong class="lang-id">Pecah per Topik + Tulis Pakai Bullet</strong><strong class="lang-en">Split by Topic + Write in Bullets</strong><span class="lang-id">1 entry = 1 topik. Pakai format poin di dalam tag XML kayak contoh Blueprint di atas, dan jaga token tetap ramping.</span><span class="lang-en">1 entry = 1 topic. Use bulleted XML tags like the Blueprints above and keep token counts lean.</span></div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-txt"><strong class="lang-id">Pasang Keyword &amp; Kunci yang Sensitif</strong><strong class="lang-en">Set Clean Keywords &amp; Gate Sensitive Entries</strong><span class="lang-id">Nyalakan <code class="tag">Match Whole Words</code>, hindari kata umum sendirian, dan wajib pakai Secondary Keys buat NSFW.</span><span class="lang-en">Enable <code class="tag">Match Whole Words</code>, avoid broad standalone words, and always gate NSFW with Secondary Keys.</span></div></div>
+          <div class="step-item"><div class="step-num">5</div><div class="step-txt"><strong class="lang-id">Tes di Simulator, Lalu Export sesuai Engine</strong><strong class="lang-en">Test in Simulator, Then Export for Your Engine</strong><span class="lang-id">Coba 3–4 kalimat RP biasa di Simulator tab Scanner. Setelah bersih, cek tab <strong>Engines</strong> buat setting ST, Lumiverse, atau JAI.</span><span class="lang-en">Run 3–4 normal RP messages in the Simulator. Once clean, check the <strong>Engines</strong> tab for ST, Lumiverse, or JAI export steps.</span></div></div>
         </div>
       </section>
 
-      <!-- 03: MAX TOKENS PER ENTRY -->
+      <!-- 03: MAX TOKENS -->
       <section class="card">
         <span class="eyebrow"><span class="lang-id">03 · BATAS TOKEN</span><span class="lang-en">03 · TOKEN LIMITS</span></span>
-        <h2>
-          <span class="lang-id">Max Token per Entry Berapa?</span>
-          <span class="lang-en">Ideal & Max Tokens per Entry</span>
-        </h2>
+        <h2><span class="lang-id">Max Token per Entry Berapa?</span><span class="lang-en">Ideal &amp; Max Tokens per Entry</span></h2>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead>
-              <tr>
-                <th><span class="lang-id">Jenis Entry</span><span class="lang-en">Entry Type</span></th>
-                <th><span class="lang-id">Ideal</span><span class="lang-en">Ideal</span></th>
-                <th><span class="lang-id">Batas Max</span><span class="lang-en">Hard Max</span></th>
-              </tr>
-            </thead>
+            <thead><tr><th><span class="lang-id">Jenis Entry</span><span class="lang-en">Entry Type</span></th><th>Ideal</th><th><span class="lang-id">Batas Max</span><span class="lang-en">Hard Max</span></th></tr></thead>
             <tbody>
               <tr><td><strong><span class="lang-id">Lokasi / Item</span><span class="lang-en">Location / Item</span></strong></td><td>60–120 tok</td><td>180 tok</td></tr>
               <tr><td><strong>Side NPC / NSFW</strong></td><td>100–180 tok</td><td>280 tok</td></tr>
@@ -1139,87 +955,37 @@
       <!-- 04: KEYWORD TIERS -->
       <section class="card">
         <span class="eyebrow"><span class="lang-id">04 · LEVEL KATA KUNCI</span><span class="lang-en">04 · KEYWORD TIERS</span></span>
-        <h2>
-          <span class="lang-id">4 Level Kata Kunci</span>
-          <span class="lang-en">Keyword Specificity Tiers</span>
-        </h2>
-        <div class="tier t1"><div class="tier-n">1</div><div><span class="badge ok"><span class="lang-id">Paling Aman</span><span class="lang-en">Safest</span></span><div class="lang-id" style="margin-top:3px;"><strong>Nama & Kode Khusus:</strong> NPC, lokasi, senjata, singkatan (<code class="tag">Scáthach</code>, <code class="tag">Chaldea</code>, <code class="tag">hq</code> asal Whole Words ON).</div><div class="lang-en" style="margin-top:3px;"><strong>Proper Nouns & Codes:</strong> NPCs, places, weapons, short codes (<code class="tag">Scáthach</code>, <code class="tag">Chaldea</code>, <code class="tag">hq</code> with Whole Words ON).</div></div></div>
+        <h2><span class="lang-id">4 Level Kata Kunci</span><span class="lang-en">Keyword Specificity Tiers</span></h2>
+        <div class="tier t1"><div class="tier-n">1</div><div><span class="badge ok"><span class="lang-id">Paling Aman</span><span class="lang-en">Safest</span></span><div class="lang-id" style="margin-top:3px;"><strong>Nama &amp; Kode Khusus:</strong> NPC, lokasi, senjata, singkatan (<code class="tag">Scáthach</code>, <code class="tag">Chaldea</code>, <code class="tag">hq</code> asal Whole Words ON).</div><div class="lang-en" style="margin-top:3px;"><strong>Proper Nouns &amp; Codes:</strong> NPCs, places, weapons, short codes (<code class="tag">Scáthach</code>, <code class="tag">Chaldea</code>, <code class="tag">hq</code> with Whole Words ON).</div></div></div>
         <div class="tier"><div class="tier-n">2</div><div><span class="badge info"><span class="lang-id">Bagus</span><span class="lang-en">Good</span></span><div class="lang-id" style="margin-top:3px;"><strong>Istilah Dunia:</strong> Jargon setting (<code class="tag">Rayshift</code>, <code class="tag">Saint Graph</code>, <code class="tag">Command Room</code>). Hindari kata yang muncul hampir di tiap chat.</div><div class="lang-en" style="margin-top:3px;"><strong>Setting Terms:</strong> World jargon (<code class="tag">Rayshift</code>, <code class="tag">Saint Graph</code>, <code class="tag">Command Room</code>). Avoid ambient words that appear every turn.</div></div></div>
-        <div class="tier t3"><div class="tier-n">3</div><div><span class="badge warn"><span class="lang-id">Hati-hati</span><span class="lang-en">Careful</span></span><div class="lang-id" style="margin-top:3px;"><strong>Emosi & Suasana:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>, <code class="tag">cafe</code>. Tes dulu pakai kalimat sehari-hari.</div><div class="lang-en" style="margin-top:3px;"><strong>Moods & States:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>, <code class="tag">cafe</code>. Test on everyday sentences first.</div></div></div>
-        <div class="tier t4"><div class="tier-n">4</div><div><span class="badge err"><span class="lang-id">Jangan Sendirian</span><span class="lang-en">Never Standalone</span></span><div class="lang-id" style="margin-top:3px;"><strong>Kata Umum & Tubuh:</strong> <code class="tag">room</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Jadikan frasa (<code class="tag">command room</code>) atau kunci pakai Secondary Keys.</div><div class="lang-en" style="margin-top:3px;"><strong>Everyday & Body Words:</strong> <code class="tag">room</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Use compounds (<code class="tag">command room</code>) or gate with Secondary Keys.</div></div></div>
+        <div class="tier t3"><div class="tier-n">3</div><div><span class="badge warn"><span class="lang-id">Hati-hati</span><span class="lang-en">Careful</span></span><div class="lang-id" style="margin-top:3px;"><strong>Emosi &amp; Suasana:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>, <code class="tag">cafe</code>. Tes dulu pakai kalimat sehari-hari.</div><div class="lang-en" style="margin-top:3px;"><strong>Moods &amp; States:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>, <code class="tag">cafe</code>. Test on everyday sentences first.</div></div></div>
+        <div class="tier t4"><div class="tier-n">4</div><div><span class="badge err"><span class="lang-id">Jangan Sendirian</span><span class="lang-en">Never Standalone</span></span><div class="lang-id" style="margin-top:3px;"><strong>Kata Umum &amp; Tubuh:</strong> <code class="tag">room</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Jadikan frasa (<code class="tag">command room</code>) atau kunci pakai Secondary Keys.</div><div class="lang-en" style="margin-top:3px;"><strong>Everyday &amp; Body Words:</strong> <code class="tag">room</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Use compounds (<code class="tag">command room</code>) or gate with Secondary Keys.</div></div></div>
       </section>
 
       <!-- 05: CORE MECHANICS -->
       <section class="card">
         <span class="eyebrow"><span class="lang-id">05 · CARA KERJA MEKANIK</span><span class="lang-en">05 · HOW MECHANICS WORK</span></span>
-        <h2>
-          <span class="lang-id">Kenapa Setting Lorebook Bekerja Seperti Itu?</span>
-          <span class="lang-en">Core Mechanics Explained</span>
-        </h2>
+        <h2><span class="lang-id">Kenapa Setting Lorebook Bekerja Seperti Itu?</span><span class="lang-en">Core Mechanics Explained</span></h2>
         <div class="guide-list">
-          <details class="guide-acc">
-            <summary><span class="lang-id">Primary Keys pakai logika ATAU (OR)</span><span class="lang-en">Primary Keys use OR logic</span></summary>
-            <div class="guide-body">
-              <div class="lang-id">Cukup <strong>1 kata</strong> cocok, seluruh entry langsung nyala. Jadi kalau kamu campur 8 kata spesifik dengan 1 kata umum (<code class="tag">room</code>), entry bakal bocor tiap kali ada yang bilang "room".</div>
-              <div class="lang-en">Matching <strong>any single key</strong> fires the whole entry. Mixing 8 specific keys with 1 broad word (<code class="tag">room</code>) causes constant misfires.</div>
-            </div>
-          </details>
-
-          <details class="guide-acc">
-            <summary><span class="lang-id">Match Whole Words (Anti bocor di tengah kata)</span><span class="lang-en">Match Whole Words (Stops substring hits)</span></summary>
-            <div class="guide-body">
-              <div class="lang-id">Kalau mati (OFF), engine cari potongan huruf di mana aja: <code class="tag">ai</code> bakal nyala di kata <code class="tag">wait</code>, dan <code class="tag">ex</code> nyala di <code class="tag">next</code>. Kalau nyala (ON), cuma kata utuh yang cocok—kode pendek kayak <code class="tag">hq</code> jadi aman.</div>
-              <div class="lang-en">When OFF, engines match inside longer words: <code class="tag">ai</code> triggers on <code class="tag">wait</code>, <code class="tag">ex</code> on <code class="tag">next</code>. When ON, keys must stand alone—making short codes like <code class="tag">hq</code> safe.</div>
-            </div>
-          </details>
-
-          <details class="guide-acc">
-            <summary><span class="lang-id">Selective & Secondary Keys (Gerbang Pengaman)</span><span class="lang-en">Selective & Secondary Keys (The Gate)</span></summary>
-            <div class="guide-body">
-              <div class="lang-id">Entry baru nyala kalau Primary cocok <strong>DAN</strong> Secondary juga lolos. Wajib buat topik NSFW atau kata ambigu. Pakai mode <code class="tag">AND ANY</code> (minimal 1 Secondary ikut muncul) untuk 99% kasus.</div>
-              <div class="lang-en">Entry only fires when Primary matches <strong>AND</strong> Secondary passes. Essential for NSFW or ambiguous words. Use <code class="tag">AND ANY</code> (at least 1 Secondary present) for 99% of cases.</div>
-            </div>
-          </details>
-
-          <details class="guide-acc">
-            <summary><span class="lang-id">Recursion: Prevent vs Exclude (ST & Lumi)</span><span class="lang-en">Recursion: Prevent vs Exclude (ST & Lumi)</span></summary>
-            <div class="guide-body">
-              <div class="lang-id">Teks dari entry yang nyala bisa ikut di-scan dan menarik entry lain. <strong>Prevent Recursion</strong> = teks entry ini dilarang memicu entry lain (wajib ON di entry panjang). <strong>Exclude Recursion</strong> = entry ini cuma boleh nyala dari chat langsung (wajib ON di Secret & NSFW).</div>
-              <div class="lang-en">A triggered entry's own text can trigger other entries. <strong>Prevent Recursion</strong> = stops this entry's text from firing others (ON for long entries). <strong>Exclude Recursion</strong> = only direct chat can fire this entry (ON for Secrets & NSFW).</div>
-            </div>
-          </details>
-
-          <details class="guide-acc">
-            <summary><span class="lang-id">Order & Prompt Caching (Biar API hemat)</span><span class="lang-en">Order & Prompt Caching</span></summary>
-            <div class="guide-body">
-              <div class="lang-id"><strong>Order kecil</strong> masuk lebih atas di prompt; <strong>Order besar</strong> lebih dekat ke chat terbaru (lebih "didengar" AI). Taruh entry <code class="tag">Constant</code> di paling atas (<code class="tag">Order 5–20</code>) biar prefix prompt stabil dan prompt caching tetap jalan.</div>
-              <div class="lang-en"><strong>Lower Order</strong> sits higher in the prompt; <strong>Higher Order</strong> sits closer to the latest message (stronger AI weight). Keep <code class="tag">Constant</code> entries at the top (<code class="tag">Order 5–20</code>) so your prompt prefix stays cached.</div>
-            </div>
-          </details>
-
-          <details class="guide-acc">
-            <summary><span class="lang-id">Inclusion Group & Probability</span><span class="lang-en">Inclusion Groups & Probability</span></summary>
-            <div class="guide-body">
-              <div class="lang-id"><strong>Inclusion Group:</strong> Kasih nama grup sama ke entry yang saling bersaing (misal 2 lokasi atau 2 mood). Kalau keduanya kepicu barengan, cuma 1 pemenang yang masuk.<br><strong>Probability:</strong> Lore inti selalu <code class="tag">100%</code>; pakai <code class="tag">10–40%</code> cuma buat random event.</div>
-              <div class="lang-en"><strong>Inclusion Groups:</strong> Put competing entries (e.g., two locations or moods) in the same group so only 1 winner fires per turn.<br><strong>Probability:</strong> Keep core lore at <code class="tag">100%</code>; use <code class="tag">10–40%</code> only for random events.</div>
-            </div>
-          </details>
+          <details class="guide-acc"><summary><span class="lang-id">Primary Keys pakai logika ATAU (OR)</span><span class="lang-en">Primary Keys use OR logic</span></summary><div class="guide-body"><div class="lang-id">Cukup <strong>1 kata</strong> cocok, seluruh entry langsung nyala. Jadi kalau kamu campur 8 kata spesifik dengan 1 kata umum (<code class="tag">room</code>), entry bakal bocor tiap kali ada yang bilang "room".</div><div class="lang-en">Matching <strong>any single key</strong> fires the whole entry. Mixing 8 specific keys with 1 broad word (<code class="tag">room</code>) causes constant misfires.</div></div></details>
+          <details class="guide-acc"><summary><span class="lang-id">Match Whole Words (Anti bocor di tengah kata)</span><span class="lang-en">Match Whole Words (Stops substring hits)</span></summary><div class="guide-body"><div class="lang-id">Kalau mati (OFF), engine cari potongan huruf di mana aja: <code class="tag">ai</code> bakal nyala di kata <code class="tag">wait</code>, dan <code class="tag">ex</code> nyala di <code class="tag">next</code>. Kalau nyala (ON), cuma kata utuh yang cocok—kode pendek kayak <code class="tag">hq</code> jadi aman.</div><div class="lang-en">When OFF, engines match inside longer words: <code class="tag">ai</code> triggers on <code class="tag">wait</code>, <code class="tag">ex</code> on <code class="tag">next</code>. When ON, keys must stand alone—making short codes like <code class="tag">hq</code> safe.</div></div></details>
+          <details class="guide-acc"><summary><span class="lang-id">Selective &amp; Secondary Keys (Gerbang Pengaman)</span><span class="lang-en">Selective &amp; Secondary Keys (The Gate)</span></summary><div class="guide-body"><div class="lang-id">Entry baru nyala kalau Primary cocok <strong>DAN</strong> Secondary juga lolos. Wajib buat topik NSFW atau kata ambigu. Pakai mode <code class="tag">AND ANY</code> (minimal 1 Secondary ikut muncul) untuk 99% kasus.</div><div class="lang-en">Entry only fires when Primary matches <strong>AND</strong> Secondary passes. Essential for NSFW or ambiguous words. Use <code class="tag">AND ANY</code> (at least 1 Secondary present) for 99% of cases.</div></div></details>
+          <details class="guide-acc"><summary><span class="lang-id">Recursion: Prevent vs Exclude (ST &amp; Lumi)</span><span class="lang-en">Recursion: Prevent vs Exclude (ST &amp; Lumi)</span></summary><div class="guide-body"><div class="lang-id">Teks dari entry yang nyala bisa ikut di-scan dan menarik entry lain. <strong>Prevent Recursion</strong> = teks entry ini dilarang memicu entry lain (wajib ON di entry panjang). <strong>Exclude Recursion</strong> = entry ini cuma boleh nyala dari chat langsung (wajib ON di Secret &amp; NSFW).</div><div class="lang-en">A triggered entry's own text can trigger other entries. <strong>Prevent Recursion</strong> = stops this entry's text from firing others (ON for long entries). <strong>Exclude Recursion</strong> = only direct chat can fire this entry (ON for Secrets &amp; NSFW).</div></div></details>
+          <details class="guide-acc"><summary><span class="lang-id">Order &amp; Prompt Caching (Biar API hemat)</span><span class="lang-en">Order &amp; Prompt Caching</span></summary><div class="guide-body"><div class="lang-id"><strong>Order kecil</strong> masuk lebih atas di prompt; <strong>Order besar</strong> lebih dekat ke chat terbaru (lebih "didengar" AI). Taruh entry <code class="tag">Constant</code> di paling atas (<code class="tag">Order 5–20</code>) biar prefix prompt stabil dan prompt caching tetap jalan.</div><div class="lang-en"><strong>Lower Order</strong> sits higher in the prompt; <strong>Higher Order</strong> sits closer to the latest message (stronger AI weight). Keep <code class="tag">Constant</code> entries at the top (<code class="tag">Order 5–20</code>) so your prompt prefix stays cached.</div></div></details>
+          <details class="guide-acc"><summary><span class="lang-id">Inclusion Group &amp; Probability</span><span class="lang-en">Inclusion Groups &amp; Probability</span></summary><div class="guide-body"><div class="lang-id"><strong>Inclusion Group:</strong> Kasih nama grup sama ke entry yang saling bersaing (misal 2 lokasi atau 2 mood). Kalau keduanya kepicu barengan, cuma 1 pemenang yang masuk.<br><strong>Probability:</strong> Lore inti selalu <code class="tag">100%</code>; pakai <code class="tag">10–40%</code> cuma buat random event.</div><div class="lang-en"><strong>Inclusion Groups:</strong> Put competing entries (e.g., two locations or moods) in the same group so only 1 winner fires per turn.<br><strong>Probability:</strong> Keep core lore at <code class="tag">100%</code>; use <code class="tag">10–40%</code> only for random events.</div></div></details>
         </div>
       </section>
     </main>
 
     <!-- ============================================================ -->
-    <!-- VIEW 4: SPECIFIC ENGINE SETUP (ST · LUMIVERSE · JANITOR AI)  -->
+    <!-- VIEW 4: SPECIFIC ENGINE SETUP + BUILT-IN VISUAL MOCKUPS      -->
     <!-- ============================================================ -->
     <main class="view" id="view-engines">
       <section class="cobalt-card">
-        <span class="eyebrow"><span class="lang-id">SETTING PER PLATFORM</span><span class="lang-en">ENGINE SETUP & SETTINGS</span></span>
-        <h2>
-          <span class="lang-id">Panduan Setting ST, Lumi & JAI</span>
-          <span class="lang-en">Setup & Settings by Engine</span>
-        </h2>
-        <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Pilih platform yang lagi kamu pakai di bawah buat lihat setting global, resep entry, dan alur export/import-nya.</p>
-        <p class="lang-en" style="font-size:12.5px;">Pick the platform you are building for below to see its exact global settings, entry recipes, and export/import flow.</p>
+        <span class="eyebrow"><span class="lang-id">SETTING PER PLATFORM</span><span class="lang-en">ENGINE SETUP &amp; SETTINGS</span></span>
+        <h2><span class="lang-id">Panduan Setting ST, Lumi &amp; JAI</span><span class="lang-en">Setup &amp; Settings by Engine</span></h2>
+        <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Pilih platform yang lagi kamu pakai di bawah buat lihat ilustrasi setting, resep entry, dan alur export/import-nya.</p>
+        <p class="lang-en" style="font-size:12.5px;">Pick the platform you are building for below to see its visual cheat-sheet, entry recipes, and export/import flow.</p>
       </section>
 
       <div class="eng-tabs" role="tablist">
@@ -1232,48 +998,61 @@
       <div class="eng-pane active" id="pane-st">
         <section class="card">
           <span class="eyebrow">SILLYTAVERN · SETTINGS</span>
-          <h2>
-            <span class="lang-id">Setting World Info di SillyTavern</span>
-            <span class="lang-en">Recommended SillyTavern Settings</span>
-          </h2>
-          <div class="set-grid">
-            <div class="set-box">
-              <div class="sk">Scan Depth</div>
-              <div class="sv">2 – 4</div>
-              <div class="sd lang-id">Cek 2–4 pesan terakhir biar relevan tanpa boros.</div>
-              <div class="sd lang-en">Scans last 2–4 messages cleanly.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Token Budget</div>
-              <div class="sv">15% – 25%</div>
-              <div class="sd lang-id">Batas maksimal konteks untuk lorebook.</div>
-              <div class="sd lang-en">Caps total context used by lore.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Keyword Style</div>
-              <div class="sv">Auto Regex</div>
-              <div class="sd lang-id">ST baca <code class="tag">/\b...\b/i</code> otomatis tanpa toggle.</div>
-              <div class="sd lang-en">Auto-detects <code class="tag">/\b...\b/i</code> keys.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Sticky / Delay</div>
-              <div class="sv"><span class="lang-id">Aktif Penuh</span><span class="lang-en">Full Support</span></div>
-              <div class="sd lang-id">Support Sticky, Cooldown, Delay & Recursion.</div>
-              <div class="sd lang-en">Supports Sticky, Cooldown, Delay & Recursion.</div>
-            </div>
+          <h2><span class="lang-id">Setting World Info di SillyTavern</span><span class="lang-en">Recommended SillyTavern Settings</span></h2>
+
+          <!-- Built-in ST Visual Cheat-Sheet -->
+          <div class="visual-card" data-img-slot="st_setup">
+            <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="420" height="185" rx="14" fill="#FDFBF3"/>
+              <!-- Top Global Bar -->
+              <rect x="14" y="14" width="392" height="44" rx="11" fill="#1358B0"/>
+              <text x="26" y="31" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="10" font-weight="700">SILLYTAVERN · WORLD INFO GLOBALS</text>
+              <rect x="26" y="37" width="84" height="14" rx="7" fill="rgba(255,255,255,0.2)"/>
+              <text x="34" y="47" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">Depth: 2–4</text>
+              <rect x="116" y="37" width="90" height="14" rx="7" fill="rgba(255,255,255,0.2)"/>
+              <text x="124" y="47" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">Budget: 20%</text>
+              <rect x="212" y="37" width="110" height="14" rx="7" fill="#E8F8F1"/>
+              <text x="220" y="47" fill="#1D825A" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">Auto-Regex ✓</text>
+
+              <!-- Entry Mockup -->
+              <rect x="14" y="68" width="392" height="103" rx="12" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.6"/>
+              <text x="26" y="86" fill="#60728A" font-family="Outfit, sans-serif" font-size="8.5" font-weight="700">PRIMARY KEYS (REGEX AUTO-DETECTED)</text>
+              <rect x="26" y="92" width="225" height="24" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
+              <text x="34" y="108" fill="#1358B0" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">/\bRayshift(?:s|ed|ing)?\b/i</text>
+
+              <rect x="260" y="92" width="66" height="24" rx="7" fill="#FEF6E7"/>
+              <text x="269" y="107" fill="#C47A19" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Sticky: 3</text>
+              <rect x="332" y="92" width="62" height="24" rx="7" fill="#E3EFFC"/>
+              <text x="340" y="107" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Ord: 100</text>
+
+              <!-- Checkboxes -->
+              <rect x="26" y="128" width="13" height="13" rx="3.5" fill="#1D825A"/>
+              <path d="M29.5 134.5L31.8 136.8L35.8 132" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+              <text x="44" y="138" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Prevent Recursion</text>
+
+              <rect x="164" y="128" width="13" height="13" rx="3.5" fill="#1D825A"/>
+              <path d="M167.5 134.5L169.8 136.8L173.8 132" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+              <text x="182" y="138" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Match Whole Words</text>
+
+              <rect x="26" y="148" width="368" height="16" rx="8" fill="#FDF0EE"/>
+              <text x="36" y="159" fill="#D6453A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.8" font-weight="700">★ Put Constant entries in Before Char (Order 5–20) for prompt caching!</text>
+            </svg>
+            <div class="visual-cap"><span>SillyTavern World Info Cheat-Sheet</span><em>Tap to zoom ⤢</em></div>
           </div>
 
+          <div class="set-grid">
+            <div class="set-box"><div class="sk">Scan Depth</div><div class="sv">2 – 4</div><div class="sd lang-id">Cek 2–4 pesan terakhir biar relevan tanpa boros.</div><div class="sd lang-en">Scans last 2–4 messages cleanly.</div></div>
+            <div class="set-box"><div class="sk">Token Budget</div><div class="sv">15% – 25%</div><div class="sd lang-id">Batas maksimal konteks untuk lorebook.</div><div class="sd lang-en">Caps total context used by lore.</div></div>
+            <div class="set-box"><div class="sk">Keyword Style</div><div class="sv">Auto Regex</div><div class="sd lang-id">ST baca <code class="tag">/\b...\b/i</code> otomatis tanpa toggle.</div><div class="sd lang-en">Auto-detects <code class="tag">/\b...\b/i</code> keys.</div></div>
+            <div class="set-box"><div class="sk">Sticky / Delay</div><div class="sv"><span class="lang-id">Aktif Penuh</span><span class="lang-en">Full Support</span></div><div class="sd lang-id">Support Sticky, Cooldown, Delay &amp; Recursion.</div><div class="sd lang-en">Supports Sticky, Cooldown, Delay &amp; Recursion.</div></div>
+          </div>
           <div class="recipes">
             <div class="recipe"><div class="rt">🌍 World / Roster</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Constant ON, taruh Before Char biar prompt cache stabil.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Constant ON, Before Char for prefix caching.</div><div><span class="rtag">Order 5–20</span><span class="rtag">Prevent Rec</span></div></div>
             <div class="recipe"><div class="rt">📍 Location / NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">After Char / Depth 4. Pakai <code class="tag">/b/ → Regex</code> biar ringkas.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">After Char / Depth 4. Compress variants with Regex.</div><div><span class="rtag">Order 85–150</span><span class="rtag">Sticky 2–3</span></div></div>
             <div class="recipe"><div class="rt">🤫 Secret / Twist</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Kunci pakai Delay biar baru muncul di tengah RP.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Gate with Delay so it won't spoil early turns.</div><div><span class="rtag">Delay 12–25</span><span class="rtag">Exclude Rec</span></div></div>
             <div class="recipe"><div class="rt">🔥 NSFW</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Wajib Selective ON + Secondary eksplisit.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Selective ON + explicit Secondary Keys.</div><div><span class="rtag">Sticky 5</span><span class="rtag">No Rec</span></div></div>
           </div>
-
-          <div class="tip-note">
-            <span class="lang-id"><strong>Alur di Scanner:</strong> Pilih mode <code class="tag">ST</code> → opsional klik <code class="tag">/b/ → Regex</code> → klik <strong>Export JSON</strong> → import di menu World Info ST.</span>
-            <span class="lang-en"><strong>Scanner Flow:</strong> Select <code class="tag">ST</code> → optionally click <code class="tag">/b/ → Regex</code> → click <strong>Export JSON</strong> → import in ST World Info.</span>
-          </div>
+          <div class="tip-note"><span class="lang-id"><strong>Alur di Scanner:</strong> Pilih mode <code class="tag">ST</code> → opsional klik <code class="tag">/b/ → Regex</code> → klik <strong>Export JSON</strong> → import di menu World Info ST.</span><span class="lang-en"><strong>Scanner Flow:</strong> Select <code class="tag">ST</code> → optionally click <code class="tag">/b/ → Regex</code> → click <strong>Export JSON</strong> → import in ST World Info.</span></div>
         </section>
       </div>
 
@@ -1281,136 +1060,172 @@
       <div class="eng-pane" id="pane-lumi">
         <section class="card">
           <span class="eyebrow">LUMIVERSE · SETTINGS</span>
-          <h2>
-            <span class="lang-id">Setting Lorebook di Lumiverse</span>
-            <span class="lang-en">Recommended Lumiverse Settings</span>
-          </h2>
-          <div class="set-grid">
-            <div class="set-box">
-              <div class="sk">Scan Depth & Budget</div>
-              <div class="sv">Depth 2–4 · 20%</div>
-              <div class="sd lang-id">Sama kayak ST—support Scan Depth & Token Budget.</div>
-              <div class="sd lang-en">Just like ST—supports Scan Depth & Token Budget.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Sticky / Delay</div>
-              <div class="sv"><span class="lang-id">Aktif Penuh</span><span class="lang-en">Full Support</span></div>
-              <div class="sd lang-id">Support Sticky, Cooldown, Delay & Recursion penuh.</div>
-              <div class="sd lang-en">Full Sticky, Cooldown, Delay & Recursion support.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Use Regex Toggle</div>
-              <div class="sv"><span class="lang-id">Cek per Entry</span><span class="lang-en">Per-Entry Toggle</span></div>
-              <div class="sd lang-id">Default-nya OFF! Wajib centang <strong>Use Regex</strong> kalau pakai <code class="tag">/\b...\b/i</code>.</div>
-              <div class="sd lang-en">OFF by default! Check <strong>Use Regex</strong> if using <code class="tag">/\b...\b/i</code>.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Whole Words</div>
-              <div class="sv"><span class="lang-id">Wajib ON</span><span class="lang-en">Turn ON</span></div>
-              <div class="sd lang-id">Kalau pakai Plain Words, nyalakan biar kode pendek nggak bocor.</div>
-              <div class="sd lang-en">For Plain Words, turn ON so short keys don't misfire.</div>
-            </div>
+          <h2><span class="lang-id">Setting Lorebook di Lumiverse</span><span class="lang-en">Recommended Lumiverse Settings</span></h2>
+
+          <!-- Built-in Lumiverse Visual Cheat-Sheet -->
+          <div class="visual-card" data-img-slot="lumi_setup">
+            <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="420" height="185" rx="14" fill="#FDFBF3"/>
+              <rect x="14" y="14" width="392" height="36" rx="11" fill="#1358B0"/>
+              <text x="26" y="36" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="10.5" font-weight="700">LUMIVERSE · LOREBOOK ENTRY CHECKS</text>
+
+              <!-- Entry Card -->
+              <rect x="14" y="60" width="392" height="111" rx="12" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.6"/>
+              <!-- Toggle 1: Match Whole Words -->
+              <rect x="26" y="74" width="174" height="36" rx="9" fill="#E8F8F1" stroke="#1D825A" stroke-width="1.4"/>
+              <rect x="36" y="85" width="14" height="14" rx="4" fill="#1D825A"/>
+              <path d="M39.5 92L42 94.5L46.5 89.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="57" y="90" fill="#132238" font-family="Outfit, sans-serif" font-size="10" font-weight="700">Match Whole Words</text>
+              <text x="57" y="102" fill="#1D825A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700">Turn ON for Plain keys!</text>
+
+              <!-- Toggle 2: Use Regex -->
+              <rect x="210" y="74" width="184" height="36" rx="9" fill="#FDF0EE" stroke="#D6453A" stroke-width="1.4"/>
+              <rect x="220" y="85" width="14" height="14" rx="4" fill="#D6453A"/>
+              <text x="224.5" y="95.5" fill="#fff" font-family="Outfit, sans-serif" font-size="10" font-weight="700">!</text>
+              <text x="241" y="90" fill="#132238" font-family="Outfit, sans-serif" font-size="10" font-weight="700">Use Regex Toggle</text>
+              <text x="241" y="102" fill="#D6453A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700">OFF = Plain · ON = /b/i</text>
+
+              <!-- Bottom row badges -->
+              <rect x="26" y="122" width="114" height="22" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
+              <text x="36" y="136" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Sticky / Delay ✓</text>
+              <rect x="148" y="122" width="122" height="22" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
+              <text x="158" y="136" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Prevent Rec: ON</text>
+              <rect x="278" y="122" width="116" height="22" rx="7" fill="#FEF6E7"/>
+              <text x="288" y="136" fill="#C47A19" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Multi-LB Ready</text>
+
+              <text x="28" y="161" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Tip: Full parity with ST (Sticky, Cooldown, Delay, Recursion &amp; Token Budget).</text>
+            </svg>
+            <div class="visual-cap"><span>Lumiverse Lorebook Cheat-Sheet</span><em>Tap to zoom ⤢</em></div>
           </div>
 
+          <div class="set-grid">
+            <div class="set-box"><div class="sk">Scan Depth &amp; Budget</div><div class="sv">Depth 2–4 · 20%</div><div class="sd lang-id">Sama kayak ST—support Scan Depth &amp; Token Budget.</div><div class="sd lang-en">Just like ST—supports Scan Depth &amp; Token Budget.</div></div>
+            <div class="set-box"><div class="sk">Sticky / Delay</div><div class="sv"><span class="lang-id">Aktif Penuh</span><span class="lang-en">Full Support</span></div><div class="sd lang-id">Support Sticky, Cooldown, Delay &amp; Recursion penuh.</div><div class="sd lang-en">Full Sticky, Cooldown, Delay &amp; Recursion support.</div></div>
+            <div class="set-box"><div class="sk">Use Regex Toggle</div><div class="sv"><span class="lang-id">Cek per Entry</span><span class="lang-en">Per-Entry Toggle</span></div><div class="sd lang-id">Default-nya OFF! Wajib centang <strong>Use Regex</strong> kalau pakai <code class="tag">/\b...\b/i</code>.</div><div class="sd lang-en">OFF by default! Check <strong>Use Regex</strong> if using <code class="tag">/\b...\b/i</code>.</div></div>
+            <div class="set-box"><div class="sk">Whole Words</div><div class="sv"><span class="lang-id">Wajib ON</span><span class="lang-en">Turn ON</span></div><div class="sd lang-id">Kalau pakai Plain Words, nyalakan biar kode pendek nggak bocor.</div><div class="sd lang-en">For Plain Words, turn ON so short keys don't misfire.</div></div>
+          </div>
           <div class="recipes">
             <div class="recipe"><div class="rt">🌍 World / Roster</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Constant ON, taruh Before Char biar prompt cache aman.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Constant ON, Before Char for stable prompt caching.</div><div><span class="rtag">Order 5–20</span><span class="rtag">Prevent Rec</span></div></div>
             <div class="recipe"><div class="rt">📍 Location / NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Bisa Plain (Whole Words ON) atau Regex (Use Regex ON).</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Plain (Whole Words ON) or Regex (Use Regex ON).</div><div><span class="rtag">Order 85–150</span><span class="rtag">Sticky 2–3</span></div></div>
-            <div class="recipe"><div class="rt">🤫 Secret / Twist</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Kunci pakai Delay & Exclude Rec biar nggak ketarik entry lain.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Use Delay + Exclude Rec so only direct chat fires it.</div><div><span class="rtag">Delay 12–25</span><span class="rtag">Exclude Rec</span></div></div>
-            <div class="recipe"><div class="rt">🔥 NSFW</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Selective ON + Secondary eksplisit + Sticky & non-recursive.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Selective ON + explicit secondaries + Sticky & no-rec.</div><div><span class="rtag">Sticky 5</span><span class="rtag">No Rec</span></div></div>
+            <div class="recipe"><div class="rt">🤫 Secret / Twist</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Kunci pakai Delay &amp; Exclude Rec biar nggak ketarik entry lain.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Use Delay + Exclude Rec so only direct chat fires it.</div><div><span class="rtag">Delay 12–25</span><span class="rtag">Exclude Rec</span></div></div>
+            <div class="recipe"><div class="rt">🔥 NSFW</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Selective ON + Secondary eksplisit + Sticky &amp; non-recursive.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Selective ON + explicit secondaries + Sticky &amp; no-rec.</div><div><span class="rtag">Sticky 5</span><span class="rtag">No Rec</span></div></div>
           </div>
-
-          <div class="tip-note">
-            <span class="lang-id"><strong>Alur di Scanner:</strong> Pilih <code class="tag">Lumi Plain</code> (atau <code class="tag">Lumi Rx</code> kalau mau regex) → pastikan <strong>Whole Words ON</strong> → <strong>Export JSON</strong> → import di Lumiverse (bisa pasang beberapa lorebook sekaligus).</span>
-            <span class="lang-en"><strong>Scanner Flow:</strong> Select <code class="tag">Lumi Plain</code> (or <code class="tag">Lumi Rx</code> for regex) → keep <strong>Whole Words ON</strong> → <strong>Export JSON</strong> → import in Lumiverse (supports multiple lorebooks).</span>
-          </div>
+          <div class="tip-note"><span class="lang-id"><strong>Alur di Scanner:</strong> Pilih <code class="tag">Lumi Plain</code> (atau <code class="tag">Lumi Rx</code>) → pastikan <strong>Whole Words ON</strong> → <strong>Export JSON</strong> → import di Lumiverse.</span><span class="lang-en"><strong>Scanner Flow:</strong> Select <code class="tag">Lumi Plain</code> (or <code class="tag">Lumi Rx</code>) → keep <strong>Whole Words ON</strong> → <strong>Export JSON</strong> → import in Lumiverse.</span></div>
         </section>
       </div>
 
       <!-- PANE 3: JANITOR AI -->
       <div class="eng-pane" id="pane-jai">
         <section class="card">
-          <span class="eyebrow">JANITOR AI · SCRIPTS & LOREBOOK</span>
-          <h2>
-            <span class="lang-id">Setting Lorebook di Janitor AI</span>
-            <span class="lang-en">Recommended Janitor AI Settings</span>
-          </h2>
-          <div class="set-grid">
-            <div class="set-box">
-              <div class="sk">Keyword Style</div>
-              <div class="sv">Plain Only</div>
-              <div class="sd lang-id">Lorebook standar nggak baca regex. Case Sensitive: <strong>OFF</strong>.</div>
-              <div class="sd lang-en">No regex in standard mode. Case Sensitive: <strong>OFF</strong>.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Message Depth</div>
-              <div class="sv">1 <span class="lang-id">atau</span><span class="lang-en">or</span> 3–5</div>
-              <div class="sd lang-id"><strong>1</strong> = scan pesan user aja (anti bot looping).</div>
-              <div class="sd lang-en"><strong>1</strong> = user-only (stops bot reply echo loops).</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Sticky / Rec</div>
-              <div class="sv"><span class="lang-id">Nggak Ada</span><span class="lang-en">None</span></div>
-              <div class="sd lang-id">Tiap pesan di-scan ulang otomatis di tiap turn.</div>
-              <div class="sd lang-en">No Sticky or Recursion—rerolls every turn.</div>
-            </div>
-            <div class="set-box">
-              <div class="sk">Max / Entry</div>
-              <div class="sv">&lt;150 Token</div>
-              <div class="sd lang-id">Usahakan 1–3 poin singkat biar bot tetap fokus.</div>
-              <div class="sd lang-en">Keep to 1–3 tight bullets so bots stay sharp.</div>
-            </div>
+          <span class="eyebrow">JANITOR AI · SCRIPTS &amp; LOREBOOK</span>
+          <h2><span class="lang-id">Setting Lorebook di Janitor AI</span><span class="lang-en">Recommended Janitor AI Settings</span></h2>
+
+          <!-- Built-in JAI Visual Cheat-Sheet -->
+          <div class="visual-card" data-img-slot="jai_setup">
+            <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="420" height="185" rx="14" fill="#FDFBF3"/>
+              <!-- Header with <> button -->
+              <rect x="14" y="14" width="392" height="40" rx="11" fill="#1358B0"/>
+              <text x="26" y="38" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="10.5" font-weight="700">JANITOR AI · SCRIPTS / LOREBOOK</text>
+              <rect x="282" y="22" width="114" height="24" rx="12" fill="#FFFFFF"/>
+              <text x="292" y="37.5" fill="#1358B0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">&lt;&gt; Paste [ ]</text>
+
+              <!-- Main JAI settings panel -->
+              <rect x="14" y="64" width="392" height="107" rx="12" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.6"/>
+              <rect x="26" y="76" width="115" height="36" rx="9" fill="#E8F8F1" stroke="#1D825A" stroke-width="1.2"/>
+              <text x="35" y="91" fill="#1D825A" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Plain Words Only</text>
+              <text x="35" y="104" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">Case Sens: OFF</text>
+
+              <rect x="149" y="76" width="122" height="36" rx="9" fill="#FEF6E7" stroke="#C47A19" stroke-width="1.2"/>
+              <text x="158" y="91" fill="#C47A19" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Message Depth: 1</text>
+              <text x="158" y="104" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">Stops bot echo loops</text>
+
+              <rect x="279" y="76" width="115" height="36" rx="9" fill="#E3EFFC"/>
+              <text x="288" y="91" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Inc. Groups</text>
+              <text x="288" y="104" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">1 winner / group</text>
+
+              <!-- Debug panel bar -->
+              <rect x="26" y="124" width="368" height="34" rx="9" fill="#0E1F36"/>
+              <text x="37" y="139" fill="#8AC4FF" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">VERIFY IN TEST CHAT:</text>
+              <text x="37" y="151" fill="#F6F2E7" font-family="JetBrains Mono, monospace" font-size="9">Show Debug Panel → Changes (see exact fired entries)</text>
+            </svg>
+            <div class="visual-cap"><span>Janitor AI Scripts Cheat-Sheet</span><em>Tap to zoom ⤢</em></div>
           </div>
 
+          <div class="set-grid">
+            <div class="set-box"><div class="sk">Keyword Style</div><div class="sv">Plain Only</div><div class="sd lang-id">Lorebook standar nggak baca regex. Case Sensitive: <strong>OFF</strong>.</div><div class="sd lang-en">No regex in standard mode. Case Sensitive: <strong>OFF</strong>.</div></div>
+            <div class="set-box"><div class="sk">Message Depth</div><div class="sv">1 <span class="lang-id">atau</span><span class="lang-en">or</span> 3–5</div><div class="sd lang-id"><strong>1</strong> = scan pesan user aja (anti bot looping).</div><div class="sd lang-en"><strong>1</strong> = user-only (stops bot reply echo loops).</div></div>
+            <div class="set-box"><div class="sk">Sticky / Rec</div><div class="sv"><span class="lang-id">Nggak Ada</span><span class="lang-en">None</span></div><div class="sd lang-id">Tiap pesan di-scan ulang otomatis di tiap turn.</div><div class="sd lang-en">No Sticky or Recursion—rerolls every turn.</div></div>
+            <div class="set-box"><div class="sk">Max / Entry</div><div class="sv">&lt;150 Token</div><div class="sd lang-id">Usahakan 1–3 poin singkat biar bot tetap fokus.</div><div class="sd lang-en">Keep to 1–3 tight bullets so bots stay sharp.</div></div>
+          </div>
           <div class="recipes">
             <div class="recipe"><div class="rt">🌍 World / Core</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Super singkat. Kalau mau masuk slot khusus, ubah ke Advanced Script.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Ultra-short. Convert to Advanced Script to route to scenario/personality.</div><div><span class="rtag">Order 5–20</span><span class="rtag">&lt;150 tok</span></div></div>
             <div class="recipe"><div class="rt">📍 Location / NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Whole Words ON. Kelompokkan entry mirip di <strong>Inclusion Group</strong>.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Whole Words ON. Group overlapping entries in an <strong>Inclusion Group</strong>.</div><div><span class="rtag">Depth 3</span><span class="rtag">Inc. Group</span></div></div>
             <div class="recipe"><div class="rt">🤫 Secret / Twist</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Pakai <strong>Min Messages</strong> biar baru kebuka di tengah RP.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Use <strong>Min Messages</strong> to unlock mid-RP.</div><div><span class="rtag">Min Msg 12–25</span><span class="rtag">Depth 1–3</span></div></div>
             <div class="recipe"><div class="rt">🔥 NSFW</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Selective ON + Secondary eksplisit + Depth 1 biar nggak loop.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Selective ON + explicit secondaries + Depth 1.</div><div><span class="rtag">Depth 1–2</span><span class="rtag">Selective ON</span></div></div>
           </div>
-
-          <div class="tip-note">
-            <span class="lang-id"><strong>Alur di Scanner:</strong> Klik <code class="tag">⚡ JAI Ready</code> → klik <code class="tag">📋 Copy JAI []</code> → paste ke editor <code class="tag">&lt;&gt;</code> di JAI Scripts → cek di <strong>Test Chat → Show Debug Panel → Changes</strong>.</span>
-            <span class="lang-en"><strong>Scanner Flow:</strong> Click <code class="tag">⚡ JAI Ready</code> → click <code class="tag">📋 Copy JAI []</code> → paste into JAI's <code class="tag">&lt;&gt;</code> JSON editor → verify in <strong>Test Chat → Show Debug Panel → Changes</strong>.</span>
-          </div>
+          <div class="tip-note"><span class="lang-id"><strong>Alur di Scanner:</strong> Klik <code class="tag">⚡ JAI Ready</code> → klik <code class="tag">📋 Copy JAI []</code> → paste ke editor <code class="tag">&lt;&gt;</code> di JAI Scripts → cek di <strong>Test Chat → Show Debug Panel → Changes</strong>.</span><span class="lang-en"><strong>Scanner Flow:</strong> Click <code class="tag">⚡ JAI Ready</code> → click <code class="tag">📋 Copy JAI []</code> → paste into JAI's <code class="tag">&lt;&gt;</code> JSON editor → verify in <strong>Test Chat → Show Debug Panel → Changes</strong>.</span></div>
         </section>
       </div>
 
       <!-- Quick Convert Card -->
       <section class="card">
         <span class="eyebrow">QUICK CONVERT</span>
-        <h2>
-          <span class="lang-id">Pindah File Antar Platform</span>
-          <span class="lang-en">Convert Between Platforms</span>
-        </h2>
+        <h2><span class="lang-id">Pindah File Antar Platform</span><span class="lang-en">Convert Between Platforms</span></h2>
         <div class="guide-body" style="border-top:none;margin-top:4px;padding-top:0;">
           <ul class="lang-id">
             <li><strong>ST ↔ Lumiverse:</strong> Langsung kompatibel! Kalau pakai regex, pastikan toggle <strong>Use Regex</strong> nyala di Lumi (atau klik <code class="tag">Aa → Plain</code> biar bebas repot).</li>
             <li><strong>ST / Lumi → JAI:</strong> Import JSON → klik <code class="tag">⚡ JAI Ready</code> → pangkas entry &gt;150 token → <code class="tag">📋 Copy JAI []</code>.</li>
-            <li><strong>JAI → ST / Lumi:</strong> Import file array JAI → opsional klik <code class="tag">/b/ → Regex</code> → atur Sticky & Prevent Rec → Export.</li>
+            <li><strong>JAI → ST / Lumi:</strong> Import file array JAI → opsional klik <code class="tag">/b/ → Regex</code> → atur Sticky &amp; Prevent Rec → Export.</li>
           </ul>
           <ul class="lang-en">
             <li><strong>ST ↔ Lumiverse:</strong> Directly compatible! If using regex, verify <strong>Use Regex</strong> is ON in Lumi (or click <code class="tag">Aa → Plain</code> for zero-hassle plain keys).</li>
             <li><strong>ST / Lumi → JAI:</strong> Import JSON → click <code class="tag">⚡ JAI Ready</code> → trim entries &gt;150 tokens → <code class="tag">📋 Copy JAI []</code>.</li>
-            <li><strong>JAI → ST / Lumi:</strong> Import JAI array → optionally click <code class="tag">/b/ → Regex</code> → set Sticky & Prevent Rec → Export.</li>
+            <li><strong>JAI → ST / Lumi:</strong> Import JAI array → optionally click <code class="tag">/b/ → Regex</code> → set Sticky &amp; Prevent Rec → Export.</li>
           </ul>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Sleek Cobalt Floating Bottom Nav -->
+  <!-- Signature Monii Floating Cobalt Pill Bottom Nav -->
   <nav class="bottom-nav">
-    <button type="button" class="active" data-view="audit"><span class="ni">✦</span><span>Scanner</span></button>
-    <button type="button" data-view="regex"><span class="ni">/b/</span><span>Regex</span></button>
-    <button type="button" data-view="guide"><span class="ni">📖</span><span>Guide</span></button>
-    <button type="button" data-view="engines"><span class="ni">⚙</span><span>Engines</span></button>
+    <button type="button" class="active" data-view="audit">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L14.3 9.7L21 12L14.3 14.3L12 21L9.7 14.3L3 12L9.7 9.7L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span>Scanner</span>
+    </button>
+    <button type="button" data-view="regex">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M8 6L4 12L8 18M16 6L20 12L16 18M13.5 5L10.5 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Regex</span>
+    </button>
+    <button type="button" data-view="guide">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11C12.1 4 13 4.9 13 6V19.5C13 18.7 12.1 18 11 18H5.5C4.7 18 4 17.3 4 16.5V5.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M20 5.5C20 4.7 19.3 4 18.5 4H13C11.9 4 11 4.9 11 6V19.5C11 18.7 11.9 18 13 18H18.5C19.3 18 20 17.3 20 16.5V5.5Z" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Guide</span>
+    </button>
+    <button type="button" data-view="engines">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.9"/><path d="M12 3V5.5M12 18.5V21M3 12H5.5M18.5 12H21M5.6 5.6L7.4 7.4M16.6 16.6L18.4 18.4M18.4 5.6L16.6 7.4M7.4 16.6L5.6 18.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Engines</span>
+    </button>
   </nav>
 
   <script>
+    // =========================================================================
+    // 📸 OPTIONAL SCREENSHOT OVERRIDES
+    // Built-in illustrated SVGs work out of the box!
+    // If you ever want to replace one with a real screenshot URL, paste it here.
+    // =========================================================================
+    const GUIDE_IMAGES = {
+      how_to: "",
+      st_setup: "",
+      lumi_setup: "",
+      jai_setup: ""
+    };
+
     const htmlEl = document.documentElement;
     let rawLorebookObj = null, entriesList = [], currentFileName = 'lorebook.json';
-    let targetMode = 'lumi-plain', activeFilter = 'all';
+    let targetMode = 'lumi-plain', activeFilter = 'all', chartMode = 'health';
     let lbMeta = { name: '', description: '' };
+    let lastAuditResults = [], lastScore = 100;
     const openEntries = new Set();
 
     const BANNED = new Set([
@@ -1428,6 +1243,8 @@
     const NSFW_RE = /\b(nsfw|sex|smut|kink|intimacy|intimate|bondage|erotic|arous|horny|cock|pussy|orgasm|breed|creampie|foreplay|cockwarm|facesit)\b/i;
     const SECRET_RE = /\b(secret|hidden|spoiler|twist|reveal)\b/i;
     const WORLD_RE = /\b(world setting|ai instructions|system|global)\b/i;
+    const NPC_RE = /\b(npc|character|servant|classmate)\b/i;
+    const LOC_RE = /\b(location|room|hall|cafeteria|workshop|city|hq|building|wing|floor)\b/i;
 
     const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2200); };
     const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1442,17 +1259,85 @@
     const getProb = e => (e.probability === undefined || e.probability === null) ? 100 : Number(e.probability);
     const isWholeWordsSafe = e => targetMode === 'st' ? (e.matchWholeWords !== false) : (e.matchWholeWords === true);
 
-    const lbNameEl = document.getElementById('lbName');
-    const lbFileEl = document.getElementById('lbFile');
-    const lbDescEl = document.getElementById('lbDesc');
-    const lbMetaSummary = document.getElementById('lbMetaSummary');
+    // Visual Guide Cards: Tap-to-Zoom Lightbox + Optional Custom Image Override
+    const lightbox = document.getElementById('lightbox'), lightboxInner = document.getElementById('lightboxInner');
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.querySelectorAll('.visual-card[data-img-slot]').forEach(card => {
+      const customUrl = (GUIDE_IMAGES[card.dataset.imgSlot] || '').trim();
+      if (customUrl) {
+        const oldSvg = card.querySelector('svg');
+        const img = document.createElement('img');
+        img.src = customUrl;
+        img.alt = card.dataset.imgSlot;
+        if (oldSvg) oldSvg.replaceWith(img);
+        else card.prepend(img);
+      }
+      card.addEventListener('click', () => {
+        const media = card.querySelector('svg, img');
+        if (!media) return;
+        lightboxInner.innerHTML = '';
+        lightboxInner.appendChild(media.cloneNode(true));
+        lightbox.classList.add('open');
+      });
+    });
 
+    // Pie / Donut Chart Renderer
+    function renderPieChart() {
+      const ring = document.getElementById('pieRing'), cVal = document.getElementById('pieCenterVal'), cLbl = document.getElementById('pieCenterLbl'), leg = document.getElementById('pieLegend');
+      if (!lastAuditResults.length) { ring.style.background = 'var(--line-2)'; cVal.textContent = '0'; cLbl.textContent = 'Empty'; leg.innerHTML = ''; return; }
+
+      let slices = [];
+      if (chartMode === 'health') {
+        let clean = 0, warn = 0, err = 0;
+        lastAuditResults.forEach(r => { if (r.errors.length) err++; else if (r.warns.length) warn++; else clean++; });
+        cVal.textContent = lastScore + '%'; cLbl.textContent = 'Health';
+        slices = [
+          { label: 'Clean', val: clean, color: 'var(--mint)' },
+          { label: 'Warnings', val: warn, color: 'var(--amber)' },
+          { label: 'Errors', val: err, color: 'var(--cherry)' }
+        ];
+      } else {
+        let tConst = 0, tLoc = 0, tNpc = 0, tOther = 0;
+        lastAuditResults.forEach(r => {
+          const txt = (r.title + ' ' + (r.entry.content || '').slice(0, 60));
+          if (r.isConst) tConst += r.tokens;
+          else if (NPC_RE.test(txt)) tNpc += r.tokens;
+          else if (LOC_RE.test(txt)) tLoc += r.tokens;
+          else tOther += r.tokens;
+        });
+        const totalTok = tConst + tLoc + tNpc + tOther;
+        cVal.textContent = totalTok >= 1000 ? (totalTok / 1000).toFixed(1) + 'k' : String(totalTok);
+        cLbl.textContent = 'Tokens';
+        slices = [
+          { label: 'Constant', val: tConst, color: 'var(--cobalt)' },
+          { label: 'Locations', val: tLoc, color: 'var(--mint)' },
+          { label: 'NPCs', val: tNpc, color: 'var(--lilac)' },
+          { label: 'Other / NSFW', val: tOther, color: 'var(--amber)' }
+        ];
+      }
+
+      const sum = slices.reduce((a, b) => a + b.val, 0) || 1;
+      let acc = 0, stops = [];
+      slices.forEach(s => { if (s.val <= 0) return; const pct = (s.val / sum) * 100; stops.push(`${s.color} ${acc.toFixed(1)}% ${(acc + pct).toFixed(1)}%`); acc += pct; });
+      ring.style.background = stops.length ? `conic-gradient(${stops.join(', ')})` : 'var(--line-2)';
+      leg.innerHTML = slices.map(s => {
+        const pct = Math.round((s.val / sum) * 100);
+        const unit = chartMode === 'tokens' ? `${s.val}t` : `${s.val} (${pct}%)`;
+        return `<div class="leg-row"><span class="leg-l"><i class="leg-dot" style="background:${s.color};"></i>${s.label}</span><span class="leg-v">${unit}</span></div>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.chart-toggle button').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.chart-toggle button').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      chartMode = btn.dataset.chart; renderPieChart();
+    }));
+
+    const lbNameEl = document.getElementById('lbName'), lbFileEl = document.getElementById('lbFile'), lbDescEl = document.getElementById('lbDesc'), lbMetaSummary = document.getElementById('lbMetaSummary');
     function updateFileMeta() {
       const label = lbMeta.name || currentFileName;
       document.getElementById('fileMeta').textContent = rawLorebookObj ? `📂 ${label} (${entriesList.length})` : 'Target Engine';
       lbMetaSummary.textContent = `🏷️ ${lbMeta.name || 'Untitled Lorebook'}`;
     }
-
     function syncLbMetaToObj() {
       if (!rawLorebookObj || Array.isArray(rawLorebookObj)) return;
       if (lbMeta.name) rawLorebookObj.name = lbMeta.name; else delete rawLorebookObj.name;
@@ -1462,11 +1347,7 @@
         if (lbMeta.description) rawLorebookObj.originalData.description = lbMeta.description;
       }
     }
-
-    function populateLbMetaUI() {
-      lbNameEl.value = lbMeta.name; lbFileEl.value = currentFileName; lbDescEl.value = lbMeta.description;
-      updateFileMeta();
-    }
+    function populateLbMetaUI() { lbNameEl.value = lbMeta.name; lbFileEl.value = currentFileName; lbDescEl.value = lbMeta.description; updateFileMeta(); }
 
     lbNameEl.addEventListener('input', () => {
       const prevSlug = lbMeta.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_') + '.json';
@@ -1481,7 +1362,7 @@
     lbDescEl.addEventListener('input', () => { lbMeta.description = lbDescEl.value.trim(); syncLbMetaToObj(); });
 
     function clearWorkspace() {
-      rawLorebookObj = null; entriesList = []; currentFileName = 'lorebook.json'; lbMeta = { name: '', description: '' };
+      rawLorebookObj = null; entriesList = []; lastAuditResults = []; currentFileName = 'lorebook.json'; lbMeta = { name: '', description: '' };
       openEntries.clear(); hiddenFile.value = '';
       document.getElementById('simInput').value = '';
       document.getElementById('simResults').innerHTML = '';
@@ -1617,29 +1498,25 @@
       return `/${boundary ? '\\b' : ''}${body}${la}${(boundary && !la) ? '\\b' : ''}/${icase ? 'i' : ''}`;
     }
 
-    // Navigation, Blueprint Switcher, Engine Switcher, Templates Copy, Lang & Theme
+    // Navigation, Blueprints, Engines, Templates, Lang & Theme
     document.querySelectorAll('.bottom-nav button').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active')); btn.classList.add('active');
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + btn.dataset.view).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }));
-
     document.querySelectorAll('.bp-tab').forEach(tab => tab.addEventListener('click', () => {
       document.querySelectorAll('.bp-tab').forEach(t => t.classList.remove('active')); tab.classList.add('active');
       document.querySelectorAll('.bp-pane').forEach(p => p.classList.remove('active'));
       document.getElementById('bp-' + tab.dataset.bp).classList.add('active');
     }));
-
     document.querySelectorAll('.eng-tab').forEach(tab => tab.addEventListener('click', () => {
       document.querySelectorAll('.eng-tab').forEach(t => t.classList.remove('active')); tab.classList.add('active');
       document.querySelectorAll('.eng-pane').forEach(p => p.classList.remove('active'));
       document.getElementById('pane-' + tab.dataset.eng).classList.add('active');
     }));
-
     document.querySelectorAll('.tpl-cp').forEach(btn => btn.addEventListener('click', () => {
-      const txt = document.getElementById('tpl-' + btn.dataset.tpl).textContent;
-      navigator.clipboard.writeText(txt).then(() => toast('Template copied!'));
+      navigator.clipboard.writeText(document.getElementById('tpl-' + btn.dataset.tpl).textContent).then(() => toast('Template copied!'));
     }));
 
     const langBtns = document.querySelectorAll('[data-set-lang]');
@@ -1660,7 +1537,6 @@
       recBox.checked = !isJai;
       recHint.textContent = isJai ? '(off in JAI)' : '';
     }
-
     document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
       targetMode = btn.dataset.mode; syncModeUI();
@@ -1699,10 +1575,11 @@
         name: "Chaldea Archives",
         description: "Demo Chaldea lorebook with regex Rayshift trigger, recursion, and Inclusion Groups.",
         entries: {
-          "0": { uid: 0, comment: "Command Room & Rayshift", key: ["/\\bRayshift(?:s|ed|ing)?\\b/i", "command room", "room", "coffin", "sheba"], keysecondary: [], content: "<location>\n- Central control hub of Chaldea where CHALDEAS and SHEBA monitor Singularities.\n- Masters enter Rayshift coffins here while Mash Kyrielight and Da Vinci oversee deployment.\n</location>", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
-          "1": { uid: 1, comment: "Chaldea Cafeteria", key: ["cafeteria", "kitchen", "hq", "dining hall", "emiya"], keysecondary: [], content: "<location>\n- Bright communal dining hall inside Chaldea HQ, staffed by EMIYA and the kitchen team.\n- Serves free hot meals around the clock for Masters and Servants between missions.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
-          "2": { uid: 2, comment: "Da Vinci's Workshop", key: ["workshop", "da vinci", "saint graph", "cafeteria"], keysecondary: [], content: "<location>\n- Cluttered atelier filled with Mystic Codes, mana prisms, and Saint Graph maintenance rigs.\n- Leonardo da Vinci handles equipment upgrades and Spirit Origin diagnostics here.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 85, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
-          "3": { uid: 3, comment: "NPC: Mash Kyrielight", key: ["Mash", "Kyrielight", "shielder", "demi-servant"], keysecondary: [], content: "<npc>\n- Polite, dependable Demi-Servant (Shielder) who calls the Master Senpai.\n- Carries Lord Chaldeas and acts as primary frontline defender during Rayshift missions.\n</npc>", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 3, cooldown: 0, delay: 0, depth: 3, group: "", disable: false }
+          "0": { uid: 0, comment: "World Setting: Chaldea", key: ["world"], keysecondary: [], content: "<world>\n- Secret observatory in Antarctica monitoring human history.\n- Masters and Servants Rayshift into Singularities.\n</world>", constant: true, selective: false, selectiveLogic: 0, order: 10, preventRecursion: true, excludeRecursion: true, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
+          "1": { uid: 1, comment: "Command Room & Rayshift", key: ["/\\bRayshift(?:s|ed|ing)?\\b/i", "command room", "room", "coffin", "sheba"], keysecondary: [], content: "<location>\n- Central control hub of Chaldea where CHALDEAS and SHEBA monitor Singularities.\n- Masters enter Rayshift coffins here while Mash Kyrielight and Da Vinci oversee deployment.\n</location>", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
+          "2": { uid: 2, comment: "Chaldea Cafeteria", key: ["cafeteria", "kitchen", "hq", "dining hall", "emiya"], keysecondary: [], content: "<location>\n- Bright communal dining hall inside Chaldea HQ, staffed by EMIYA and the kitchen team.\n- Serves free hot meals around the clock for Masters and Servants between missions.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
+          "3": { uid: 3, comment: "Da Vinci's Workshop", key: ["workshop", "da vinci", "saint graph", "cafeteria"], keysecondary: [], content: "<location>\n- Cluttered atelier filled with Mystic Codes, mana prisms, and Saint Graph maintenance rigs.\n- Leonardo da Vinci handles equipment upgrades and Spirit Origin diagnostics here.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 85, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
+          "4": { uid: 4, comment: "NPC: Mash Kyrielight", key: ["Mash", "Kyrielight", "shielder", "demi-servant"], keysecondary: [], content: "<npc>\n- Polite, dependable Demi-Servant (Shielder) who calls the Master Senpai.\n- Carries Lord Chaldeas and acts as primary frontline defender during Rayshift missions.\n</npc>", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 3, cooldown: 0, delay: 0, depth: 3, group: "", disable: false }
         }
       };
       loadJSON(JSON.stringify(sample), 'sample_chaldea.json');
@@ -1822,11 +1699,12 @@
       let totalErr = 0, totalWarn = 0; results.forEach(r => { totalErr += r.errors.length; totalWarn += r.warns.length; });
       const score = Math.max(0, Math.min(100, Math.round(100 - (((totalErr * 10) + (totalWarn * 3) + (collisions.length * 4)) / Math.max(1, entriesList.length * 0.6)))));
 
+      lastAuditResults = results; lastScore = score; renderPieChart();
+
       document.getElementById('stCount').textContent = entriesList.length;
       document.getElementById('stErr').textContent = totalErr;
       document.getElementById('stWarn').textContent = totalWarn;
       document.getElementById('stCol').textContent = collisions.length;
-      document.getElementById('scoreNum').textContent = score + '%';
 
       const colBox = document.getElementById('collisionBox');
       if (collisions.length) {
@@ -1900,7 +1778,7 @@
               <label><input type="checkbox" class="ed-er" ${r.entry.excludeRecursion ? 'checked' : ''} /> Exclude Rec</label>
             </div>
             <div class="btn-row" style="margin-top:2px;justify-content:space-between;">
-              <button type="button" class="btn sm mint ed-save">💾 Apply & Re-Scan</button>
+              <button type="button" class="btn sm mint ed-save">💾 Apply &amp; Re-Scan</button>
               <button type="button" class="btn sm danger ed-del">🗑 Delete</button>
             </div>
           </div>
