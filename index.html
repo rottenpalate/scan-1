@@ -643,9 +643,9 @@
     .rx-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 13px; margin-bottom: 8px; }
     .rx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
-    /* Guide, Mechanics Accordions & Platform Playbooks */
+    /* Guide, Stepper, Accordions & Platform Playbooks */
     .tbl-wrap { overflow-x: auto; margin-top: 8px; }
-    .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 420px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 400px; }
     .tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
     .tbl th { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
     .tier { display: flex; gap: 10px; background: var(--surface-2); border-radius: var(--r-md); padding: 10px 12px; border-left: 3.5px solid var(--cobalt); margin-top: 8px; }
@@ -658,6 +658,25 @@
     .recipe .rt { font-family: var(--display); font-size: 15.5px; font-weight: 700; margin-bottom: 3px; color: var(--cobalt); }
     [data-theme="dark"] .recipe .rt { color: #8AC4FF; }
     .rtag { display: inline-block; font-size: 9.5px; font-weight: 700; background: var(--surface); border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; margin: 4px 3px 0 0; }
+
+    .step-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .step-item { display: flex; gap: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      color: #fff;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .step-txt { font-size: 12px; color: var(--ink-2); line-height: 1.48; }
+    .step-txt strong { color: var(--ink); display: block; font-size: 12.5px; margin-bottom: 2px; }
 
     .guide-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
     details.guide-acc {
@@ -697,24 +716,25 @@
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--r-lg);
-      padding: 12px 13px;
-      margin-top: 9px;
+      padding: 13px 14px;
+      margin-top: 10px;
     }
     .play-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .play-head strong { font-family: var(--display); font-size: 15.5px; color: var(--cobalt); }
+    .play-head strong { font-family: var(--display); font-size: 16px; color: var(--cobalt); }
     [data-theme="dark"] .play-head strong { color: #8AC4FF; }
-    .play-list { margin: 4px 0 0 16px; font-size: 12px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+    .play-list { margin: 5px 0 0 16px; font-size: 12px; color: var(--ink-2); display: flex; flex-direction: column; gap: 5px; }
     .play-list strong { color: var(--ink); }
 
-    .stamp-card { background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-2) 100%); color: #fff; border-radius: var(--r-2xl); padding: 17px; margin-bottom: 14px; box-shadow: var(--shadow-blue); }
-    .stamp-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    .stamp-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .stamp-dot { aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,0.42); display: grid; place-items: center; font-size: 12px; opacity: 0.55; transition: all 0.2s ease; }
-    .stamp-dot.lit { background: #fff; border-style: solid; border-color: #fff; color: var(--cobalt); opacity: 1; transform: scale(1.05); font-weight: 800; }
-    .qa-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); margin-bottom: 7px; cursor: pointer; border: 1px solid var(--line); }
-    .qa-box { width: 19px; height: 19px; min-width: 19px; border-radius: 50%; border: 2px solid var(--cobalt); display: grid; place-items: center; font-size: 10px; color: transparent; margin-top: 1px; }
-    .qa-item.done .qa-box { background: var(--cobalt); color: #fff; font-weight: 800; }
-    .qa-item.done .qa-txt { opacity: 0.55; text-decoration: line-through; }
+    .tip-note {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: var(--r-md);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    [data-theme="dark"] .tip-note { color: #9ACBFF; }
 
     /* Toast */
     .toast {
@@ -837,7 +857,7 @@
         <button type="button" class="cobalt-btn" id="loadSampleBtn">
           <svg viewBox="0 0 36 36" fill="none"><rect x="8" y="9" width="20" height="19" rx="4.5" stroke="#fff" stroke-width="2"/><path d="M13 15.5H23M13 20.5H19" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="23.5" cy="21" r="2" fill="#fff"/></svg>
           <span>Try Sample</span>
-          <small>Demo Audit</small>
+          <small>Chaldea Demo</small>
         </button>
         <button type="button" class="cobalt-btn" id="newEntryBtn">
           <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10.5" stroke="#fff" stroke-width="2"/><path d="M18 13.5V22.5M13.5 18H22.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -876,7 +896,7 @@
               <div class="grid-2">
                 <div>
                   <label class="label" for="lbName">Lorebook Name</label>
-                  <input id="lbName" class="input" placeholder="e.g. Dear Despair" />
+                  <input id="lbName" class="input" placeholder="e.g. Chaldea Archives" />
                 </div>
                 <div>
                   <label class="label" for="lbFile">Export Filename</label>
@@ -945,7 +965,7 @@
           <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Lihat entry yang nyala langsung dari chat, rantai <strong>Recursion</strong>, pemenang <strong>Inclusion Group</strong>, atau yang ketahan Selective / Min Messages.</p>
           <p class="lang-en" style="color:var(--ink-2);font-size:12px;">See entries firing directly from chat, <strong>Recursion</strong> chains, <strong>Inclusion Group</strong> winners, or entries gated by Selective / Min Messages.</p>
 
-          <textarea id="simInput" class="textarea" style="margin-top:8px;" placeholder="e.g. A body discovery announcement echoed on the gymnasium..."></textarea>
+          <textarea id="simInput" class="textarea" style="margin-top:8px;" placeholder="e.g. We need to prep for the Rayshift in the command room before heading to the cafeteria..."></textarea>
 
           <div class="sim-controls">
             <div class="sim-left">
@@ -1052,60 +1072,163 @@
     </main>
 
     <!-- ============================================================ -->
-    <!-- VIEW 3: GUIDE (MECHANICS, PLAYBOOKS & BEST PRACTICES)        -->
+    <!-- VIEW 3: GUIDE (HOW TO BUILD A GREAT LOREBOOK + MECHANICS)    -->
     <!-- ============================================================ -->
     <main class="view" id="view-guide">
-      <section class="card">
-        <span class="eyebrow">01 · PLATFORM DIFFERENCES</span>
+      <section class="cobalt-card">
+        <span class="eyebrow">LOREBOOK HANDBOOK</span>
         <h2>
-          <span class="lang-id">SillyTavern vs Lumiverse vs Janitor AI</span>
-          <span class="lang-en">SillyTavern vs Lumiverse vs Janitor AI</span>
+          <span class="lang-id">Cara Buat Lorebook yang Rapi & Efektif</span>
+          <span class="lang-en">How to Build a Clean, Smart Lorebook</span>
         </h2>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Feature</th><th>SillyTavern</th><th>Lumiverse</th><th>Janitor AI</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Regex</strong></td><td>Auto-detected.</td><td>Must toggle <strong>Use Regex</strong> ON.</td><td>Plain words only (regex needs Advanced Script).</td></tr>
-              <tr><td><strong>Short Keys</strong></td><td>Safe with Whole Words ON.</td><td>Safe with Whole Words ON (OFF = substring misfire).</td><td>Safe with Whole Words ON (OFF = substring misfire).</td></tr>
-              <tr><td><strong>Sticky / Depth</strong></td><td>Has Sticky + Scan Depth.</td><td>Has Sticky + Scan Depth.</td><td><strong>No Sticky</strong> (rerolls every turn). Use <strong>Message Depth</strong> (1 = user only, 3–5 = default).</td></tr>
-              <tr><td><strong>Recursion</strong></td><td>Supported (use Prevent Rec).</td><td>Supported (use Prevent Rec).</td><td>No native recursion.</td></tr>
-              <tr><td><strong>Groups</strong></td><td>Inclusion Groups + Weight.</td><td>Inclusion Groups.</td><td>Inclusion Groups + Weight (only 1 winner per group).</td></tr>
-              <tr><td><strong>JSON Import</strong></td><td><code class="tag">{ "entries": {} }</code></td><td><code class="tag">{ "entries": {} }</code></td><td>Paste array <code class="tag">[ ... ]</code> into <code class="tag">&lt;&gt;</code> JSON Editor.</td></tr>
-            </tbody>
-          </table>
+        <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Lorebook adalah "memori tambahan" yang cuma masuk ke prompt saat topiknya dibahas. Hemat token, bikin bot tetap pintar di chat panjang, dan mencegah info dunia bertabrakan.</p>
+        <p class="lang-en" style="font-size:12.5px;">A lorebook is an on-demand memory vault: entries only inject when relevant keywords appear. Done right, it saves tokens, keeps long RPs sharp, and stops bots from hallucinating world details.</p>
+      </section>
+
+      <!-- 01: WHAT MAKES A GOOD LOREBOOK -->
+      <section class="card">
+        <span class="eyebrow">01 · ANATOMY OF A GOOD LOREBOOK</span>
+        <h2>
+          <span class="lang-id">Lorebook yang Baik itu Gimana?</span>
+          <span class="lang-en">What Makes a Lorebook Actually Good?</span>
+        </h2>
+        <div class="guide-body" style="border-top:none;margin-top:4px;padding-top:0;">
+          <div class="lang-id">
+            <ul>
+              <li><strong>Tahu batas Char Card vs Lorebook:</strong> Kepribadian inti, penampilan, dan dinamika utama <code class="tag">{{char}}</code> tetap di <strong>Character Card</strong>. Sampingan seperti NPC, lokasi (misal <code class="tag">Chaldea Cafeteria</code>, <code class="tag">Apartemen</code>), sistem sihir, dan masa lalu baru masuk <strong>Lorebook</strong>.</li>
+              <li><strong>1 Entry = 1 Topik Jelas:</strong> Jangan gabung 5 ruangan atau 3 NPC jadi satu karangan panjang. Pisah per topik supaya cuma info yang relevan dengan adegan saat ini yang masuk.</li>
+              <li><strong>Padat & Pakai Poin (Bullet):</strong> LLM jauh lebih patuh membaca poin singkat dengan tag <code class="tag">&lt;location&gt;...&lt;/location&gt;</code> daripada paragraf cerita panjang penuh kata sifat.</li>
+              <li><strong>Trigger Spesifik & Anti-Bocor:</strong> Entry cuma nyala saat memang dibutuhkan, tidak ikut nyala gara-gara kata sehari-hari.</li>
+            </ul>
+          </div>
+          <div class="lang-en">
+            <ul>
+              <li><strong>Char Card vs. Lorebook:</strong> Core personality, appearance, and main dynamic stay on the <strong>Character Card</strong>. Side NPCs, locations (e.g., <code class="tag">Chaldea Cafeteria</code>, <code class="tag">Apartment</code>), magic systems, and backstory belong in the <strong>Lorebook</strong>.</li>
+              <li><strong>1 Entry = 1 Atomic Topic:</strong> Don't cram 5 locations or 3 NPCs into one giant essay. Split by topic so only what matters to the current scene gets injected.</li>
+              <li><strong>Bullets Beat Prose:</strong> LLMs follow concise bullet points wrapped in <code class="tag">&lt;location&gt;...&lt;/location&gt;</code> far more accurately than flowery paragraphs.</li>
+              <li><strong>Clean Triggers:</strong> Entries fire strictly when relevant—never accidentally triggered by everyday words.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
+      <!-- 02: MAX TOKENS PER ENTRY -->
       <section class="card">
-        <span class="eyebrow">02 · SPECIFICITY TIERS</span>
+        <span class="eyebrow">02 · TOKEN LIMITS & BUDGET</span>
+        <h2>
+          <span class="lang-id">Max Token per Entry Berapa?</span>
+          <span class="lang-en">Ideal & Max Tokens per Entry</span>
+        </h2>
+        <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Patokan aman biar AI tidak "lupa konteks" (<em>lost in the middle</em>) saat beberapa entry nyala bersamaan.</p>
+        <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Safe targets so the model doesn't suffer from <em>lost in the middle</em> when 3–4 entries fire on the same turn.</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Entry Type</th><th>ST / Lumiverse</th><th>Janitor AI</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Location / Item</strong></td><td>80–150 tok</td><td>50–100 tok</td></tr>
+              <tr><td><strong>Side NPC</strong></td><td>120–250 tok</td><td>80–140 tok</td></tr>
+              <tr><td><strong>Lore / Magic System</strong></td><td>100–250 tok</td><td>60–130 tok</td></tr>
+              <tr><td><strong>Hard Max / Entry</strong></td><td><strong>300–350 tok</strong></td><td><strong>150–200 tok</strong></td></tr>
+              <tr><td><strong>All Constant Entries</strong></td><td>Max 500–700 tok total</td><td>Max 300–400 tok total</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tip-note">
+          <span class="lang-id"><strong>Kenapa jangan lebih dari 350 token?</strong> Kalau 4 entry masing-masing 500 token nyala bareng di satu pesan, 2.000 token langsung membanjiri prompt. Hasilnya bot jadi lambat, boros kuota API, dan sering mengabaikan detail terbaru dari pesanmu.</span>
+          <span class="lang-en"><strong>Why cap at ~350 tokens?</strong> If four 500-token entries fire in one turn, you just dumped 2,000 tokens into the prompt. The bot loses focus on your latest message, burns API credits, and starts blending details together.</span>
+        </div>
+      </section>
+
+      <!-- 03: STEP-BY-STEP WORKFLOW -->
+      <section class="card">
+        <span class="eyebrow">03 · STEP-BY-STEP WORKFLOW</span>
+        <h2>
+          <span class="lang-id">5 Langkah Membuat Lorebook dari Nol</span>
+          <span class="lang-en">5 Steps to Build a Lorebook from Scratch</span>
+        </h2>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-txt">
+              <strong class="lang-id">Tentukan 1–2 Entry Constant (Selalu Aktif)</strong>
+              <strong class="lang-en">Set 1–2 Constant Entries (Always On)</strong>
+              <span class="lang-id">Cuma untuk aturan dasar dunia atau daftar singkat NPC (misal: setting Tokyo modern / markas Chaldea). Taruh di <code class="tag">Order 5–20</code> paling atas.</span>
+              <span class="lang-en">Only for core world rules or a short cast roster (e.g., modern Tokyo setting or Chaldea HQ). Put these at <code class="tag">Order 5–20</code>.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-txt">
+              <strong class="lang-id">Pecah Dunia Jadi Entry Kecil</strong>
+              <strong class="lang-en">Split the World into Atomic Entries</strong>
+              <span class="lang-id">Buat entry terpisah untuk tiap NPC penting, lokasi utama (kantor, kafe, Command Room), organisasi, dan mekanik khusus.</span>
+              <span class="lang-en">Give each notable NPC, key location (office, café, Command Room), faction, and magic/tech rule its own entry.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-txt">
+              <strong class="lang-id">Tulis Pakai Poin + Jangan Duplikasi Fakta</strong>
+              <strong class="lang-en">Write in Bullets & Avoid Duplicating Facts</strong>
+              <span class="lang-id">Kalau info sebuah item sudah ada di entry khusus, cukup sebut namanya di entry lain. Cek jumlah <code class="tag">~tokens</code> di editor biar tetap ramping.</span>
+              <span class="lang-en">If an item or place already has an entry, reference its name instead of re-explaining it. Watch the live <code class="tag">~tokens</code> counter as you write.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-txt">
+              <strong class="lang-id">Pasang Keyword Berdasarkan 4 Level</strong>
+              <strong class="lang-en">Pick Keywords Using the 4 Tiers Below</strong>
+              <span class="lang-id">Pakai nama spesifik, panggilan, dan istilah khas. Nyalakan <code class="tag">Match Whole Words</code> dan kunci topik sensitif/NSFW dengan Secondary Keys.</span>
+              <span class="lang-en">Use proper nouns, nicknames, and setting jargon. Turn ON <code class="tag">Match Whole Words</code> and gate NSFW or broad topics with Secondary Keys.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-txt">
+              <strong class="lang-id">Audit & Tes di Simulator Sebelum Dipakai</strong>
+              <strong class="lang-en">Audit & Test in Simulator Before Publishing</strong>
+              <span class="lang-id">Ketik 3–5 kalimat RP biasa di Simulator tab Scanner. Pastikan tidak ada entry nyasar atau rantai Recursion yang meledak.</span>
+              <span class="lang-en">Type 3–5 normal RP messages into the Scanner's Simulator. Verify no unrelated entries misfire and no recursion chains blow up.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04: SPECIFICITY TIERS -->
+      <section class="card">
+        <span class="eyebrow">04 · SPECIFICITY TIERS</span>
         <h2>
           <span class="lang-id">4 Level Kata Kunci</span>
           <span class="lang-en">Keyword Specificity Tiers</span>
         </h2>
-        <div class="tier t1"><div class="tier-n">1</div><div><span class="badge ok">Safest · Anchor</span><div class="lang-id" style="margin-top:3px;"><strong>Nama & Kode Khusus:</strong> NPC, lokasi, kode lantai (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>, <code class="tag">1f</code>, <code class="tag">tv</code> dengan Whole Words ON).</div><div class="lang-en" style="margin-top:3px;"><strong>Proper Nouns & Codes:</strong> NPCs, places, short codes (<code class="tag">Scathach</code>, <code class="tag">Monokuma</code>, <code class="tag">1f</code>, <code class="tag">tv</code> with Whole Words ON).</div></div></div>
-        <div class="tier"><div class="tier-n">2</div><div><span class="badge info">Good · Topic</span><div class="lang-id" style="margin-top:3px;"><strong>Istilah Dunia:</strong> Jargon setting (<code class="tag">Rayshift</code>, <code class="tag">Class Trial</code>). Hindari kata yang muncul di 80% chat.</div><div class="lang-en" style="margin-top:3px;"><strong>Setting Terms:</strong> Genre and world jargon (<code class="tag">Rayshift</code>, <code class="tag">Class Trial</code>). Avoid ambient words that appear in every scene.</div></div></div>
-        <div class="tier t3"><div class="tier-n">3</div><div><span class="badge warn">Careful · Context</span><div class="lang-id" style="margin-top:3px;"><strong>Emosi & Status:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>. Tes dulu di kalimat biasa.</div><div class="lang-en" style="margin-top:3px;"><strong>Emotions & States:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>. Test on mundane sentences first.</div></div></div>
-        <div class="tier t4"><div class="tier-n">4</div><div><span class="badge err">Banned Standalone</span><div class="lang-id" style="margin-top:3px;"><strong>Kata Umum & Tubuh:</strong> <code class="tag">body</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Pakai frasa spesifik atau kunci dengan Secondary Keys.</div><div class="lang-en" style="margin-top:3px;"><strong>Everyday & Body Words:</strong> <code class="tag">body</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Use specific compounds or gate with Secondary Keys.</div></div></div>
+        <div class="tier t1"><div class="tier-n">1</div><div><span class="badge ok">Safest · Anchor</span><div class="lang-id" style="margin-top:3px;"><strong>Nama & Kode Khusus:</strong> NPC, lokasi, senjata, singkatan (<code class="tag">Scáthach</code>, <code class="tag">Chaldea</code>, <code class="tag">hq</code> dengan Whole Words ON).</div><div class="lang-en" style="margin-top:3px;"><strong>Proper Nouns & Codes:</strong> NPCs, places, weapons, short codes (<code class="tag">Scáthach</code>, <code class="tag">Chaldea</code>, <code class="tag">hq</code> with Whole Words ON).</div></div></div>
+        <div class="tier"><div class="tier-n">2</div><div><span class="badge info">Good · Topic</span><div class="lang-id" style="margin-top:3px;"><strong>Istilah Dunia:</strong> Jargon setting (<code class="tag">Rayshift</code>, <code class="tag">Saint Graph</code>, <code class="tag">Command Room</code>). Hindari kata yang muncul di hampir semua adegan.</div><div class="lang-en" style="margin-top:3px;"><strong>Setting Terms:</strong> Genre and world jargon (<code class="tag">Rayshift</code>, <code class="tag">Saint Graph</code>, <code class="tag">Command Room</code>). Avoid ambient words that show up every turn.</div></div></div>
+        <div class="tier t3"><div class="tier-n">3</div><div><span class="badge warn">Careful · Context</span><div class="lang-id" style="margin-top:3px;"><strong>Emosi & Status:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>, <code class="tag">cafe</code>. Tes dulu di kalimat biasa.</div><div class="lang-en" style="margin-top:3px;"><strong>Emotions & States:</strong> <code class="tag">drunk</code>, <code class="tag">jealous</code>, <code class="tag">sparring</code>, <code class="tag">cafe</code>. Test on mundane sentences first.</div></div></div>
+        <div class="tier t4"><div class="tier-n">4</div><div><span class="badge err">Banned Standalone</span><div class="lang-id" style="margin-top:3px;"><strong>Kata Umum & Tubuh:</strong> <code class="tag">room</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Pakai frasa spesifik (<code class="tag">command room</code>) atau kunci dengan Secondary Keys.</div><div class="lang-en" style="margin-top:3px;"><strong>Everyday & Body Words:</strong> <code class="tag">room</code>, <code class="tag">eyes</code>, <code class="tag">hands</code>, <code class="tag">bed</code>, <code class="tag">walk</code>. Use specific compounds (<code class="tag">command room</code>) or gate with Secondary Keys.</div></div></div>
       </section>
 
+      <!-- 05: QUICK RECIPES -->
       <section class="card">
-        <span class="eyebrow">03 · QUICK RECIPES</span>
+        <span class="eyebrow">05 · QUICK RECIPES</span>
         <h2>
           <span class="lang-id">Setting Cepat per Kategori</span>
           <span class="lang-en">Recommended Setup by Entry Type</span>
         </h2>
         <div class="recipes">
-          <div class="recipe"><div class="rt">🌍 World</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Aturan dasar dunia. Di JAI: 1–3 kalimat singkat.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Core world rules. In JAI: keep to 1–3 concise sentences.</div><div><span class="rtag">Order 20–30</span><span class="rtag">Prevent Rec</span></div></div>
-          <div class="recipe"><div class="rt">📍 Location</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama tempat + benda khas. Di JAI bisa pakai Inclusion Group.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Place name + signature items. Group competing locations in JAI.</div><div><span class="rtag">Order 85–110</span><span class="rtag">Depth 3</span></div></div>
-          <div class="recipe"><div class="rt">👤 NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama lengkap, panggilan, gelar/senjata.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Full name, nicknames, title, and weapon.</div><div><span class="rtag">Order 120–150</span><span class="rtag">10–16 Keys</span></div></div>
+          <div class="recipe"><div class="rt">🌍 World</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Aturan dasar dunia. Constant ON, singkat & padat.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Core world rules. Constant ON, concise bullets.</div><div><span class="rtag">Order 5–20</span><span class="rtag">Prevent Rec</span></div></div>
+          <div class="recipe"><div class="rt">📍 Location</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama tempat + benda khas. Pakai Inclusion Group jika ada banyak ruang.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Place name + signature items. Group competing rooms.</div><div><span class="rtag">Order 85–110</span><span class="rtag">Depth 3</span></div></div>
+          <div class="recipe"><div class="rt">👤 NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama lengkap, panggilan, gelar/profesi/senjata.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Full name, nicknames, title, job, or weapon.</div><div><span class="rtag">Order 120–150</span><span class="rtag">5–12 Keys</span></div></div>
           <div class="recipe"><div class="rt">🤫 Secret</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Petunjuk spesifik (bukan kata "secret"). Pakai Delay / Min Messages.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Topic-specific clues (never "secret"). Use Delay / Min Messages.</div><div><span class="rtag">Order 170+</span><span class="rtag">Min Msg 12–25</span></div></div>
           <div class="recipe" style="grid-column: 1 / -1;"><div class="rt">🔥 NSFW / Intimacy</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Wajib <strong>Selective: ON</strong> + Secondary eksplisit biar tidak bocor ke SFW. Di JAI pakai <strong>Depth 1–2</strong>; di ST/Lumi pakai <strong>Sticky 5</strong>.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Always pair <strong>Selective: ON</strong> with explicit Secondary Keys. Use <strong>Depth 1–2</strong> in JAI; <strong>Sticky 5 + No Rec</strong> in ST/Lumi.</div><div><span class="rtag">Order 220+</span><span class="rtag">Selective ON</span><span class="rtag">JAI Depth 1–2</span><span class="rtag">ST Sticky 5</span></div></div>
         </div>
       </section>
 
-      <!-- NEW 04: MECHANICS DEEP-DIVE -->
+      <!-- 06: MECHANICS DEEP-DIVE -->
       <section class="card">
-        <span class="eyebrow">04 · WHAT & WHY IT WORKS LIKE THAT</span>
+        <span class="eyebrow">06 · WHAT & WHY IT WORKS LIKE THAT</span>
         <h2>
           <span class="lang-id">Cara Kerja Mekanik Lorebook</span>
           <span class="lang-en">How Lorebook Mechanics Work</span>
@@ -1120,19 +1243,19 @@
               <span class="lang-en">1. Primary Keys = OR Logic</span>
             </summary>
             <div class="guide-body">
-              <div class="lang-id">Semua kata di Primary Keys bersifat <strong>ATAU</strong>. Kalau ada 10 kata spesifik + 1 kata umum (misal <code class="tag">body</code>), cukup kata <code class="tag">body</code> muncul sekali saja, seluruh entry langsung nyala. <strong>Kenapa penting:</strong> satu keyword bocor bisa merusak satu entry.</div>
-              <div class="lang-en">Primary Keys always use <strong>OR</strong> logic. If you mix 10 specific keys with 1 broad word (like <code class="tag">body</code>), matching that single word fires the entire entry. <strong>Why it matters:</strong> one sloppy keyword ruins an otherwise clean entry.</div>
+              <div class="lang-id">Semua kata di Primary Keys bersifat <strong>ATAU</strong>. Kalau ada 8 kata spesifik (<code class="tag">command room, rayshift</code>) + 1 kata umum (<code class="tag">room</code>), cukup kata <code class="tag">room</code> muncul sekali saja, seluruh entry langsung nyala. <strong>Kenapa penting:</strong> satu keyword bocor bisa merusak satu entry.</div>
+              <div class="lang-en">Primary Keys always use <strong>OR</strong> logic. If you mix 8 specific keys (<code class="tag">command room, rayshift</code>) with 1 broad word (<code class="tag">room</code>), matching that single word fires the entire entry. <strong>Why it matters:</strong> one sloppy keyword ruins an otherwise clean entry.</div>
             </div>
           </details>
 
           <details class="guide-acc">
             <summary>
-              <span class="lang-id">2. Match Whole Words (Kenapa 3f & tv bisa bocor)</span>
-              <span class="lang-en">2. Match Whole Words (Why 3f & tv misfire)</span>
+              <span class="lang-id">2. Match Whole Words (Kenapa kode 2 huruf bisa bocor)</span>
+              <span class="lang-en">2. Match Whole Words (Why 2-char codes misfire)</span>
             </summary>
             <div class="guide-body">
-              <div class="lang-id">Jika <strong>OFF</strong>, engine mencari potongan huruf di mana saja (substring): <code class="tag">3f</code> bakal nyala di kata <code class="tag">3ft</code>, dan <code class="tag">tv</code> nyala di <code class="tag">outvote</code>. Jika <strong>ON</strong>, engine hanya mencocokkan kata utuh yang dipisah spasi/tanda baca—sehingga kode pendek seperti <code class="tag">1f, 2f, 3f, tv</code> jadi aman.</div>
-              <div class="lang-en">When <strong>OFF</strong>, engines do raw substring matching: <code class="tag">3f</code> fires inside <code class="tag">3ft</code>, and <code class="tag">tv</code> fires inside <code class="tag">outvote</code>. When <strong>ON</strong>, keys must stand alone with spaces or punctuation—making short codes like <code class="tag">1f, 2f, 3f, tv</code> safe.</div>
+              <div class="lang-id">Jika <strong>OFF</strong>, engine mencari potongan huruf di mana saja (substring): <code class="tag">ai</code> bakal nyala di kata <code class="tag">wait</code>, dan <code class="tag">ex</code> nyala di <code class="tag">next</code>. Jika <strong>ON</strong>, engine hanya mencocokkan kata utuh yang dipisah spasi/tanda baca—sehingga singkatan seperti <code class="tag">hq, np, ex</code> jadi aman.</div>
+              <div class="lang-en">When <strong>OFF</strong>, engines do raw substring matching: <code class="tag">ai</code> fires inside <code class="tag">wait</code>, and <code class="tag">ex</code> fires inside <code class="tag">next</code>. When <strong>ON</strong>, keys must stand alone with spaces or punctuation—making short codes like <code class="tag">hq, np, ex</code> safe.</div>
             </div>
           </details>
 
@@ -1146,7 +1269,7 @@
                 <ul>
                   <li><code class="tag">AND ANY</code>: Minimal 1 Secondary ikut muncul (paling umum).</li>
                   <li><code class="tag">AND ALL</code>: Semua Secondary wajib muncul (jarang, terlalu ketat).</li>
-                  <li><code class="tag">NOT ANY</code>: Blokir entry kalau Secondary muncul (misal blokir kata SFW).</li>
+                  <li><code class="tag">NOT ANY</code>: Blokir entry kalau Secondary muncul (misal blokir konteks SFW).</li>
                 </ul>
               </div>
               <div class="lang-en">The entry only fires if a Primary key matches <strong>AND</strong> the Secondary rule passes. Essential for ambiguous topics or NSFW.
@@ -1165,13 +1288,13 @@
               <span class="lang-en">4. Recursion: Prevent vs Exclude</span>
             </summary>
             <div class="guide-body">
-              <div class="lang-id">Di ST & Lumiverse, teks dari entry yang nyala bisa ikut di-scan dan memicu entry lain (reaksi berantai).
+              <div class="lang-id">Di ST & Lumiverse, teks dari entry yang nyala bisa ikut di-scan dan memicu entry lain (reaksi berantai). Misal entry <code class="tag">Chaldea</code> menyebut kata <code class="tag">Cafeteria</code>, maka entry Cafeteria ikut ketarik.
                 <ul>
                   <li><strong>Prevent Recursion:</strong> Teks entry <em>ini</em> dilarang memicu entry lain (wajib ON untuk World/Location/NPC panjang).</li>
                   <li><strong>Exclude Recursion:</strong> Entry <em>ini</em> hanya boleh nyala dari chat langsung, tidak boleh ketarik entry lain (wajib ON untuk Secret & NSFW).</li>
                 </ul>
               </div>
-              <div class="lang-en">In ST & Lumiverse, a triggered entry's own text can be scanned to trigger other entries (chain reactions).
+              <div class="lang-en">In ST & Lumiverse, a triggered entry's own text can be scanned to fire other entries (chain reactions). E.g., if <code class="tag">Chaldea</code> mentions <code class="tag">Cafeteria</code>, Cafeteria gets pulled in too.
                 <ul>
                   <li><strong>Prevent Recursion:</strong> Stops <em>this</em> entry's text from pulling in others (turn ON for World, Location, and long NPCs).</li>
                   <li><strong>Exclude Recursion:</strong> Stops <em>this</em> entry from being pulled in by others—only direct chat can fire it (turn ON for Secrets & NSFW).</li>
@@ -1220,19 +1343,57 @@
               <span class="lang-en">7. Inclusion Groups & Probability</span>
             </summary>
             <div class="guide-body">
-              <div class="lang-id"><strong>Inclusion Group:</strong> Beri nama grup yang sama ke entry yang saling bersaing (misal dua lokasi berbeda atau dua versi mood). Kalau keduanya cocok di satu turn, cuma 1 pemenang yang masuk—hemat token & anti kontradiksi.<br><br><strong>Probability:</strong> Biarkan <code class="tag">100%</code> untuk lore inti. Pakai <code class="tag">10–40%</code> hanya untuk Random Event atau flavor tambahan.</div>
+              <div class="lang-id"><strong>Inclusion Group:</strong> Beri nama grup yang sama ke entry yang saling bersaing (misal dua ruangan berbeda atau dua versi mood). Kalau keduanya cocok di satu turn, cuma 1 pemenang yang masuk—hemat token & anti kontradiksi.<br><br><strong>Probability:</strong> Biarkan <code class="tag">100%</code> untuk lore inti. Pakai <code class="tag">10–40%</code> hanya untuk Random Event atau flavor tambahan.</div>
               <div class="lang-en"><strong>Inclusion Groups:</strong> Give competing entries (e.g., two locations or alternate moods) the same group name. If both match on the same turn, only 1 winner fires—preventing token bloat and contradictions.<br><br><strong>Probability:</strong> Keep core lore at <code class="tag">100%</code>. Use <code class="tag">10–40%</code> only for Random Events or optional flavor.</div>
             </div>
           </details>
         </div>
       </section>
+    </main>
 
-      <!-- NEW 05: ENGINE PLAYBOOKS -->
-      <section class="card">
-        <span class="eyebrow">05 · ENGINE PLAYBOOKS</span>
+    <!-- ============================================================ -->
+    <!-- VIEW 4: DEDICATED ST vs LUMIVERSE vs JANITOR AI PAGE         -->
+    <!-- ============================================================ -->
+    <main class="view" id="view-engines">
+      <section class="cobalt-card">
+        <span class="eyebrow">PLATFORM COMPARISON</span>
         <h2>
-          <span class="lang-id">Setting Terbaik per Platform</span>
-          <span class="lang-en">What Works Best for ST, Lumi & JAI</span>
+          <span class="lang-id">SillyTavern vs Lumiverse vs Janitor AI</span>
+          <span class="lang-en">SillyTavern vs Lumiverse vs Janitor AI</span>
+        </h2>
+        <p class="lang-id" style="color:var(--on-cobalt-2);font-size:12.5px;">Tiap frontend punya aturan scan berbeda. Lorebook yang jalan mulus di ST bisa mati total di JAI atau bocor di Lumiverse kalau setting-nya tidak disesuaikan.</p>
+        <p class="lang-en" style="font-size:12.5px;">Each frontend scans lorebooks differently. A setup that works smoothly in ST can silently fail in JAI or misfire in Lumiverse if you don't match its rules.</p>
+      </section>
+
+      <!-- 01: FEATURE MATRIX -->
+      <section class="card">
+        <span class="eyebrow">01 · FEATURE MATRIX</span>
+        <h2>
+          <span class="lang-id">Perbandingan Cepat</span>
+          <span class="lang-en">Side-by-Side Comparison</span>
+        </h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Feature</th><th>SillyTavern</th><th>Lumiverse</th><th>Janitor AI</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Regex Keys</strong></td><td>Auto-detected.</td><td>Must toggle <strong>Use Regex</strong> ON.</td><td>Plain words only (regex needs Advanced Script).</td></tr>
+              <tr><td><strong>Whole Words</strong></td><td>ON by default.</td><td>Check ON manually (OFF = substring misfire).</td><td>Check ON manually (OFF = substring misfire).</td></tr>
+              <tr><td><strong>Sticky / Depth</strong></td><td>Sticky + Scan Depth.</td><td>Sticky + Scan Depth.</td><td><strong>No Sticky</strong> (rerolls every turn). Uses <strong>Message Depth</strong>.</td></tr>
+              <tr><td><strong>Recursion</strong></td><td>Supported (use Prevent Rec).</td><td>Supported (use Prevent Rec).</td><td>No native recursion.</td></tr>
+              <tr><td><strong>Groups</strong></td><td>Inclusion Groups + Weight.</td><td>Inclusion Groups.</td><td>Inclusion Groups + Weight (1 winner/group).</td></tr>
+              <tr><td><strong>Ideal Size</strong></td><td>150–350 tok/entry.</td><td>150–300 tok/entry.</td><td>60–150 tok/entry (lean is best).</td></tr>
+              <tr><td><strong>JSON Format</strong></td><td><code class="tag">{ "entries": {} }</code></td><td><code class="tag">{ "entries": {} }</code></td><td>Array <code class="tag">[ ... ]</code> in <code class="tag">&lt;&gt;</code> JSON Editor.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 02: DEEP-DIVE ENGINE PLAYBOOKS -->
+      <section class="card">
+        <span class="eyebrow">02 · BEST SETUP PER ENGINE</span>
+        <h2>
+          <span class="lang-id">Setting Terbaik untuk Masing-Masing</span>
+          <span class="lang-en">Playbooks: What Works Best & Why</span>
         </h2>
 
         <div class="play-card">
@@ -1241,14 +1402,16 @@
             <span class="badge info">Power & Control</span>
           </div>
           <ul class="play-list lang-id">
-            <li><strong>Regex:</strong> Auto-detect. Pakai tombol <code class="tag">/b/ → Regex</code> untuk meringkas variasi kata (<code class="tag">/\bRayshift(?:s|ed|ing)?\b/i</code>) biar slot rapi & akurat.</li>
-            <li><strong>Caching:</strong> Taruh <code class="tag">Constant</code> (World/Roster) di <code class="tag">Before Char</code>, lalu entry dinamis di <code class="tag">After Char</code> atau Depth 4.</li>
-            <li><strong>Anti-Bloat:</strong> Nyalakan <code class="tag">Prevent Recursion</code> di entry besar, atur <code class="tag">Sticky 3–5</code> untuk adegan/NSFW, dan pasang Token Budget di World Info settings.</li>
+            <li><strong>Kenapa enak di ST:</strong> Paling fleksibel—punya auto-regex, Sticky, Cooldown, Delay, Recursion, dan Token Budget global.</li>
+            <li><strong>Gaya Trigger Terbaik:</strong> Pakai tombol <code class="tag">/b/ → Regex</code> untuk meringkas variasi kata (<code class="tag">/\bRayshift(?:s|ed|ing)?\b/i</code>) biar satu slot bisa tangkap semua bentuk kata tanpa salah tangkap.</li>
+            <li><strong>Prompt Caching:</strong> Taruh <code class="tag">Constant</code> di <code class="tag">Before Char</code> (Order 5–20), lalu entry dinamis di <code class="tag">After Char</code> atau Depth 4 supaya cache API tidak reset tiap giliran.</li>
+            <li><strong>Anti-Bloat:</strong> Nyalakan <code class="tag">Prevent Recursion</code> di entry besar, atur <code class="tag">Sticky 3–5</code> untuk lokasi/NSFW, dan batasi World Info Budget ke 15–25% konteks.</li>
           </ul>
           <ul class="play-list lang-en">
-            <li><strong>Regex:</strong> Auto-detected. Use <code class="tag">/b/ → Regex</code> to stem-compress variations (<code class="tag">/\bRayshift(?:s|ed|ing)?\b/i</code>) cleanly.</li>
-            <li><strong>Caching:</strong> Keep <code class="tag">Constant</code> entries (World/Roster) at <code class="tag">Before Char</code>, and dynamic entries at <code class="tag">After Char</code> or Depth 4.</li>
-            <li><strong>Anti-Bloat:</strong> Turn ON <code class="tag">Prevent Recursion</code> on large entries, use <code class="tag">Sticky 3–5</code> for active scenes/NSFW, and set a World Info Token Budget.</li>
+            <li><strong>Why ST shines:</strong> Full control—auto-detected regex, Sticky, Cooldown, Delay, Recursion, and global Token Budgets.</li>
+            <li><strong>Best Trigger Style:</strong> Use <code class="tag">/b/ → Regex</code> to stem-compress variations (<code class="tag">/\bRayshift(?:s|ed|ing)?\b/i</code>) cleanly into fewer slots.</li>
+            <li><strong>Prompt Caching:</strong> Keep <code class="tag">Constant</code> entries at <code class="tag">Before Char</code> (Order 5–20), and dynamic entries at <code class="tag">After Char</code> or Depth 4 so your prefix cache stays intact.</li>
+            <li><strong>Anti-Bloat:</strong> Enable <code class="tag">Prevent Recursion</code> on large entries, use <code class="tag">Sticky 3–5</code> for active scenes/NSFW, and cap World Info Budget at 15–25% of context.</li>
           </ul>
         </div>
 
@@ -1258,14 +1421,14 @@
             <span class="badge ok">Clean & Mobile-First</span>
           </div>
           <ul class="play-list lang-id">
-            <li><strong>Pilih 1 Gaya:</strong> Paling gampang & bebas bug pakai <strong>Plain Words + Match Whole Words ON</strong>. Kalau impor regex dari ST, pastikan toggle <strong>Use Regex</strong> dinyalakan per entry.</li>
-            <li><strong>Recursion:</strong> Sama seperti ST, nyalakan <code class="tag">Prevent Recursion</code> di lokasi & NPC agar tidak memicu rantai token panjang.</li>
-            <li><strong>Struktur:</strong> Bungkus isi entry pakai XML tag ringan (<code class="tag">&lt;npc&gt;...&lt;/npc&gt;</code>) supaya model mudah memisahkan batas tiap entry.</li>
+            <li><strong>Kenapa beda dari ST:</strong> Secara default, <strong>Use Regex</strong> sering mati di entry baru. Kalau impor file regex dari ST tanpa cek toggle ini, keyword <code class="tag">/\b...\b/i</code> bakal dianggap teks biasa dan tidak akan pernah nyala.</li>
+            <li><strong>Gaya Trigger Terbaik:</strong> Paling aman & bebas pusing pakai <strong>Plain Words + Match Whole Words ON</strong> (mode <code class="tag">Lumi Plain</code>). Kalau memang mau pakai regex, aktifkan <strong>Use Regex</strong> per entry.</li>
+            <li><strong>Recursion & Struktur:</strong> Nyalakan <code class="tag">Prevent Recursion</code> di lokasi & NPC agar tidak memicu rantai token. Bungkus isi entry dengan XML tag ringan (<code class="tag">&lt;npc&gt;...&lt;/npc&gt;</code>) supaya model mudah memisahkan batas tiap entry.</li>
           </ul>
           <ul class="play-list lang-en">
-            <li><strong>Pick One Style:</strong> Easiest and bug-free is <strong>Plain Words + Match Whole Words ON</strong>. If importing ST regexes, verify <strong>Use Regex</strong> is toggled ON per entry.</li>
-            <li><strong>Recursion:</strong> Just like ST, enable <code class="tag">Prevent Recursion</code> on locations & NPCs to stop token chain blowouts.</li>
-            <li><strong>Structure:</strong> Wrap entry content in clean XML tags (<code class="tag">&lt;npc&gt;...&lt;/npc&gt;</code>) so the LLM clearly separates each injected block.</li>
+            <li><strong>How it differs from ST:</strong> <strong>Use Regex</strong> is often OFF by default. Importing ST regex keys without toggling it ON treats <code class="tag">/\b...\b/i</code> as literal text, so entries silently fail.</li>
+            <li><strong>Best Trigger Style:</strong> Easiest and bug-free is <strong>Plain Words + Match Whole Words ON</strong> (<code class="tag">Lumi Plain</code>). If using regex, verify <strong>Use Regex</strong> is checked per entry.</li>
+            <li><strong>Recursion & Structure:</strong> Enable <code class="tag">Prevent Recursion</code> on locations & NPCs to prevent token chain blowouts. Wrap content in clean XML tags (<code class="tag">&lt;npc&gt;...&lt;/npc&gt;</code>) so LLMs separate blocks cleanly.</li>
           </ul>
         </div>
 
@@ -1275,75 +1438,43 @@
             <span class="badge warn">Lean & Punchy</span>
           </div>
           <ul class="play-list lang-id">
-            <li><strong>Plain Words Only:</strong> Lorebook standar JAI tidak membaca <code class="tag">/regex/</code>. Klik <code class="tag">⚡ JAI Ready</code> lalu <code class="tag">📋 Copy JAI []</code> dan paste ke editor <code class="tag">&lt;&gt;</code> JAI.</li>
-            <li><strong>Singkat & Padat:</strong> Usahakan <strong>1–3 poin singkat</strong> (&lt;150 token) per entry. Entry panjang di JAI cepat bikin bot lupa konteks chat.</li>
-            <li><strong>Kontrol Trigger:</strong> Matikan <code class="tag">Case Sensitive</code>, nyalakan <code class="tag">Match Whole Words</code>, pakai <code class="tag">Depth 1</code> kalau bot sering mengulang trigger, dan pakai <strong>Inclusion Groups</strong> untuk entry yang tumpang tindih.</li>
-            <li><strong>Wajib Tes:</strong> Di JAI Test Chat, buka <strong>Show Debug Panel → Changes</strong> untuk melihat entry mana yang benar-benar nyala.</li>
+            <li><strong>Kenapa sering berantakan di JAI:</strong> JAI berjalan di dalam sistem <strong>Scripts</strong>—tidak ada Sticky (tiap pesan di-reroll ulang), tidak ada regex di mode standar, dan <strong>balasan bot sendiri ikut memicu entry</strong> secara default.</li>
+            <li><strong>Gaya Trigger Terbaik:</strong> Wajib <strong>Plain Words</strong>, <code class="tag">Match Whole Words ON</code>, dan <code class="tag">Case Sensitive OFF</code>. Klik <code class="tag">⚡ JAI Ready</code> → <code class="tag">📋 Copy JAI []</code> lalu paste ke editor <code class="tag">&lt;&gt;</code> JAI.</li>
+            <li><strong>Ukuran & Traffic Control:</strong> Usahakan <strong>1–3 poin singkat (&lt;150 token)</strong> per entry. Kalau bot sering memicu loop sendiri, set <code class="tag">Message Depth = 1</code> (scan pesan user terakhir saja). Kelompokkan entry yang tumpang tindih ke <strong>Inclusion Group</strong>.</li>
+            <li><strong>Wajib Debug:</strong> Di Test Chat JAI, buka <strong>Show Debug Panel → Changes</strong> untuk melihat entry mana yang benar-benar nyala—jangan menebak.</li>
           </ul>
           <ul class="play-list lang-en">
-            <li><strong>Plain Words Only:</strong> Standard JAI Lorebooks don't run <code class="tag">/regex/</code>. Click <code class="tag">⚡ JAI Ready</code> → <code class="tag">📋 Copy JAI []</code> and paste into JAI's <code class="tag">&lt;&gt;</code> JSON editor.</li>
-            <li><strong>Keep It Lean:</strong> Aim for <strong>1–3 concise bullets</strong> (&lt;150 tokens) per entry. Bloated entries make JAI bots lose track of the scene fast.</li>
-            <li><strong>Traffic Control:</strong> Keep <code class="tag">Case Sensitive OFF</code>, <code class="tag">Match Whole Words ON</code>, use <code class="tag">Depth 1</code> to stop bot echo-loops, and group competing entries in <strong>Inclusion Groups</strong>.</li>
+            <li><strong>Why JAI feels messy:</strong> JAI runs inside its <strong>Scripts</strong> system—no Sticky (rerolls every turn), no regex in standard Lorebooks, and <strong>the bot's own replies trigger entries</strong> by default.</li>
+            <li><strong>Best Trigger Style:</strong> Strictly <strong>Plain Words</strong>, <code class="tag">Match Whole Words ON</code>, and <code class="tag">Case Sensitive OFF</code>. Click <code class="tag">⚡ JAI Ready</code> → <code class="tag">📋 Copy JAI []</code> and paste into JAI's <code class="tag">&lt;&gt;</code> editor.</li>
+            <li><strong>Size & Traffic Control:</strong> Keep entries to <strong>1–3 tight bullets (&lt;150 tokens)</strong>. If bot replies cause trigger loops, set <code class="tag">Message Depth = 1</code> (scans latest user message only). Put competing entries in an <strong>Inclusion Group</strong>.</li>
             <li><strong>Verify, Don't Guess:</strong> In JAI Test Chat, open <strong>Show Debug Panel → Changes</strong> to confirm which entries actually fired.</li>
           </ul>
         </div>
       </section>
 
-      <!-- NEW 06: WRITING & TOKEN EFFICIENCY -->
+      <!-- 03: QUICK MIGRATION CHEAT SHEET -->
       <section class="card">
-        <span class="eyebrow">06 · WRITING FOR LLMS</span>
+        <span class="eyebrow">03 · CONVERTING BETWEEN ENGINES</span>
         <h2>
-          <span class="lang-id">Tips Menulis Isi Entry Hemat Token</span>
-          <span class="lang-en">Token-Smart Entry Formatting</span>
+          <span class="lang-id">Tips Cepat Pindah Platform</span>
+          <span class="lang-en">Quick Migration Cheat Sheet</span>
         </h2>
         <div class="guide-body" style="border-top:none;margin-top:4px;padding-top:0;">
           <div class="lang-id">
             <ul>
-              <li><strong>Poin &gt; Paragraf:</strong> Format bullet menghemat 40–60% token dibanding paragraf cerita dan jauh lebih akurat dibaca AI.</li>
-              <li><strong>Jangan Duplikasi Fakta:</strong> Kalau aturan atau benda sudah dijelaskan di entry lain, cukup sebut namanya saja tanpa mengulang penjelasannya.</li>
-              <li><strong>Hindari Angka Kaku yang Mudah Konflik:</strong> Jangan tulis "16 siswa" di satu entry kalau di Roster isinya 14 siswa—bot akan bingung dan halu.</li>
+              <li><strong>ST → Lumiverse:</strong> Import JSON → klik <code class="tag">Aa → Plain</code> (biar aman di Lumi Plain) + <code class="tag">✔ Whole Words</code> → Export.</li>
+              <li><strong>ST / Lumi → Janitor AI:</strong> Import JSON → klik <code class="tag">⚡ JAI Ready</code> → pangkas entry di atas 160 token → klik <code class="tag">📋 Copy JAI []</code> lalu paste ke editor <code class="tag">&lt;&gt;</code> JAI.</li>
+              <li><strong>JAI → ST:</strong> Import array JAI → klik <code class="tag">/b/ → Regex</code> untuk kompres variasi kata → atur <code class="tag">Sticky</code> & <code class="tag">Prevent Recursion</code> → Export.</li>
             </ul>
           </div>
           <div class="lang-en">
             <ul>
-              <li><strong>Bullets &gt; Prose:</strong> Bulleted facts use 40–60% fewer tokens than narrative paragraphs and are followed more reliably by LLMs.</li>
-              <li><strong>Don't Duplicate Facts:</strong> If an item or rule already has its own entry, reference it briefly instead of repeating the explanation everywhere.</li>
-              <li><strong>Watch Hard Numbers:</strong> Avoid stating fixed counts (like "16 students") in one entry if your Roster lists 14—contradictions cause instant hallucinations.</li>
+              <li><strong>ST → Lumiverse:</strong> Import JSON → click <code class="tag">Aa → Plain</code> (safest for Lumi Plain) + <code class="tag">✔ Whole Words</code> → Export.</li>
+              <li><strong>ST / Lumi → Janitor AI:</strong> Import JSON → click <code class="tag">⚡ JAI Ready</code> → trim entries over 160 tokens → click <code class="tag">📋 Copy JAI []</code> and paste into JAI's <code class="tag">&lt;&gt;</code> editor.</li>
+              <li><strong>JAI → ST:</strong> Import JAI array → click <code class="tag">/b/ → Regex</code> to compress word variants → set <code class="tag">Sticky</code> & <code class="tag">Prevent Recursion</code> → Export.</li>
             </ul>
           </div>
         </div>
-      </section>
-    </main>
-
-    <!-- ============================================================ -->
-    <!-- VIEW 4: STAMP-CARD QA CHECKLIST                              -->
-    <!-- ============================================================ -->
-    <main class="view" id="view-qa">
-      <section class="stamp-card">
-        <div class="stamp-head">
-          <div>
-            <span class="eyebrow" style="color:rgba(255,255,255,0.75);">PRE-FLIGHT STAMP CARD</span>
-            <strong style="font-family:var(--display);font-size:20px;">
-              <span class="lang-id">Ceklis Siap Pakai</span>
-              <span class="lang-en">Ready-to-RP Stamp Card</span>
-            </strong>
-          </div>
-          <strong id="qaCount" style="font-family:var(--display);font-size:20px;">0/7</strong>
-        </div>
-        <div class="stamp-row" id="stampRow"></div>
-      </section>
-
-      <section class="card">
-        <div id="qaList">
-          <div class="qa-item" data-id="q1"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id"><strong>Match Whole Words</strong> ON (atau semua regex pakai <code class="tag">\b...\b</code> + <code class="tag">/i</code>).</div><div class="lang-en"><strong>Match Whole Words</strong> is ON (or all regexes use <code class="tag">\b...\b</code> with <code class="tag">/i</code>).</div></div></div>
-          <div class="qa-item" data-id="q2"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Format keyword cocok dengan engine: <strong>Plain</strong> untuk Lumi Plain & JAI, <strong>Regex</strong> untuk ST & Lumi Rx.</div><div class="lang-en">Keyword format matches target engine: <strong>Plain</strong> for Lumi Plain & JAI, <strong>Regex</strong> for ST & Lumi Rx.</div></div></div>
-          <div class="qa-item" data-id="q3"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Tidak ada entry non-constant dengan <strong>Primary Keys kosong</strong> atau <code class="tag">Probability: 0%</code>.</div><div class="lang-en">No non-constant entries have <strong>empty Primary Keys</strong> or <code class="tag">Probability: 0%</code>.</div></div></div>
-          <div class="qa-item" data-id="q4"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Tidak ada kata umum (<code class="tag">body, eyes, hands, bed, walk</code>) tanpa gerbang <strong>Secondary Keys</strong>.</div><div class="lang-en">No banned everyday words (<code class="tag">body, eyes, hands, bed, walk</code>) used without <strong>Secondary Keys</strong>.</div></div></div>
-          <div class="qa-item" data-id="q5"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Nama <code class="tag">{{char}}</code> & <code class="tag">{{user}}</code> tidak dipakai jadi keyword.</div><div class="lang-en"><code class="tag">{{char}}</code> and <code class="tag">{{user}}</code> names are not used as keywords.</div></div></div>
-          <div class="qa-item" data-id="q6"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Entry <strong>NSFW</strong> punya <code class="tag">Selective: ON</code> + Secondary eksplisit (ST/Lumi: Sticky 5 & No Rec; JAI: Depth 1–2).</div><div class="lang-en">All <strong>NSFW</strong> entries have <code class="tag">Selective: ON</code> + explicit secondaries (ST/Lumi: Sticky 5 & No Rec; JAI: Depth 1–2).</div></div></div>
-          <div class="qa-item" data-id="q7"><div class="qa-box">✓</div><div class="qa-txt"><div class="lang-id">Sudah dites di Simulator (cek rantai <strong>Recursion</strong> di ST/Lumi, atau <strong>Inclusion Groups & Depth</strong> di JAI).</div><div class="lang-en">Tested in Simulator (checked <strong>Recursion</strong> chains for ST/Lumi, or <strong>Inclusion Groups & Depth</strong> for JAI).</div></div></div>
-        </div>
-        <button type="button" class="btn sm" id="resetQaBtn" style="margin-top:6px;">↺ Reset Stamps</button>
       </section>
     </main>
   </div>
@@ -1353,7 +1484,7 @@
     <button type="button" class="active" data-view="audit"><span class="ni">✦</span><span>Scanner</span></button>
     <button type="button" data-view="regex"><span class="ni">/b/</span><span>Regex</span></button>
     <button type="button" data-view="guide"><span class="ni">📖</span><span>Guide</span></button>
-    <button type="button" data-view="qa"><span class="ni">★</span><span>Stamps</span></button>
+    <button type="button" data-view="engines"><span class="ni">⚡</span><span>Engines</span></button>
   </nav>
 
   <script>
@@ -1459,7 +1590,6 @@
       toast('Workspace cleared! Ready for a new lorebook.');
     }
 
-    // Keep rawLorebookObj synced with entriesList order for ST / Lumiverse / JAI exports
     function syncRawOrder() {
       if (!rawLorebookObj) return;
       syncLbMetaToObj();
@@ -1670,17 +1800,17 @@
 
     document.getElementById('loadSampleBtn').addEventListener('click', () => {
       const sample = {
-        name: "Sample Danganronpa",
-        description: "Demo lorebook for testing triggers, recursion, and JAI groups.",
+        name: "Chaldea Archives",
+        description: "Demo Chaldea lorebook for testing triggers, recursion, and Inclusion Groups.",
         entries: {
-          "0": { uid: 0, comment: "Body Discovery Announcement", key: ["body discovery", "body", "corpse", "dead body", "found a body"], keysecondary: [], content: "A ding-dong chime plays over the campus monitors whenever three students witness a murder victim. Monokuma broadcasts the announcement and opens the investigation phase.", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
-          "1": { uid: 1, comment: "Gymnasium (1F)", key: ["gymnasium", "gym", "1f", "tv", "stage", "podium"], keysecondary: [], content: "The main assembly hall on 1F where the Entrance Ceremony takes place and Monokuma delivers announcements over the TV monitors.", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false },
-          "2": { uid: 2, comment: "Monokuma - Headmaster", key: ["Monokuma", "headmaster", "black and white bear"], keysecondary: [], content: "The sadistic robotic bear presiding over the killing game and enforcing campus rules.", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
-          "3": { uid: 3, comment: "Day One - Entrance Ceremony", key: ["entrance ceremony", "orientation", "gymnasium"], keysecondary: [], content: "All students gather in the Gymnasium for their first meeting.", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 80, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "campus_location", disable: false }
+          "0": { uid: 0, comment: "Command Room & Rayshift", key: ["command room", "rayshift", "room", "coffin", "sheba"], keysecondary: [], content: "<location>\n- The central control hub of Chaldea where CHALDEAS and SHEBA monitor Singularities.\n- Masters enter Rayshift coffins here while Mash Kyrielight and Da Vinci oversee deployment.\n</location>", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
+          "1": { uid: 1, comment: "Chaldea Cafeteria", key: ["cafeteria", "kitchen", "hq", "dining hall", "emiya"], keysecondary: [], content: "<location>\n- Bright communal dining hall inside Chaldea HQ, staffed by EMIYA and the kitchen team.\n- Serves free hot meals around the clock for Masters and Servants between missions.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
+          "2": { uid: 2, comment: "Da Vinci's Workshop", key: ["workshop", "da vinci", "saint graph", "cafeteria"], keysecondary: [], content: "<location>\n- Cluttered atelier filled with Mystic Codes, mana prisms, and Saint Graph maintenance rigs.\n- Leonardo da Vinci handles equipment upgrades and Spirit Origin diagnostics here.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 85, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
+          "3": { uid: 3, comment: "NPC: Mash Kyrielight", key: ["Mash", "Kyrielight", "shielder", "demi-servant"], keysecondary: [], content: "<npc>\n- Polite, dependable Demi-Servant (Shielder) who addresses the Master as Senpai.\n- Carries Lord Chaldeas and acts as primary frontline defender during Rayshift missions.\n</npc>", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 0, cooldown: 0, delay: 0, depth: 3, group: "", disable: false }
         }
       };
-      loadJSON(JSON.stringify(sample), 'sample_danganronpa.json');
-      document.getElementById('simInput').value = "A body discovery announcement echoed on 1f gymnasium";
+      loadJSON(JSON.stringify(sample), 'sample_chaldea.json');
+      document.getElementById('simInput').value = "We need to prep for the Rayshift in the command room before heading to the cafeteria";
       runSim();
     });
 
@@ -1769,7 +1899,7 @@
               errors.push(`Too broad ("${k}"): Everyday/common word used standalone without Secondary Keys.`);
               broadRecs.push(buildBroadWordRec(k, entry, keys));
             } else if (low.length === 2 && !wwSafe) {
-              errors.push(`Short 2-char key ("${k}") with Whole Words OFF: Will misfire inside longer words (e.g. "3ft", "outvote"). Turn ON Match Whole Words.`);
+              errors.push(`Short 2-char key ("${k}") with Whole Words OFF: Will misfire inside longer words (e.g. "ai" in "wait", "ex" in "next"). Turn ON Match Whole Words.`);
             } else if (low.length === 3 && !wwSafe) {
               warns.push(`Short 3-letter key ("${k}"): Enable Match Whole Words to prevent substring misfires.`);
             }
@@ -1784,11 +1914,13 @@
         }
       }
 
-      // Janitor AI Specific Mechanics
+      // Token length & Janitor AI Specific Mechanics
       if (isJai) {
         if (entry.sticky && Number(entry.sticky) > 0) warns.push(`JAI ignores Sticky (${entry.sticky}) — entries reroll every turn. Use Message Depth instead.`);
         if (depth > 6) warns.push(`High Message Depth (${depth}) — JAI recommends 3–5 (or 1 for user-only triggers) to avoid bot echo loops.`);
-        if (tokens > 160) warns.push(`Long entry (~${tokens} tokens) — JAI works best with concise 1–3 sentence entries.`);
+        if (tokens > 160) warns.push(`Long entry (~${tokens} tokens) — JAI works best with concise entries under 150 tokens.`);
+      } else if (tokens > 350) {
+        warns.push(`Heavy entry (~${tokens} tokens) — try keeping entries under 300–350 tokens so multiple hits don't flood context.`);
       }
 
       if (isNsfw && !isConst) {
@@ -1897,7 +2029,7 @@
             <div class="grid-3">
               <div><label class="label">Depth</label><input type="number" class="input ed-dp" min="1" value="${r.depth}" /></div>
               <div><label class="label">Sticky</label><input type="number" class="input ed-st" min="0" value="${r.entry.sticky ?? 0}" /></div>
-              <div><label class="label">Inc. Group</label><input class="input ed-grp" value="${escHtml(r.group)}" placeholder="e.g. tavern" /></div>
+              <div><label class="label">Inc. Group</label><input class="input ed-grp" value="${escHtml(r.group)}" placeholder="e.g. chaldea_wing" /></div>
             </div>
             <div class="checks">
               <label><input type="checkbox" class="ed-con" ${r.entry.constant ? 'checked' : ''} /> Constant</label>
@@ -2258,16 +2390,6 @@
       c.querySelector('.cp-btn').addEventListener('click', () => navigator.clipboard.writeText(item.pat).then(() => toast('Copied ' + item.pat)));
       rxExBox.appendChild(c);
     });
-
-    // Stamp Card QA
-    const qaItems = document.querySelectorAll('#qaList .qa-item'), stampRow = document.getElementById('stampRow');
-    const savedQa = JSON.parse(localStorage.getItem('lb_c2_qa') || '{}');
-    qaItems.forEach(() => { const d = document.createElement('div'); d.className = 'stamp-dot'; d.textContent = '★'; stampRow.appendChild(d); });
-    const dots = document.querySelectorAll('.stamp-dot');
-    const updateQa = () => { let d = 0; qaItems.forEach(i => { if (i.classList.contains('done')) d++; }); document.getElementById('qaCount').textContent = `${d}/${qaItems.length}`; dots.forEach((x, idx) => x.classList.toggle('lit', idx < d)); };
-    qaItems.forEach(i => { if (savedQa[i.dataset.id]) i.classList.add('done'); i.addEventListener('click', () => { i.classList.toggle('done'); savedQa[i.dataset.id] = i.classList.contains('done'); localStorage.setItem('lb_c2_qa', JSON.stringify(savedQa)); updateQa(); }); });
-    document.getElementById('resetQaBtn').addEventListener('click', () => { qaItems.forEach(i => { i.classList.remove('done'); delete savedQa[i.dataset.id]; }); localStorage.setItem('lb_c2_qa', JSON.stringify(savedQa)); updateQa(); });
-    updateQa();
   </script>
 </body>
 </html>
