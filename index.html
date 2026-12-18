@@ -643,7 +643,7 @@
     .rx-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 13px; margin-bottom: 8px; }
     .rx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
-    /* Guide & Stamp Card */
+    /* Guide, Mechanics Accordions & Platform Playbooks */
     .tbl-wrap { overflow-x: auto; margin-top: 8px; }
     .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 420px; }
     .tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -658,6 +658,53 @@
     .recipe .rt { font-family: var(--display); font-size: 15.5px; font-weight: 700; margin-bottom: 3px; color: var(--cobalt); }
     [data-theme="dark"] .recipe .rt { color: #8AC4FF; }
     .rtag { display: inline-block; font-size: 9.5px; font-weight: 700; background: var(--surface); border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; margin: 4px 3px 0 0; }
+
+    .guide-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    details.guide-acc {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+    }
+    details.guide-acc[open] { background: var(--surface); border-color: var(--cobalt); }
+    details.guide-acc summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    details.guide-acc summary::-webkit-details-marker { display: none; }
+    details.guide-acc summary::after { content: "▾"; font-size: 12px; color: var(--cobalt); transition: transform 0.16s ease; }
+    [data-theme="dark"] details.guide-acc summary::after { color: #8AC4FF; }
+    details.guide-acc[open] summary::after { transform: rotate(180deg); }
+    .guide-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-2);
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .guide-body strong { color: var(--ink); }
+    .guide-body ul { margin: 5px 0 0 16px; display: flex; flex-direction: column; gap: 4px; }
+
+    .play-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 12px 13px;
+      margin-top: 9px;
+    }
+    .play-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .play-head strong { font-family: var(--display); font-size: 15.5px; color: var(--cobalt); }
+    [data-theme="dark"] .play-head strong { color: #8AC4FF; }
+    .play-list { margin: 4px 0 0 16px; font-size: 12px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+    .play-list strong { color: var(--ink); }
 
     .stamp-card { background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-2) 100%); color: #fff; border-radius: var(--r-2xl); padding: 17px; margin-bottom: 14px; box-shadow: var(--shadow-blue); }
     .stamp-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
@@ -1005,7 +1052,7 @@
     </main>
 
     <!-- ============================================================ -->
-    <!-- VIEW 3: GUIDE                                                -->
+    <!-- VIEW 3: GUIDE (MECHANICS, PLAYBOOKS & BEST PRACTICES)        -->
     <!-- ============================================================ -->
     <main class="view" id="view-guide">
       <section class="card">
@@ -1053,6 +1100,217 @@
           <div class="recipe"><div class="rt">👤 NPC</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Nama lengkap, panggilan, gelar/senjata.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Full name, nicknames, title, and weapon.</div><div><span class="rtag">Order 120–150</span><span class="rtag">10–16 Keys</span></div></div>
           <div class="recipe"><div class="rt">🤫 Secret</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Petunjuk spesifik (bukan kata "secret"). Pakai Delay / Min Messages.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Topic-specific clues (never "secret"). Use Delay / Min Messages.</div><div><span class="rtag">Order 170+</span><span class="rtag">Min Msg 12–25</span></div></div>
           <div class="recipe" style="grid-column: 1 / -1;"><div class="rt">🔥 NSFW / Intimacy</div><div class="lang-id" style="font-size:11.5px;color:var(--ink-2);">Wajib <strong>Selective: ON</strong> + Secondary eksplisit biar tidak bocor ke SFW. Di JAI pakai <strong>Depth 1–2</strong>; di ST/Lumi pakai <strong>Sticky 5</strong>.</div><div class="lang-en" style="font-size:11.5px;color:var(--ink-2);">Always pair <strong>Selective: ON</strong> with explicit Secondary Keys. Use <strong>Depth 1–2</strong> in JAI; <strong>Sticky 5 + No Rec</strong> in ST/Lumi.</div><div><span class="rtag">Order 220+</span><span class="rtag">Selective ON</span><span class="rtag">JAI Depth 1–2</span><span class="rtag">ST Sticky 5</span></div></div>
+        </div>
+      </section>
+
+      <!-- NEW 04: MECHANICS DEEP-DIVE -->
+      <section class="card">
+        <span class="eyebrow">04 · WHAT & WHY IT WORKS LIKE THAT</span>
+        <h2>
+          <span class="lang-id">Cara Kerja Mekanik Lorebook</span>
+          <span class="lang-en">How Lorebook Mechanics Work</span>
+        </h2>
+        <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Tap tiap topik untuk paham kenapa entry bisa bocor, telat nyala, atau bikin token meledak.</p>
+        <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Tap any topic to understand why entries misfire, stay silent, or blow up your token count.</p>
+
+        <div class="guide-list">
+          <details class="guide-acc">
+            <summary>
+              <span class="lang-id">1. Primary Keys = Logika ATAU (OR)</span>
+              <span class="lang-en">1. Primary Keys = OR Logic</span>
+            </summary>
+            <div class="guide-body">
+              <div class="lang-id">Semua kata di Primary Keys bersifat <strong>ATAU</strong>. Kalau ada 10 kata spesifik + 1 kata umum (misal <code class="tag">body</code>), cukup kata <code class="tag">body</code> muncul sekali saja, seluruh entry langsung nyala. <strong>Kenapa penting:</strong> satu keyword bocor bisa merusak satu entry.</div>
+              <div class="lang-en">Primary Keys always use <strong>OR</strong> logic. If you mix 10 specific keys with 1 broad word (like <code class="tag">body</code>), matching that single word fires the entire entry. <strong>Why it matters:</strong> one sloppy keyword ruins an otherwise clean entry.</div>
+            </div>
+          </details>
+
+          <details class="guide-acc">
+            <summary>
+              <span class="lang-id">2. Match Whole Words (Kenapa 3f & tv bisa bocor)</span>
+              <span class="lang-en">2. Match Whole Words (Why 3f & tv misfire)</span>
+            </summary>
+            <div class="guide-body">
+              <div class="lang-id">Jika <strong>OFF</strong>, engine mencari potongan huruf di mana saja (substring): <code class="tag">3f</code> bakal nyala di kata <code class="tag">3ft</code>, dan <code class="tag">tv</code> nyala di <code class="tag">outvote</code>. Jika <strong>ON</strong>, engine hanya mencocokkan kata utuh yang dipisah spasi/tanda baca—sehingga kode pendek seperti <code class="tag">1f, 2f, 3f, tv</code> jadi aman.</div>
+              <div class="lang-en">When <strong>OFF</strong>, engines do raw substring matching: <code class="tag">3f</code> fires inside <code class="tag">3ft</code>, and <code class="tag">tv</code> fires inside <code class="tag">outvote</code>. When <strong>ON</strong>, keys must stand alone with spaces or punctuation—making short codes like <code class="tag">1f, 2f, 3f, tv</code> safe.</div>
+            </div>
+          </details>
+
+          <details class="guide-acc">
+            <summary>
+              <span class="lang-id">3. Selective & Secondary Keys (Gerbang Pengaman)</span>
+              <span class="lang-en">3. Selective & Secondary Keys (The Gate)</span>
+            </summary>
+            <div class="guide-body">
+              <div class="lang-id">Entry baru nyala jika Primary cocok <strong>DAN</strong> syarat Secondary terpenuhi. Cocok untuk kata ambigu atau NSFW.
+                <ul>
+                  <li><code class="tag">AND ANY</code>: Minimal 1 Secondary ikut muncul (paling umum).</li>
+                  <li><code class="tag">AND ALL</code>: Semua Secondary wajib muncul (jarang, terlalu ketat).</li>
+                  <li><code class="tag">NOT ANY</code>: Blokir entry kalau Secondary muncul (misal blokir kata SFW).</li>
+                </ul>
+              </div>
+              <div class="lang-en">The entry only fires if a Primary key matches <strong>AND</strong> the Secondary rule passes. Essential for ambiguous topics or NSFW.
+                <ul>
+                  <li><code class="tag">AND ANY</code>: At least 1 Secondary key must also appear (most useful).</li>
+                  <li><code class="tag">AND ALL</code>: Every Secondary key must appear (usually too strict).</li>
+                  <li><code class="tag">NOT ANY</code>: Blocks the entry if any Secondary key appears.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="guide-acc">
+            <summary>
+              <span class="lang-id">4. Recursion: Prevent vs Exclude</span>
+              <span class="lang-en">4. Recursion: Prevent vs Exclude</span>
+            </summary>
+            <div class="guide-body">
+              <div class="lang-id">Di ST & Lumiverse, teks dari entry yang nyala bisa ikut di-scan dan memicu entry lain (reaksi berantai).
+                <ul>
+                  <li><strong>Prevent Recursion:</strong> Teks entry <em>ini</em> dilarang memicu entry lain (wajib ON untuk World/Location/NPC panjang).</li>
+                  <li><strong>Exclude Recursion:</strong> Entry <em>ini</em> hanya boleh nyala dari chat langsung, tidak boleh ketarik entry lain (wajib ON untuk Secret & NSFW).</li>
+                </ul>
+              </div>
+              <div class="lang-en">In ST & Lumiverse, a triggered entry's own text can be scanned to trigger other entries (chain reactions).
+                <ul>
+                  <li><strong>Prevent Recursion:</strong> Stops <em>this</em> entry's text from pulling in others (turn ON for World, Location, and long NPCs).</li>
+                  <li><strong>Exclude Recursion:</strong> Stops <em>this</em> entry from being pulled in by others—only direct chat can fire it (turn ON for Secrets & NSFW).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="guide-acc">
+            <summary>
+              <span class="lang-id">5. Sticky & Delay vs JAI Message Depth</span>
+              <span class="lang-en">5. Sticky & Delay vs JAI Message Depth</span>
+            </summary>
+            <div class="guide-body">
+              <div class="lang-id">
+                <ul>
+                  <li><strong>Sticky (ST/Lumi):</strong> Menahan entry tetap aktif selama N turn berikutnya meski keyword tidak disebut lagi. Bagus untuk adegan lokasi/NSFW.</li>
+                  <li><strong>Message Depth (JAI):</strong> JAI <em>tidak punya Sticky</em>—setiap turn di-scan ulang dari N pesan terakhir (user + bot). Jika bot ikut mengulang keyword dan bikin loop, turunkan ke <code class="tag">Depth 1</code> (scan pesan user terakhir saja).</li>
+                  <li><strong>Delay / Min Messages:</strong> Mengunci entry sampai jumlah pesan chat mencapai angka tertentu (bagus untuk plot twist/secret).</li>
+                </ul>
+              </div>
+              <div class="lang-en">
+                <ul>
+                  <li><strong>Sticky (ST/Lumi):</strong> Keeps an entry active for the next N turns even after the keyword leaves chat. Great for scenes and NSFW.</li>
+                  <li><strong>Message Depth (JAI):</strong> JAI has <em>no Sticky</em>—every turn re-scans the last N messages (both user & bot). If bot replies cause trigger loops, set <code class="tag">Depth 1</code> (scans only the latest user message).</li>
+                  <li><strong>Delay / Min Messages:</strong> Locks an entry until the chat reaches N messages (great for slow-burn twists and secrets).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="guide-acc">
+            <summary>
+              <span class="lang-id">6. Order, Position & Prompt Caching</span>
+              <span class="lang-en">6. Order, Position & Prompt Caching</span>
+            </summary>
+            <div class="guide-body">
+              <div class="lang-id"><strong>Order</strong> menentukan urutan teks masuk ke prompt (angka kecil = lebih atas, angka besar = lebih dekat ke chat terbaru, lebih "diingat" LLM).<br><br><strong>Tips Prompt Caching (API hemat biaya):</strong> Taruh entry <code class="tag">Constant</code> di posisi paling atas (<code class="tag">Before Char</code>, Order 5–20) supaya bagian awal prompt tidak berubah-ubah, lalu taruh entry dinamis di bawahnya.</div>
+              <div class="lang-en"><strong>Order</strong> controls where text lands in the prompt (lower = earlier, higher = closer to the latest message, giving it stronger LLM weight).<br><br><strong>Prompt Caching Tip (cheaper/faster API):</strong> Keep <code class="tag">Constant</code> entries at the very top (<code class="tag">Before Char</code>, Order 5–20) so your prompt prefix stays identical across turns, and place dynamic triggered entries lower down.</div>
+            </div>
+          </details>
+
+          <details class="guide-acc">
+            <summary>
+              <span class="lang-id">7. Inclusion Groups & Probability</span>
+              <span class="lang-en">7. Inclusion Groups & Probability</span>
+            </summary>
+            <div class="guide-body">
+              <div class="lang-id"><strong>Inclusion Group:</strong> Beri nama grup yang sama ke entry yang saling bersaing (misal dua lokasi berbeda atau dua versi mood). Kalau keduanya cocok di satu turn, cuma 1 pemenang yang masuk—hemat token & anti kontradiksi.<br><br><strong>Probability:</strong> Biarkan <code class="tag">100%</code> untuk lore inti. Pakai <code class="tag">10–40%</code> hanya untuk Random Event atau flavor tambahan.</div>
+              <div class="lang-en"><strong>Inclusion Groups:</strong> Give competing entries (e.g., two locations or alternate moods) the same group name. If both match on the same turn, only 1 winner fires—preventing token bloat and contradictions.<br><br><strong>Probability:</strong> Keep core lore at <code class="tag">100%</code>. Use <code class="tag">10–40%</code> only for Random Events or optional flavor.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- NEW 05: ENGINE PLAYBOOKS -->
+      <section class="card">
+        <span class="eyebrow">05 · ENGINE PLAYBOOKS</span>
+        <h2>
+          <span class="lang-id">Setting Terbaik per Platform</span>
+          <span class="lang-en">What Works Best for ST, Lumi & JAI</span>
+        </h2>
+
+        <div class="play-card">
+          <div class="play-head">
+            <strong>SillyTavern (ST)</strong>
+            <span class="badge info">Power & Control</span>
+          </div>
+          <ul class="play-list lang-id">
+            <li><strong>Regex:</strong> Auto-detect. Pakai tombol <code class="tag">/b/ → Regex</code> untuk meringkas variasi kata (<code class="tag">/\bRayshift(?:s|ed|ing)?\b/i</code>) biar slot rapi & akurat.</li>
+            <li><strong>Caching:</strong> Taruh <code class="tag">Constant</code> (World/Roster) di <code class="tag">Before Char</code>, lalu entry dinamis di <code class="tag">After Char</code> atau Depth 4.</li>
+            <li><strong>Anti-Bloat:</strong> Nyalakan <code class="tag">Prevent Recursion</code> di entry besar, atur <code class="tag">Sticky 3–5</code> untuk adegan/NSFW, dan pasang Token Budget di World Info settings.</li>
+          </ul>
+          <ul class="play-list lang-en">
+            <li><strong>Regex:</strong> Auto-detected. Use <code class="tag">/b/ → Regex</code> to stem-compress variations (<code class="tag">/\bRayshift(?:s|ed|ing)?\b/i</code>) cleanly.</li>
+            <li><strong>Caching:</strong> Keep <code class="tag">Constant</code> entries (World/Roster) at <code class="tag">Before Char</code>, and dynamic entries at <code class="tag">After Char</code> or Depth 4.</li>
+            <li><strong>Anti-Bloat:</strong> Turn ON <code class="tag">Prevent Recursion</code> on large entries, use <code class="tag">Sticky 3–5</code> for active scenes/NSFW, and set a World Info Token Budget.</li>
+          </ul>
+        </div>
+
+        <div class="play-card">
+          <div class="play-head">
+            <strong>Lumiverse (Lumi)</strong>
+            <span class="badge ok">Clean & Mobile-First</span>
+          </div>
+          <ul class="play-list lang-id">
+            <li><strong>Pilih 1 Gaya:</strong> Paling gampang & bebas bug pakai <strong>Plain Words + Match Whole Words ON</strong>. Kalau impor regex dari ST, pastikan toggle <strong>Use Regex</strong> dinyalakan per entry.</li>
+            <li><strong>Recursion:</strong> Sama seperti ST, nyalakan <code class="tag">Prevent Recursion</code> di lokasi & NPC agar tidak memicu rantai token panjang.</li>
+            <li><strong>Struktur:</strong> Bungkus isi entry pakai XML tag ringan (<code class="tag">&lt;npc&gt;...&lt;/npc&gt;</code>) supaya model mudah memisahkan batas tiap entry.</li>
+          </ul>
+          <ul class="play-list lang-en">
+            <li><strong>Pick One Style:</strong> Easiest and bug-free is <strong>Plain Words + Match Whole Words ON</strong>. If importing ST regexes, verify <strong>Use Regex</strong> is toggled ON per entry.</li>
+            <li><strong>Recursion:</strong> Just like ST, enable <code class="tag">Prevent Recursion</code> on locations & NPCs to stop token chain blowouts.</li>
+            <li><strong>Structure:</strong> Wrap entry content in clean XML tags (<code class="tag">&lt;npc&gt;...&lt;/npc&gt;</code>) so the LLM clearly separates each injected block.</li>
+          </ul>
+        </div>
+
+        <div class="play-card">
+          <div class="play-head">
+            <strong>Janitor AI (JAI)</strong>
+            <span class="badge warn">Lean & Punchy</span>
+          </div>
+          <ul class="play-list lang-id">
+            <li><strong>Plain Words Only:</strong> Lorebook standar JAI tidak membaca <code class="tag">/regex/</code>. Klik <code class="tag">⚡ JAI Ready</code> lalu <code class="tag">📋 Copy JAI []</code> dan paste ke editor <code class="tag">&lt;&gt;</code> JAI.</li>
+            <li><strong>Singkat & Padat:</strong> Usahakan <strong>1–3 poin singkat</strong> (&lt;150 token) per entry. Entry panjang di JAI cepat bikin bot lupa konteks chat.</li>
+            <li><strong>Kontrol Trigger:</strong> Matikan <code class="tag">Case Sensitive</code>, nyalakan <code class="tag">Match Whole Words</code>, pakai <code class="tag">Depth 1</code> kalau bot sering mengulang trigger, dan pakai <strong>Inclusion Groups</strong> untuk entry yang tumpang tindih.</li>
+            <li><strong>Wajib Tes:</strong> Di JAI Test Chat, buka <strong>Show Debug Panel → Changes</strong> untuk melihat entry mana yang benar-benar nyala.</li>
+          </ul>
+          <ul class="play-list lang-en">
+            <li><strong>Plain Words Only:</strong> Standard JAI Lorebooks don't run <code class="tag">/regex/</code>. Click <code class="tag">⚡ JAI Ready</code> → <code class="tag">📋 Copy JAI []</code> and paste into JAI's <code class="tag">&lt;&gt;</code> JSON editor.</li>
+            <li><strong>Keep It Lean:</strong> Aim for <strong>1–3 concise bullets</strong> (&lt;150 tokens) per entry. Bloated entries make JAI bots lose track of the scene fast.</li>
+            <li><strong>Traffic Control:</strong> Keep <code class="tag">Case Sensitive OFF</code>, <code class="tag">Match Whole Words ON</code>, use <code class="tag">Depth 1</code> to stop bot echo-loops, and group competing entries in <strong>Inclusion Groups</strong>.</li>
+            <li><strong>Verify, Don't Guess:</strong> In JAI Test Chat, open <strong>Show Debug Panel → Changes</strong> to confirm which entries actually fired.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- NEW 06: WRITING & TOKEN EFFICIENCY -->
+      <section class="card">
+        <span class="eyebrow">06 · WRITING FOR LLMS</span>
+        <h2>
+          <span class="lang-id">Tips Menulis Isi Entry Hemat Token</span>
+          <span class="lang-en">Token-Smart Entry Formatting</span>
+        </h2>
+        <div class="guide-body" style="border-top:none;margin-top:4px;padding-top:0;">
+          <div class="lang-id">
+            <ul>
+              <li><strong>Poin &gt; Paragraf:</strong> Format bullet menghemat 40–60% token dibanding paragraf cerita dan jauh lebih akurat dibaca AI.</li>
+              <li><strong>Jangan Duplikasi Fakta:</strong> Kalau aturan atau benda sudah dijelaskan di entry lain, cukup sebut namanya saja tanpa mengulang penjelasannya.</li>
+              <li><strong>Hindari Angka Kaku yang Mudah Konflik:</strong> Jangan tulis "16 siswa" di satu entry kalau di Roster isinya 14 siswa—bot akan bingung dan halu.</li>
+            </ul>
+          </div>
+          <div class="lang-en">
+            <ul>
+              <li><strong>Bullets &gt; Prose:</strong> Bulleted facts use 40–60% fewer tokens than narrative paragraphs and are followed more reliably by LLMs.</li>
+              <li><strong>Don't Duplicate Facts:</strong> If an item or rule already has its own entry, reference it briefly instead of repeating the explanation everywhere.</li>
+              <li><strong>Watch Hard Numbers:</strong> Avoid stating fixed counts (like "16 students") in one entry if your Roster lists 14—contradictions cause instant hallucinations.</li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>
