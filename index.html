@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-lang="id">
 <head>
@@ -27,6 +28,7 @@
       --amber: #C47A19;
       --amber-soft: #FEF6E7;
       --lilac: #6D5BD0;
+      --muted-soft: rgba(96, 114, 138, 0.14);
       --ink: #132238;
       --ink-2: #60728A;
       --on-cobalt: #FFFFFF;
@@ -61,6 +63,7 @@
       --amber: #EDBE72;
       --amber-soft: rgba(237, 190, 114, 0.14);
       --lilac: #A79BF2;
+      --muted-soft: rgba(159, 177, 202, 0.16);
       --ink: #F5F2E9;
       --ink-2: #9FB1CA;
       --on-cobalt: #FFFFFF;
@@ -106,6 +109,7 @@
     [data-lang="both"] .cobalt-card p.lang-en, [data-lang="both"] .cobalt-card span.lang-en { color: var(--on-cobalt-2); }
     [data-lang="both"] .badge .lang-en, [data-lang="both"] .cobalt-btn .lang-en { display: none !important; }
     [data-lang="both"] .tip-note span.lang-en, [data-lang="both"] .avoid-note span.lang-en, [data-lang="both"] .jai-banner span.lang-en, [data-lang="both"] .step-txt span.lang-en { display: block; margin-top: 4px; opacity: 0.86; }
+    [data-lang="both"] .issue span.lang-en, [data-lang="both"] .es-lbl span.lang-en { display: block; margin-top: 3px; opacity: 0.82; font-size: 10.8px; color: inherit; }
     [data-lang="en"] .lang-en { color: inherit; font-size: inherit; margin-top: 0; }
 
     .app { max-width: 500px; margin: 0 auto; padding: 8px 16px 24px; }
@@ -272,7 +276,7 @@
     .textarea { min-height: 64px; resize: vertical; }
 
     .search-row { display: flex; gap: 5px; margin-top: 8px; }
-    .search-row .input { padding: 7px 11px; font-size: 12.5px; }
+    .search-row .input { padding: 7px 11px; font-size: 12.5px; min-width: 0; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
@@ -284,10 +288,15 @@
     .btn.mint { background: var(--mint); color: #fff; border-color: transparent; }
     .btn.danger { background: var(--cherry-soft); color: var(--cherry); border-color: color-mix(in srgb, var(--cherry) 35%, transparent); }
     .btn.sm { padding: 5px 10px; font-size: 11px; }
+    .btn.select-active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
 
-    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-    .pill { border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; }
+    .pill { border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
     .pill.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .pill.off-pill.active { background: var(--ink-2); border-color: var(--ink-2); color: var(--surface); }
+    .pill.collapse-pill { margin-left: auto; font-family: var(--sans); font-size: 10.5px; padding: 4px 9px; background: transparent; border-style: dashed; color: var(--cobalt); }
+    [data-theme="dark"] .pill.collapse-pill { color: #8AC4FF; }
+    .pill.collapse-pill:disabled { opacity: 0.35; cursor: not-allowed; }
     .cobalt-card .pill { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.26); color: #fff; }
     .cobalt-card .pill.active { background: #fff; border-color: #fff; color: var(--cobalt-2); }
 
@@ -299,10 +308,12 @@
       border-radius: var(--r-md);
       background: var(--cobalt-soft);
       border: 1px dashed var(--cobalt);
+      animation: popIn 0.15s ease;
     }
     .bulk-bar.show { display: block; }
-    .bulk-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--cobalt); margin-bottom: 7px; }
+    .bulk-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--cobalt); margin-bottom: 8px; flex-wrap: wrap; }
     [data-theme="dark"] .bulk-head { color: #8AC4FF; }
+    .bulk-head-btns { display: flex; align-items: center; gap: 5px; }
     .bulk-btns { display: flex; flex-wrap: wrap; gap: 5px; }
 
     /* Code & Badges */
@@ -314,6 +325,7 @@
     .badge.ok { background: var(--mint-soft); color: var(--mint); }
     .badge.warn { background: var(--amber-soft); color: var(--amber); }
     .badge.err { background: var(--cherry-soft); color: var(--cherry); }
+    .badge.off { background: var(--muted-soft); color: var(--ink-2); }
     .badge.info { background: var(--cobalt-soft); color: var(--cobalt); }
     [data-theme="dark"] .badge.info { color: #8AC4FF; }
 
@@ -346,14 +358,41 @@
     .rec-chip.rm { border-color: var(--cherry); color: var(--cherry); background: var(--cherry-soft); }
     .rec-chip.gt { border-color: var(--mint); color: var(--mint); background: var(--mint-soft); }
 
-    /* Entry Accordion, Checkbox & Reorder */
+    /* Entry Accordion, Select Mode, Accent Bars & Disabled Grayscale */
     .entry-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    details.entry { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 11px 13px; }
+    details.entry {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 11px 13px;
+      transition: opacity 0.16s ease, filter 0.16s ease, border-color 0.16s ease;
+    }
+    details.entry.is-const { border-left: 3.5px solid var(--cobalt); }
+    details.entry.is-nsfw { border-left: 3.5px solid var(--cherry); }
     details.entry[open] { background: var(--surface); border-color: var(--cobalt); }
+    details.entry.is-const[open] { border-left-color: var(--cobalt); }
+    details.entry.is-nsfw[open] { border-left-color: var(--cherry); }
     details.entry.selected { border-color: var(--cobalt); background: var(--cobalt-soft); }
+
+    /* Grayscale & Dimmed Disabled / OFF State */
+    details.entry.is-off {
+      filter: grayscale(1);
+      opacity: 0.62;
+      border-style: dashed;
+      border-color: color-mix(in srgb, var(--ink-2) 55%, transparent);
+      border-left: 3.5px solid var(--ink-2);
+    }
+    details.entry.is-off[open] { opacity: 0.88; filter: grayscale(0.65); }
+    details.entry.is-off .e-title { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--ink-2); }
+    details.entry.is-off.selected { filter: grayscale(0.5); opacity: 0.86; border-color: var(--cobalt); }
+
     details.entry summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     details.entry summary::-webkit-details-marker { display: none; }
-    .ent-chk { width: 16px; height: 16px; accent-color: var(--cobalt); cursor: pointer; flex-shrink: 0; }
+
+    /* Hidden checkboxes unless in Select Mode */
+    .ent-chk { display: none; width: 17px; height: 17px; accent-color: var(--cobalt); cursor: pointer; flex-shrink: 0; }
+    .entry-list.select-mode .ent-chk { display: block; }
+
     .sum-main { min-width: 0; flex: 1; }
     .sum-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .move-ctrl { display: inline-flex; align-items: center; gap: 3px; }
@@ -361,7 +400,57 @@
     [data-theme="dark"] .move-btn { color: #8AC4FF; }
     .move-btn:disabled { opacity: 0.28; cursor: not-allowed; }
     .e-title { font-weight: 700; font-size: 13px; line-height: 1.25; word-break: break-word; }
-    .e-meta { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+    .e-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; font-size: 11px; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+    .meta-bit { white-space: nowrap; }
+    .meta-bit:not(:last-child)::after { content: "·"; margin: 0 5px; opacity: 0.55; }
+
+    /* Inline ON/OFF Status Switch inside Entry */
+    .entry-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+    .es-lbl { font-size: 11.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .switch-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 58px;
+      height: 26px;
+      padding: 0 7px;
+      border: none;
+      border-radius: 999px;
+      background: var(--ink-2);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+    .switch-pill.on { background: var(--mint); justify-content: flex-start; }
+    .switch-pill .sw-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      transition: transform 0.16s ease;
+    }
+    .switch-pill.on .sw-knob { transform: translateX(32px); }
+
     .issues { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; }
     .issue { font-size: 11.5px; padding: 6px 10px; border-radius: var(--r-sm); line-height: 1.4; }
     .issue.err { background: var(--cherry-soft); color: var(--cherry); }
@@ -473,6 +562,7 @@
       .recipes, .set-grid, .grid-2, .preset-grid { grid-template-columns: 1fr; }
       .pie-wrap { flex-direction: column; align-items: stretch; }
       .pie-ring { margin: 0 auto; }
+      .pill.collapse-pill { margin-left: 0; }
     }
   </style>
 </head>
@@ -700,32 +790,38 @@
           <div id="simResults"></div>
         </section>
 
-        <!-- Entries Editor + Search + Bulk Actions -->
+        <!-- Entries Editor + Search + Select Mode + Bulk Actions -->
         <section class="card">
           <span class="eyebrow"><span class="lang-id">EDITOR ENTRY, BULK &amp; SARAN PINTAR</span><span class="lang-en">ENTRIES EDITOR, BULK &amp; SMART FIXES</span></span>
           <div class="search-row">
             <input type="search" id="entrySearch" class="input" placeholder="🔍 Search title or keyword..." />
             <button type="button" class="btn sm" id="sortOrderBtn" title="Sort by Order">⇅ Order</button>
-            <button type="button" class="btn sm" id="selectAllBtn" title="Select/Clear Visible">☑ All</button>
+            <button type="button" class="btn sm" id="selectModeBtn" title="Toggle Select Mode">☑ Select</button>
           </div>
           <div class="pill-row" id="filterBar" style="margin-top:7px;">
             <button type="button" class="pill active" data-filter="all">All</button>
             <button type="button" class="pill" data-filter="issues">Has Issues</button>
             <button type="button" class="pill" data-filter="nsfw">NSFW</button>
             <button type="button" class="pill" data-filter="clean">Clean ✓</button>
+            <button type="button" class="pill off-pill" data-filter="off" id="offFilterPill">OFF</button>
+            <button type="button" class="pill collapse-pill" id="collapseAllBtn" title="Collapse All Entries">▴ Collapse</button>
           </div>
 
-          <!-- Bulk Action Bar (shows when >= 1 entry checked) -->
+          <!-- Bulk Action Bar (shows in Select Mode or when >= 1 entry checked) -->
           <div class="bulk-bar" id="bulkBar">
             <div class="bulk-head">
               <span id="bulkCount">0 selected</span>
-              <button type="button" class="btn sm" id="bulkClearBtn" style="padding:2px 8px;font-size:10px;">✕ Clear</button>
+              <div class="bulk-head-btns">
+                <button type="button" class="btn sm" id="bulkSelectAllBtn" style="padding:2px 8px;font-size:10px;">☑ Select All</button>
+                <button type="button" class="btn sm" id="bulkClearBtn" style="padding:2px 8px;font-size:10px;">Clear</button>
+                <button type="button" class="btn sm primary" id="bulkDoneBtn" style="padding:2px 9px;font-size:10px;">Done</button>
+              </div>
             </div>
             <div class="bulk-btns">
               <button type="button" class="btn sm" id="bulkGroupBtn">🏷 Set Group</button>
               <button type="button" class="btn sm" id="bulkOrderBtn">⇅ Set Order</button>
               <button type="button" class="btn sm" id="bulkDepthBtn">📏 Set Depth</button>
-              <button type="button" class="btn sm" id="bulkToggleBtn">⏸ Enable/Disable</button>
+              <button type="button" class="btn sm" id="bulkToggleBtn">⏻ ON / OFF</button>
               <button type="button" class="btn sm danger" id="bulkDelBtn">🗑 Delete</button>
             </div>
           </div>
@@ -1297,7 +1393,7 @@
           <ul class="lang-en">
             <li><strong>ST ↔ Lumiverse:</strong> Directly compatible! If using regex, verify <strong>Use Regex</strong> is ON in Lumi (or click <code class="tag">Aa → Plain</code> for zero-hassle plain keys).</li>
             <li><strong>ST / Lumi → JAI:</strong> Import JSON → click <code class="tag">⚡ JAI Ready</code> → trim entries &gt;150 tokens → <code class="tag">📋 Copy JAI []</code>.</li>
-            <li><strong>JAI → ST / Lumi:</strong> Paste JAI array → optionally click <code class="tag">/b/ → Regex</code> → set Sticky &amp; Prevent Rec → Export.</li>
+            <li><strong>JAI → ST / Lumi:</strong> Paste array JAI → optionally click <code class="tag">/b/ → Regex</code> → set Sticky &amp; Prevent Rec → Export.</li>
           </ul>
         </div>
       </section>
@@ -1333,7 +1429,9 @@
     let targetMode = 'lumi-plain', activeFilter = 'all', chartMode = 'health', searchQuery = '';
     let lbMeta = { name: '', description: '' };
     let lastAuditResults = [], lastScore = 100, undoSnapshot = null;
+    let selectMode = false;
     const openEntries = new Set(), selectedEntries = new Set();
+    let autoOpenedBroad = new Set();
 
     const BANNED = new Set([
       'eyes','eye','hands','hand','fingers','finger','voice','breathing','breath','lips','mouth','tongue','skin','neck','body','heart','chest','legs','leg','hair','face','head','throat','stomach','back',
@@ -1355,6 +1453,7 @@
 
     const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2200); };
     const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const biMsg = m => `<span class="lang-id">${escHtml(m.id)}</span><span class="lang-en">${escHtml(m.en)}</span>`;
     const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const stripAccents = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const isRegexKey = k => typeof k === 'string' && k.length >= 3 && k.startsWith('/') && /\/[gimsuy]*$/.test(k);
@@ -1365,6 +1464,18 @@
     const getGroup = e => String(e.group ?? e.inclusionGroup ?? '').trim();
     const getProb = e => (e.probability === undefined || e.probability === null) ? 100 : Number(e.probability);
     const isWholeWordsSafe = e => targetMode === 'st' ? (e.matchWholeWords !== false) : (e.matchWholeWords === true);
+    const isEntryDisabled = e => Boolean(e.disable || e.enabled === false);
+
+    function toggleEntryEnabled(entry) {
+      pushUndo('Toggle ON/OFF');
+      const nowOff = !isEntryDisabled(entry);
+      entry.disable = nowOff;
+      if ('enabled' in entry) entry.enabled = !nowOff;
+      openEntries.add(entry);
+      saveDraft(); runAudit(); runSim();
+      const t = entry.comment || entry.name || `Entry #${entry.uid}`;
+      toast(nowOff ? `OFF: "${t}"` : `ON: "${t}"`);
+    }
 
     // 1-Step Undo Snapshot
     const undoBtn = document.getElementById('undoBtn');
@@ -1384,8 +1495,8 @@
       syncModeUI();
       rawLorebookObj = snap.raw;
       entriesList = rawLorebookObj?.entries && !Array.isArray(rawLorebookObj.entries) ? Object.values(rawLorebookObj.entries) : (Array.isArray(rawLorebookObj?.entries) ? rawLorebookObj.entries : rawLorebookObj);
-      selectedEntries.clear(); openEntries.clear();
-      updateBulkBar(); updateFileMeta(); saveDraft(); runAudit(); runSim();
+      selectedEntries.clear(); openEntries.clear(); autoOpenedBroad = new Set();
+      setSelectMode(false); updateFileMeta(); saveDraft(); runAudit(); runSim();
       toast(`Undid: ${snap.label}`);
     });
 
@@ -1497,7 +1608,8 @@
       rawLorebookObj = null; entriesList = []; lastAuditResults = []; undoSnapshot = null; undoBtn.disabled = true;
       currentFileName = 'lorebook.json'; lbMeta = { name: '', description: '' };
       searchQuery = ''; document.getElementById('entrySearch').value = '';
-      openEntries.clear(); selectedEntries.clear(); updateBulkBar();
+      openEntries.clear(); selectedEntries.clear(); autoOpenedBroad = new Set();
+      setSelectMode(false);
       hiddenFile.value = ''; mergeFile.value = '';
       localStorage.removeItem(DRAFT_KEY);
       document.getElementById('simInput').value = ''; document.getElementById('simBotInput').value = '';
@@ -1543,22 +1655,58 @@
       toast(`Cloned "${baseTitle}"!`);
     }
 
-    // Bulk Selection Bar
+    // Select Mode & Bulk Action Bar
+    const selectModeBtn = document.getElementById('selectModeBtn');
+    const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+    function setSelectMode(on) {
+      selectMode = Boolean(on);
+      if (!selectMode) selectedEntries.clear();
+      selectModeBtn.classList.toggle('select-active', selectMode);
+      selectModeBtn.textContent = selectMode ? '✕ Cancel' : '☑ Select';
+      document.getElementById('entryList').classList.toggle('select-mode', selectMode);
+      updateBulkBar();
+    }
+
     function updateBulkBar() {
       const bar = document.getElementById('bulkBar');
       const count = selectedEntries.size;
-      bar.classList.toggle('show', count > 0);
+      bar.classList.toggle('show', selectMode || count > 0);
       document.getElementById('bulkCount').textContent = `${count} selected`;
+      document.getElementById('bulkClearBtn').disabled = count === 0;
+      document.querySelectorAll('#bulkBar .bulk-btns .btn').forEach(b => { b.disabled = count === 0; });
+      const vis = getFilteredResults().map(r => r.entry);
+      const allSel = vis.length > 0 && vis.every(e => selectedEntries.has(e));
+      document.getElementById('bulkSelectAllBtn').textContent = allSel ? '☐ Unselect All' : '☑ Select All';
     }
+
+    function updateCollapseBtnState() {
+      collapseAllBtn.disabled = document.querySelectorAll('#entryList details.entry[open]').length === 0;
+    }
+
+    selectModeBtn.addEventListener('click', () => {
+      setSelectMode(!selectMode);
+      runAudit();
+    });
+    document.getElementById('bulkDoneBtn').addEventListener('click', () => { setSelectMode(false); runAudit(); });
     document.getElementById('bulkClearBtn').addEventListener('click', () => { selectedEntries.clear(); updateBulkBar(); runAudit(); });
-    document.getElementById('selectAllBtn').addEventListener('click', () => {
+    document.getElementById('bulkSelectAllBtn').addEventListener('click', () => {
       const vis = getFilteredResults().map(r => r.entry);
       const allSel = vis.length > 0 && vis.every(e => selectedEntries.has(e));
       if (allSel) vis.forEach(e => selectedEntries.delete(e));
       else vis.forEach(e => selectedEntries.add(e));
       updateBulkBar(); runAudit();
     });
+    collapseAllBtn.addEventListener('click', () => {
+      openEntries.clear();
+      entriesList.forEach(e => autoOpenedBroad.add(e));
+      document.querySelectorAll('#entryList details.entry').forEach(d => { d.open = false; });
+      updateCollapseBtnState();
+      toast('All entries collapsed!');
+    });
+
     document.getElementById('bulkGroupBtn').addEventListener('click', () => {
+      if (!selectedEntries.size) return;
       const g = prompt('Set Inclusion Group for selected entries (leave blank to clear):', '');
       if (g === null) return;
       pushUndo('Bulk Set Group');
@@ -1566,6 +1714,7 @@
       saveDraft(); runAudit(); runSim(); toast(`Updated group on ${selectedEntries.size} entries!`);
     });
     document.getElementById('bulkOrderBtn').addEventListener('click', () => {
+      if (!selectedEntries.size) return;
       const val = prompt('Set Order number for selected entries (e.g. 90, 120):', '100');
       if (val === null || isNaN(Number(val))) return;
       pushUndo('Bulk Set Order');
@@ -1573,6 +1722,7 @@
       saveDraft(); runAudit(); runSim(); toast(`Set Order = ${val} on ${selectedEntries.size} entries!`);
     });
     document.getElementById('bulkDepthBtn').addEventListener('click', () => {
+      if (!selectedEntries.size) return;
       const val = prompt('Set Message Depth for selected entries (1 = user-only, 3 = default):', '3');
       if (val === null || isNaN(Number(val))) return;
       pushUndo('Bulk Set Depth');
@@ -1581,13 +1731,15 @@
       saveDraft(); runAudit(); runSim(); toast(`Set Depth = ${d} on ${selectedEntries.size} entries!`);
     });
     document.getElementById('bulkToggleBtn').addEventListener('click', () => {
+      if (!selectedEntries.size) return;
       pushUndo('Bulk Enable/Disable');
       const arr = [...selectedEntries];
-      const anyEnabled = arr.some(e => !(e.disable || e.enabled === false));
+      const anyEnabled = arr.some(e => !isEntryDisabled(e));
       arr.forEach(e => { e.disable = anyEnabled; if ('enabled' in e) e.enabled = !anyEnabled; });
       saveDraft(); runAudit(); runSim(); toast(anyEnabled ? `Disabled ${arr.length} entries` : `Enabled ${arr.length} entries`);
     });
     document.getElementById('bulkDelBtn').addEventListener('click', () => {
+      if (!selectedEntries.size) return;
       if (!confirm(`Delete ${selectedEntries.size} selected entries?`)) return;
       pushUndo('Bulk Delete');
       entriesList = entriesList.filter(e => !selectedEntries.has(e));
@@ -1772,7 +1924,8 @@
           name: (data?.name || data?.originalData?.name || currentFileName.replace(/\.json$/i, '')).trim(),
           description: (data?.description || data?.originalData?.description || '').trim()
         };
-        openEntries.clear(); selectedEntries.clear(); updateBulkBar();
+        openEntries.clear(); selectedEntries.clear(); autoOpenedBroad = new Set();
+        setSelectMode(false);
         undoSnapshot = null; undoBtn.disabled = true;
         populateLbMetaUI();
         document.getElementById('workspace').style.display = 'block';
@@ -1873,82 +2026,225 @@
       syncRawOrder(); saveDraft(); runAudit(); toast('Sorted by Order (low → high)!');
     });
 
-    // Auditor Engine
+    // Bilingual Auditor Engine
     function auditEntry(entry) {
       const errors = [], warns = [], broadRecs = [];
       const keys = getKeys(entry, false), secKeys = getKeys(entry, true);
       const title = entry.comment || entry.name || `Entry #${entry.uid ?? '?'}`;
+      const isOff = isEntryDisabled(entry);
       const isConst = Boolean(entry.constant), isSel = Boolean(entry.selective), isJai = targetMode === 'jai', wwSafe = isWholeWordsSafe(entry);
       const isNsfw = NSFW_RE.test(title) || NSFW_RE.test(keys.join(' ')) || NSFW_RE.test(secKeys.join(' '));
       const isSecret = SECRET_RE.test(title), isWorld = WORLD_RE.test(title);
       const prob = getProb(entry), minMsgs = getMinMsgs(entry), depth = entry.depth !== undefined ? Number(entry.depth) : 3;
       const tokens = Math.ceil((entry.content || '').length / 4);
 
-      if (entry.disable || entry.enabled === false) warns.push('Entry is disabled.');
-      if ((entry.useProbability || isJai) && prob === 0) errors.push('DEAD ENTRY: Probability is 0%.');
+      if (isOff) {
+        warns.push({
+          id: 'Entry ini sedang nonaktif (OFF) dan tidak akan dikirim saat chat.',
+          en: 'Entry is disabled (OFF) and will be skipped in chat.'
+        });
+      }
+      if ((entry.useProbability || isJai) && prob === 0) {
+        errors.push({
+          id: 'ENTRY MATI: Probability bernilai 0%.',
+          en: 'DEAD ENTRY: Probability is 0%.'
+        });
+      }
       let lowKeySuggestions = [];
 
       if (!isConst) {
-        if (keys.length === 0) errors.push('DEAD ENTRY: Primary keys are empty on a non-constant entry.');
-        if (keys.length > 0 && keys.length < 5) { warns.push(`Low keyword count (${keys.length}). Consider adding more specific triggers.`); lowKeySuggestions = extractContentSuggestions(entry, keys); }
-        if (keys.length > 22) warns.push(`High keyword count (${keys.length}). Risk of false triggers.`);
+        if (keys.length === 0) {
+          errors.push({
+            id: 'ENTRY MATI: Primary Keys kosong pada entry non-constant.',
+            en: 'DEAD ENTRY: Primary keys are empty on a non-constant entry.'
+          });
+        }
+        if (keys.length > 0 && keys.length < 5) {
+          warns.push({
+            id: `Jumlah keyword sedikit (${keys.length}). Pertimbangkan menambah trigger yang spesifik.`,
+            en: `Low keyword count (${keys.length}). Consider adding more specific triggers.`
+          });
+          lowKeySuggestions = extractContentSuggestions(entry, keys);
+        }
+        if (keys.length > 22) {
+          warns.push({
+            id: `Jumlah keyword terlalu banyak (${keys.length}). Berisiko memicu salah tangkap.`,
+            en: `High keyword count (${keys.length}). Risk of false triggers.`
+          });
+        }
 
         const seen = new Set();
         keys.forEach(k => {
           if (isRegexKey(k)) {
             const p = parseRegexKey(k);
-            if (!p || p.error) errors.push(`Broken Regex "${k}": ${p ? p.error : 'invalid'}`);
-            else {
-              if (!p.flags.includes('i')) warns.push(`Regex "${k}" missing /i flag.`);
-              if (targetMode === 'lumi-plain') warns.push(`Regex "${k}" in Lumi Plain mode — switch to Lumi Rx (and toggle Use Regex ON) or click "Aa → Plain".`);
-              if (isJai) warns.push(`Regex "${k}" in JAI mode — standard JAI Lorebooks use plain words (click "Aa → Plain").`);
+            if (!p || p.error) {
+              errors.push({
+                id: `Regex rusak "${k}": ${p ? p.error : 'tidak valid'}`,
+                en: `Broken Regex "${k}": ${p ? p.error : 'invalid'}`
+              });
+            } else {
+              if (!p.flags.includes('i')) {
+                warns.push({
+                  id: `Regex "${k}" belum memakai flag /i (sensitif huruf besar/kecil).`,
+                  en: `Regex "${k}" missing /i flag.`
+                });
+              }
+              if (targetMode === 'lumi-plain') {
+                warns.push({
+                  id: `Regex "${k}" di mode Lumi Plain — pindah ke Lumi Rx (lalu nyalakan Use Regex) atau klik "Aa → Plain".`,
+                  en: `Regex "${k}" in Lumi Plain mode — switch to Lumi Rx (and toggle Use Regex ON) or click "Aa → Plain".`
+                });
+              }
+              if (isJai) {
+                warns.push({
+                  id: `Regex "${k}" di mode JAI — Lorebook standar JAI hanya baca kata biasa (klik "Aa → Plain").`,
+                  en: `Regex "${k}" in JAI mode — standard JAI Lorebooks use plain words (click "Aa → Plain").`
+                });
+              }
               const norm = p.pattern.replace(/\\b/g, '').toLowerCase();
-              if (seen.has(norm)) warns.push(`Duplicate/overlapping key: "${k}".`);
+              if (seen.has(norm)) {
+                warns.push({
+                  id: `Keyword duplikat/tumpang tindih: "${k}".`,
+                  en: `Duplicate/overlapping key: "${k}".`
+                });
+              }
               seen.add(norm);
             }
           } else {
             const low = k.toLowerCase();
-            if (seen.has(low)) warns.push(`Duplicate key: "${k}".`);
+            if (seen.has(low)) {
+              warns.push({
+                id: `Keyword duplikat: "${k}".`,
+                en: `Duplicate key: "${k}".`
+              });
+            }
             seen.add(low);
-            if (low.length === 1) errors.push(`Too short ("${k}"): 1-char keys fire constantly.`);
-            else if (BANNED.has(low) && !(isSel && secKeys.length > 0)) {
-              errors.push(`Too broad ("${k}"): Everyday/common word used standalone without Secondary Keys.`);
+            if (low.length === 1) {
+              errors.push({
+                id: `Terlalu pendek ("${k}"): keyword 1 huruf bakal kepicu terus-menerus.`,
+                en: `Too short ("${k}"): 1-char keys fire constantly.`
+              });
+            } else if (BANNED.has(low) && !(isSel && secKeys.length > 0)) {
+              errors.push({
+                id: `Terlalu umum ("${k}"): kata sehari-hari dipakai sendirian tanpa Secondary Keys.`,
+                en: `Too broad ("${k}"): Everyday/common word used standalone without Secondary Keys.`
+              });
               broadRecs.push(buildBroadWordRec(k, entry, keys));
             } else if (low.length === 2 && !wwSafe) {
-              errors.push(`Short 2-char key ("${k}") with Whole Words OFF: Will misfire inside longer words (e.g. "ai" in "wait"). Turn ON Match Whole Words.`);
+              errors.push({
+                id: `Keyword 2 huruf ("${k}") dengan Whole Words OFF: bakal nyala di dalam kata lain (mis. "ai" di "wait"). Nyalakan Match Whole Words.`,
+                en: `Short 2-char key ("${k}") with Whole Words OFF: Will misfire inside longer words (e.g. "ai" in "wait"). Turn ON Match Whole Words.`
+              });
             } else if (low.length === 3 && !wwSafe) {
-              warns.push(`Short 3-letter key ("${k}"): Enable Match Whole Words to prevent substring misfires.`);
+              warns.push({
+                id: `Keyword pendek 3 huruf ("${k}"): nyalakan Match Whole Words biar nggak salah tangkap.`,
+                en: `Short 3-letter key ("${k}"): Enable Match Whole Words to prevent substring misfires.`
+              });
             }
-            if (k.includes('{{char}}') || k.includes('{{user}}')) errors.push(`Never put {{char}}/{{user}} macro in keywords.`);
+            if (k.includes('{{char}}') || k.includes('{{user}}')) {
+              errors.push({
+                id: 'Jangan taruh macro {{char}}/{{user}} di dalam keyword.',
+                en: 'Never put {{char}}/{{user}} macro in keywords.'
+              });
+            }
           }
         });
-        if ((targetMode === 'lumi-plain' || isJai) && entry.matchWholeWords !== true) warns.push(`Match Whole Words is OFF/null (recommended ON for ${isJai ? 'Janitor AI' : 'Lumi Plain'}).`);
-        if (isJai && entry.caseSensitive === true) warns.push('JAI Case Sensitive is ON — entries will silently miss if capitalization differs.');
+        if ((targetMode === 'lumi-plain' || isJai) && entry.matchWholeWords !== true) {
+          warns.push({
+            id: `Match Whole Words sedang OFF/kosong (disarankan ON untuk ${isJai ? 'Janitor AI' : 'Lumi Plain'}).`,
+            en: `Match Whole Words is OFF/null (recommended ON for ${isJai ? 'Janitor AI' : 'Lumi Plain'}).`
+          });
+        }
+        if (isJai && entry.caseSensitive === true) {
+          warns.push({
+            id: 'Case Sensitive JAI sedang ON — entry nggak bakal nyala kalau huruf besar/kecilnya beda.',
+            en: 'JAI Case Sensitive is ON — entries will silently miss if capitalization differs.'
+          });
+        }
       }
 
       if (isJai) {
-        if (entry.sticky && Number(entry.sticky) > 0) warns.push(`JAI ignores Sticky (${entry.sticky}) — entries reroll every turn. Use Message Depth instead.`);
-        if (depth > 6) warns.push(`High Message Depth (${depth}) — JAI recommends 3–5 (or 1 for user-only) to avoid bot echo loops.`);
-        if (tokens > 160) warns.push(`Long entry (~${tokens} tokens) — JAI works best with concise entries under 150 tokens.`);
+        if (entry.sticky && Number(entry.sticky) > 0) {
+          warns.push({
+            id: `JAI mengabaikan Sticky (${entry.sticky}) — entry di-scan ulang tiap giliran. Pakai Message Depth saja.`,
+            en: `JAI ignores Sticky (${entry.sticky}) — entries reroll every turn. Use Message Depth instead.`
+          });
+        }
+        if (depth > 6) {
+          warns.push({
+            id: `Message Depth terlalu tinggi (${depth}) — JAI menyarankan 3–5 (atau 1 untuk pesan user saja) agar bot nggak looping.`,
+            en: `High Message Depth (${depth}) — JAI recommends 3–5 (or 1 for user-only) to avoid bot echo loops.`
+          });
+        }
+        if (tokens > 160) {
+          warns.push({
+            id: `Entry terlalu panjang (~${tokens} token) — di JAI usahakan padat di bawah 150 token.`,
+            en: `Long entry (~${tokens} tokens) — JAI works best with concise entries under 150 tokens.`
+          });
+        }
       } else if (tokens > 350) {
-        warns.push(`Heavy entry (~${tokens} tokens) — try keeping entries under 300–350 tokens so multiple hits don't flood context.`);
+        warns.push({
+          id: `Entry berat (~${tokens} token) — usahakan di bawah 300–350 token biar konteks nggak penuh saat beberapa entry nyala bareng.`,
+          en: `Heavy entry (~${tokens} tokens) — try keeping entries under 300–350 tokens so multiple hits don't flood context.`
+        });
       }
 
       if (isNsfw && !isConst) {
-        if (!isSel || secKeys.length === 0) errors.push('NSFW LEAK RISK: Add explicit Secondary Keys with Selective ON.');
-        if (isJai) { if (depth > 2) warns.push(`JAI NSFW Tip: Set Message Depth to 1–2 (currently ${depth}).`); }
-        else {
-          if (!entry.sticky || Number(entry.sticky) < 3) warns.push('NSFW Sticky low/0: Set Sticky to 5.');
-          if (!entry.preventRecursion || !entry.excludeRecursion) warns.push('NSFW Recursion: Enable Prevent & Exclude Recursion.');
+        if (!isSel || secKeys.length === 0) {
+          errors.push({
+            id: 'RISIKO BOCOR NSFW: tambahkan Secondary Keys eksplisit dengan Selective ON.',
+            en: 'NSFW LEAK RISK: Add explicit Secondary Keys with Selective ON.'
+          });
+        }
+        if (isJai) {
+          if (depth > 2) {
+            warns.push({
+              id: `Tips NSFW JAI: atur Message Depth ke 1–2 (sekarang ${depth}).`,
+              en: `JAI NSFW Tip: Set Message Depth to 1–2 (currently ${depth}).`
+            });
+          }
+        } else {
+          if (!entry.sticky || Number(entry.sticky) < 3) {
+            warns.push({
+              id: 'Sticky NSFW terlalu kecil/0: disarankan set Sticky ke 5.',
+              en: 'NSFW Sticky low/0: Set Sticky to 5.'
+            });
+          }
+          if (!entry.preventRecursion || !entry.excludeRecursion) {
+            warns.push({
+              id: 'Recursion NSFW: nyalakan Prevent & Exclude Recursion.',
+              en: 'NSFW Recursion: Enable Prevent & Exclude Recursion.'
+            });
+          }
         }
       }
       if (isSecret && !isConst) {
-        if (minMsgs < 5) warns.push(`Secret has no ${isJai ? 'Min Messages' : 'Delay'} (recommended 12–25).`);
-        if (!isJai && (!entry.preventRecursion || !entry.excludeRecursion)) warns.push('Secret: Enable Prevent & Exclude Recursion.');
-        if (keys.some(k => k.toLowerCase() === 'secret')) warns.push('Avoid meta word "secret" as trigger.');
+        if (minMsgs < 5) {
+          warns.push({
+            id: `Secret belum punya ${isJai ? 'Min Messages' : 'Delay'} (disarankan 12–25).`,
+            en: `Secret has no ${isJai ? 'Min Messages' : 'Delay'} (recommended 12–25).`
+          });
+        }
+        if (!isJai && (!entry.preventRecursion || !entry.excludeRecursion)) {
+          warns.push({
+            id: 'Secret: nyalakan Prevent & Exclude Recursion.',
+            en: 'Secret: Enable Prevent & Exclude Recursion.'
+          });
+        }
+        if (keys.some(k => k.toLowerCase() === 'secret')) {
+          warns.push({
+            id: 'Hindari kata umum "secret" sebagai trigger.',
+            en: 'Avoid meta word "secret" as trigger.'
+          });
+        }
       }
-      if (isWorld && !isJai && !entry.preventRecursion) warns.push('World Setting should have Prevent Recursion ON.');
-      return { entry, title, keys, secKeys, errors, warns, broadRecs, lowKeySuggestions, isNsfw, isConst, tokens, prob, minMsgs, depth, group: getGroup(entry) };
+      if (isWorld && !isJai && !entry.preventRecursion) {
+        warns.push({
+          id: 'World Setting sebaiknya menyalakan Prevent Recursion.',
+          en: 'World Setting should have Prevent Recursion ON.'
+        });
+      }
+      return { entry, title, keys, secKeys, errors, warns, broadRecs, lowKeySuggestions, isNsfw, isConst, isOff, tokens, prob, minMsgs, depth, group: getGroup(entry) };
     }
 
     function getFilteredResults() {
@@ -1956,6 +2252,7 @@
         if (activeFilter === 'issues' && !(r.errors.length || r.warns.length)) return false;
         if (activeFilter === 'nsfw' && !r.isNsfw) return false;
         if (activeFilter === 'clean' && (r.errors.length || r.warns.length)) return false;
+        if (activeFilter === 'off' && !r.isOff) return false;
         if (searchQuery) {
           const hay = (r.title + ' ' + r.keys.join(' ') + ' ' + r.secKeys.join(' ') + ' ' + r.group).toLowerCase();
           if (!hay.includes(searchQuery)) return false;
@@ -1967,7 +2264,9 @@
     function runAudit() {
       const results = entriesList.map(auditEntry);
       const keyMap = new Map();
+      let offCount = 0;
       results.forEach(r => {
+        if (r.isOff) { offCount++; return; }
         if (r.isConst) return;
         new Set(r.keys.map(k => k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase())).forEach(nk => {
           if (!nk) return; if (!keyMap.has(nk)) keyMap.set(nk, []); keyMap.get(nk).push(r.title);
@@ -1984,30 +2283,58 @@
       document.getElementById('stErr').textContent = totalErr;
       document.getElementById('stWarn').textContent = totalWarn;
       document.getElementById('stCol').textContent = collisions.length;
+      document.getElementById('offFilterPill').textContent = offCount > 0 ? `OFF (${offCount})` : 'OFF';
 
       const colBox = document.getElementById('collisionBox');
       if (collisions.length) {
         colBox.style.display = 'block';
-        const jaiTip = targetMode === 'jai' ? `<div style="margin-top:5px;font-size:11px;opacity:0.85;">💡 JAI Tip: Put competing entries in the same <strong>Inclusion Group</strong> so only one fires per turn.</div>` : '';
-        colBox.innerHTML = `<strong>⚠ ${collisions.length} Collisions:</strong><br>` + collisions.slice(0, 6).map(c => `• <code class="tag">${escHtml(c.key)}</code> → ${c.titles.map(escHtml).join(' & ')}`).join('<br>') + jaiTip;
+        const jaiTip = targetMode === 'jai'
+          ? `<div style="margin-top:5px;font-size:11px;opacity:0.85;"><span class="lang-id">💡 Tips JAI: Gabungkan entry yang saling bertabrakan ke <strong>Inclusion Group</strong> yang sama biar cuma satu yang nyala.</span><span class="lang-en">💡 JAI Tip: Put competing entries in the same <strong>Inclusion Group</strong> so only one fires per turn.</span></div>`
+          : '';
+        colBox.innerHTML =
+          `<strong><span class="lang-id">⚠ ${collisions.length} Tabrakan Keyword:</span><span class="lang-en">⚠ ${collisions.length} Collisions:</span></strong><br>` +
+          collisions.slice(0, 6).map(c => `• <code class="tag">${escHtml(c.key)}</code> → ${c.titles.map(escHtml).join(' & ')}`).join('<br>') +
+          jaiTip;
       } else colBox.style.display = 'none';
 
-      const listEl = document.getElementById('entryList'); listEl.innerHTML = '';
+      const listEl = document.getElementById('entryList');
+      listEl.classList.toggle('select-mode', selectMode);
+      listEl.innerHTML = '';
       const filtered = getFilteredResults();
-      if (!filtered.length) { listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--ink-2);font-size:12.5px;">No entries match this filter.</div>`; return; }
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--ink-2);font-size:12.5px;"><span class="lang-id">Tidak ada entry yang cocok dengan filter ini.</span><span class="lang-en">No entries match this filter.</span></div>`;
+        updateBulkBar(); updateCollapseBtnState();
+        return;
+      }
 
       const visibleEntries = filtered.map(r => r.entry), isJai = targetMode === 'jai';
 
       filtered.forEach((r, idx) => {
-        const det = document.createElement('details'); det.className = 'entry' + (selectedEntries.has(r.entry) ? ' selected' : '');
-        if (openEntries.has(r.entry) || r.broadRecs.length > 0) det.open = true;
-        det.addEventListener('toggle', () => { det.open ? openEntries.add(r.entry) : openEntries.delete(r.entry); });
+        const det = document.createElement('details');
+        const cls = ['entry'];
+        if (r.isOff) cls.push('is-off');
+        else if (r.isNsfw) cls.push('is-nsfw');
+        else if (r.isConst) cls.push('is-const');
+        if (selectedEntries.has(r.entry)) cls.push('selected');
+        det.className = cls.join(' ');
 
-        const badge = r.errors.length ? `<span class="badge err">${r.errors.length} ERR</span>` : (r.warns.length ? `<span class="badge warn">${r.warns.length} WARN</span>` : `<span class="badge ok">CLEAN</span>`);
+        const shouldAutoOpen = !r.isOff && r.broadRecs.length > 0 && !autoOpenedBroad.has(r.entry);
+        if (shouldAutoOpen) { autoOpenedBroad.add(r.entry); openEntries.add(r.entry); }
+        if (openEntries.has(r.entry)) det.open = true;
+
+        det.addEventListener('toggle', () => {
+          det.open ? openEntries.add(r.entry) : openEntries.delete(r.entry);
+          updateCollapseBtnState();
+        });
+
+        const badge = r.isOff
+          ? `<span class="badge off">OFF</span>`
+          : (r.errors.length ? `<span class="badge err">${r.errors.length} ERR</span>` : (r.warns.length ? `<span class="badge warn">${r.warns.length} WARN</span>` : `<span class="badge ok">CLEAN</span>`));
+
         const issHtml = [
-          ...r.errors.map(e => `<div class="issue err">✕ ${escHtml(e)}</div>`),
-          ...r.warns.map(w => `<div class="issue warn">⚠ ${escHtml(w)}</div>`),
-          ...(!r.errors.length && !r.warns.length ? [`<div class="issue ok">✓ ${r.isConst ? 'Always On (Constant) — clean' : 'Clean for ' + targetMode.toUpperCase()}</div>`] : [])
+          ...r.errors.map(e => `<div class="issue err">✕ ${biMsg(e)}</div>`),
+          ...r.warns.map(w => `<div class="issue warn">⚠ ${biMsg(w)}</div>`),
+          ...(!r.errors.length && !r.warns.length ? [`<div class="issue ok">✓ <span class="lang-id">${r.isConst ? 'Selalu Aktif (Constant) — rapi' : 'Aman untuk ' + targetMode.toUpperCase()}</span><span class="lang-en">${r.isConst ? 'Always On (Constant) — clean' : 'Clean for ' + targetMode.toUpperCase()}</span></div>`] : [])
         ].join('');
 
         const metaBits = [
@@ -2015,12 +2342,13 @@
           isJai ? `Depth ${r.depth}` : (r.entry.preventRecursion ? 'No-Rec' : ''),
           r.prob < 100 ? `${r.prob}%` : '', r.group ? `Grp: ${r.group}` : '',
           (!isJai && r.entry.sticky) ? `Sticky ${r.entry.sticky}` : ''
-        ].filter(Boolean).join(' · ');
+        ].filter(Boolean);
+        const metaHtml = metaBits.map(b => `<span class="meta-bit">${escHtml(b)}</span>`).join('');
 
         det.innerHTML = `
           <summary>
             <input type="checkbox" class="ent-chk" ${selectedEntries.has(r.entry) ? 'checked' : ''} aria-label="Select entry" />
-            <div class="sum-main"><div class="e-title">${escHtml(r.title)}</div><div class="e-meta">${escHtml(metaBits)}</div></div>
+            <div class="sum-main"><div class="e-title">${escHtml(r.title)}</div><div class="e-meta">${metaHtml}</div></div>
             <div class="sum-right">
               ${badge}
               <div class="move-ctrl">
@@ -2029,6 +2357,16 @@
               </div>
             </div>
           </summary>
+          <div class="entry-status-bar">
+            <span class="es-lbl">
+              <span class="lang-id">${r.isOff ? 'Entry nonaktif (dilewati saat chat)' : 'Entry aktif (ikut di-scan)'}</span>
+              <span class="lang-en">${r.isOff ? 'Entry disabled (skipped in chat)' : 'Entry active (scanned in chat)'}</span>
+            </span>
+            <button type="button" class="switch-pill ${r.isOff ? '' : 'on'} ed-toggle-on" role="switch" aria-checked="${!r.isOff}" title="Toggle Entry ON / OFF">
+              <span class="sw-knob"></span>
+              <span class="sw-txt">${r.isOff ? 'OFF' : 'ON'}</span>
+            </button>
+          </div>
           <div class="issues">${issHtml}</div>
           <div class="recs-container"></div>
           <div class="edit-form">
@@ -2077,6 +2415,7 @@
 
         det.querySelector('.mv-up').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveEntry(r.entry, -1, visibleEntries); });
         det.querySelector('.mv-dn').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveEntry(r.entry, 1, visibleEntries); });
+        det.querySelector('.ed-toggle-on').addEventListener('click', () => toggleEntryEnabled(r.entry));
 
         const contentArea = det.querySelector('.ed-content'), tokSpan = det.querySelector('.ed-tok');
         contentArea.addEventListener('input', () => { tokSpan.textContent = `~${Math.ceil(contentArea.value.length / 4)} tokens`; });
@@ -2110,7 +2449,7 @@
 
         if (r.lowKeySuggestions.length) {
           const box = document.createElement('div'); box.className = 'rec-box';
-          box.innerHTML = `<div class="rec-title">💡 Suggested Keywords from Entry Text</div><div class="rec-chips"></div>`;
+          box.innerHTML = `<div class="rec-title"><span class="lang-id">💡 Saran Keyword dari Isi Entry</span><span class="lang-en">💡 Suggested Keywords from Entry Text</span></div><div class="rec-chips"></div>`;
           const chips = box.querySelector('.rec-chips');
           r.lowKeySuggestions.slice(0, 6).forEach(sug => {
             const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-chip'; b.textContent = `+ ${sug}`;
@@ -2145,10 +2484,16 @@
         det.querySelector('.ed-del').addEventListener('click', () => { if (confirm(`Delete "${r.title}"?`)) deleteEntry(r.entry); });
         listEl.appendChild(det);
       });
+
+      updateBulkBar();
+      updateCollapseBtnState();
     }
 
-    document.querySelectorAll('#filterBar .pill').forEach(p => p.addEventListener('click', () => {
-      document.querySelectorAll('#filterBar .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); activeFilter = p.dataset.filter; runAudit();
+    document.querySelectorAll('#filterBar .pill[data-filter]').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#filterBar .pill[data-filter]').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      activeFilter = p.dataset.filter;
+      runAudit();
     }));
 
     // Live Chat Simulator (User + Optional Previous Bot Reply for Depth / Echo Testing)
@@ -2171,7 +2516,7 @@
 
       const fired = new Map(), blocked = [];
       entriesList.forEach(e => {
-        if (e.disable || e.enabled === false) return;
+        if (isEntryDisabled(e)) return;
         const title = e.comment || e.name || `Entry #${e.uid}`;
         if ((e.useProbability || targetMode === 'jai') && getProb(e) === 0) return;
         if (e.constant) { fired.set(e, { entry: e, title, via: 'constant', key: 'Always On', source: 'Constant' }); return; }
@@ -2206,7 +2551,7 @@
       if (recOn) {
         const directSources = [...fired.values()].filter(f => !f.entry.preventRecursion && (f.entry.content || '').trim());
         entriesList.forEach(e => {
-          if (fired.has(e) || e.disable || e.enabled === false || e.excludeRecursion || e.constant) return;
+          if (fired.has(e) || isEntryDisabled(e) || e.excludeRecursion || e.constant) return;
           const title = e.comment || e.name || `Entry #${e.uid}`;
           for (const src of directSources) {
             const hitKey = getKeys(e, false).find(k => matchKeyAgainst(src.entry.content, k, e));
