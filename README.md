@@ -29,7 +29,7 @@ Cocok dipakai kalau kamu:
 - Mau pindah/konversi Lorebook antar **SillyTavern**, **Lumiverse**, dan **Janitor AI**.
 - Mau belajar cara bikin entry yang rapi (World, Location, NPC, NSFW, Secret, Random Event).
 
-> 🔗 **Live Demo:** `https://rottenpalate.github.io/scan-1/` *(ganti `<nama-repo>` sesuai nama repositorimu)*  
+> 🔗 **Live Demo:** `https://rottenpalate.github.io/scan-1/` 
 > 🔒 **Privasi:** 100% berjalan di browser (tanpa server & tanpa tracking). File dan draf otomatis tersimpan di `localStorage` perangkatmu.
 
 ---
@@ -115,7 +115,7 @@ Cocok dipakai kalau kamu:
 
 Originally started as a Lorebook scanner and writing guide, it now includes a full editor so you can inspect, fix, organize, test, and export everything in one place.
 
-> 🔗 **Live Demo:** `https://rottenpalate.github.io/scan-1/` *(replace `<repo-name>` with your repository name)*  
+> 🔗 **Live Demo:** `https://rottenpalate.github.io/scan-1/` 
 > 🔒 **Privacy:** 100% client-side (no backend, no tracking). Drafts auto-save locally in your browser's `localStorage`.
 
 ---
