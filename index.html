@@ -241,46 +241,18 @@
     .visual-cap em { font-style: normal; color: var(--cobalt); font-weight: 700; }
     [data-theme="dark"] .visual-cap em { color: #8AC4FF; }
 
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 18, 32, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 120;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(10, 18, 32, 0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
     .modal-bg.open { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface);
-      border: 1px solid var(--line-2);
-      border-radius: var(--r-2xl);
-      padding: 18px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.40);
-      animation: popIn 0.16s ease;
-    }
+    .modal-card { width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-2xl); padding: 18px 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.40); animation: popIn 0.16s ease; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .modal-head h3 { font-family: var(--display); font-size: 18px; color: var(--ink); }
     .modal-x { border: none; background: var(--surface-2); color: var(--ink-2); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 700; }
     .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
-    .preset-btn {
-      text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--line-2);
-      border-radius: var(--r-md);
-      padding: 10px 11px;
-      cursor: pointer;
-      color: var(--ink);
-      font-family: var(--sans);
-    }
+    .preset-btn { text-align: left; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 10px 11px; cursor: pointer; color: var(--ink); font-family: var(--sans); }
     .preset-btn:active { transform: scale(0.97); }
     .preset-btn strong { display: block; font-size: 12.5px; color: var(--cobalt); }
     [data-theme="dark"] .preset-btn strong { color: #8AC4FF; }
     .preset-btn span { display: block; font-size: 10.5px; color: var(--ink-2); margin-top: 2px; }
-
     .lightbox-inner { width: 100%; max-width: 560px; background: var(--surface); border-radius: 20px; padding: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
     .lightbox-inner svg, .lightbox-inner img { width: 100%; height: auto; display: block; border-radius: 12px; }
 
@@ -299,12 +271,13 @@
     .mono { font-family: var(--mono); font-size: 12px; }
     .textarea { min-height: 64px; resize: vertical; }
 
-    .search-row { display: flex; gap: 6px; margin-top: 8px; }
+    .search-row { display: flex; gap: 5px; margin-top: 8px; }
     .search-row .input { padding: 7px 11px; font-size: 12.5px; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-    .btn:active { transform: scale(0.95); }
+    .btn:active:not(:disabled) { transform: scale(0.95); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn.primary { background: var(--cobalt); color: #fff; border-color: transparent; }
     .btn.white { background: #fff; color: var(--cobalt-2); border-color: transparent; font-weight: 700; }
     .btn.ghost { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.28); color: #fff; }
@@ -317,6 +290,20 @@
     .pill.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
     .cobalt-card .pill { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.26); color: #fff; }
     .cobalt-card .pill.active { background: #fff; border-color: #fff; color: var(--cobalt-2); }
+
+    /* Bulk Action Bar */
+    .bulk-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: var(--cobalt-soft);
+      border: 1px dashed var(--cobalt);
+    }
+    .bulk-bar.show { display: block; }
+    .bulk-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--cobalt); margin-bottom: 7px; }
+    [data-theme="dark"] .bulk-head { color: #8AC4FF; }
+    .bulk-btns { display: flex; flex-wrap: wrap; gap: 5px; }
 
     /* Code & Badges */
     .code-out { background: #0E1F36; color: #F6F2E7; border-radius: var(--r-md); padding: 10px 12px; font-family: var(--mono); font-size: 11.5px; margin-top: 8px; word-break: break-word; white-space: pre-wrap; line-height: 1.48; }
@@ -336,11 +323,14 @@
     .sim-left label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
     .sim-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: var(--r-md); margin-top: 7px; border: 1px solid transparent; }
     .sim-card.direct { background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 22%, transparent); }
+    .sim-card.bot { background: var(--cobalt-soft); border-color: color-mix(in srgb, var(--cobalt) 22%, transparent); }
     .sim-card.rec { background: var(--surface-2); border-color: var(--line-2); }
     .sim-card.blocked { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 24%, transparent); }
     .sim-main { min-width: 0; }
     .sim-title { font-size: 12.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sim-card.direct .sim-title { color: var(--mint); }
+    .sim-card.bot .sim-title { color: var(--cobalt); }
+    [data-theme="dark"] .sim-card.bot .sim-title { color: #8AC4FF; }
     .sim-sub { font-size: 10.5px; color: var(--ink-2); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sim-tags { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .sim-warn-banner { margin-top: 9px; padding: 9px 11px; border-radius: var(--r-md); background: var(--cherry-soft); color: var(--cherry); font-size: 11.5px; line-height: 1.45; }
@@ -356,12 +346,14 @@
     .rec-chip.rm { border-color: var(--cherry); color: var(--cherry); background: var(--cherry-soft); }
     .rec-chip.gt { border-color: var(--mint); color: var(--mint); background: var(--mint-soft); }
 
-    /* Entry Accordion & Reorder */
+    /* Entry Accordion, Checkbox & Reorder */
     .entry-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     details.entry { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 11px 13px; }
     details.entry[open] { background: var(--surface); border-color: var(--cobalt); }
+    details.entry.selected { border-color: var(--cobalt); background: var(--cobalt-soft); }
     details.entry summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     details.entry summary::-webkit-details-marker { display: none; }
+    .ent-chk { width: 16px; height: 16px; accent-color: var(--cobalt); cursor: pointer; flex-shrink: 0; }
     .sum-main { min-width: 0; flex: 1; }
     .sum-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .move-ctrl { display: inline-flex; align-items: center; gap: 3px; }
@@ -409,10 +401,10 @@
 
     .ba-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 10px; }
     .ba-box { border-radius: var(--r-md); padding: 11px 12px; font-size: 11.5px; line-height: 1.46; }
-    .ba-box.bad { background: var(--cherry-soft); border: 1px solid color-mix(in srgb, var(--cherry) 24%, transparent); }
+    .ba-box.bad { background: var(--amber-soft); border: 1px solid color-mix(in srgb, var(--amber) 26%, transparent); }
     .ba-box.good { background: var(--mint-soft); border: 1px solid color-mix(in srgb, var(--mint) 24%, transparent); }
     .ba-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-weight: 700; font-size: 11.5px; }
-    .ba-box.bad .ba-head { color: var(--cherry); }
+    .ba-box.bad .ba-head { color: var(--amber); }
     .ba-box.good .ba-head { color: var(--mint); }
     .ba-text { font-family: var(--mono); font-size: 11px; color: var(--ink); white-space: pre-wrap; }
 
@@ -475,7 +467,7 @@
     .bottom-nav button svg { width: 17px; height: 17px; }
     .bottom-nav button.active { background: rgba(255, 255, 255, 0.20); color: #fff; }
 
-    #hiddenFile { display: none; }
+    #hiddenFile, #mergeFile { display: none; }
     @media (max-width: 390px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
       .recipes, .set-grid, .grid-2, .preset-grid { grid-template-columns: 1fr; }
@@ -487,6 +479,7 @@
 <body>
   <div class="toast" id="toast">Done!</div>
   <input type="file" id="hiddenFile" accept=".json,application/json" />
+  <input type="file" id="mergeFile" accept=".json,application/json" />
 
   <!-- Lightbox Modal -->
   <div class="modal-bg" id="lightbox"><div class="lightbox-inner" id="lightboxInner"></div></div>
@@ -495,7 +488,7 @@
   <div class="modal-bg" id="pasteModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>📋 <span class="lang-id">Paste Raw JSON</span><span class="lang-en">Paste Raw JSON</span></h3>
+        <h3>📋 Paste Raw JSON</h3>
         <button type="button" class="modal-x" data-close-modal="pasteModal">✕</button>
       </div>
       <p class="lang-id" style="font-size:12px;color:var(--ink-2);margin-bottom:8px;">Tempel JSON dari ST/Lumiverse (<code class="tag">{ "entries": ... }</code>) atau array langsung dari editor <code class="tag">&lt;&gt;</code> Janitor AI (<code class="tag">[ ... ]</code>).</p>
@@ -658,7 +651,7 @@
           </div>
 
           <div style="margin-top:13px;padding-top:11px;border-top:1px dashed var(--line-2);">
-            <span class="eyebrow"><span class="lang-id">ALAT 1-KLIK &amp; EXPORT</span><span class="lang-en">1-CLICK TOOLS &amp; EXPORT</span></span>
+            <span class="eyebrow"><span class="lang-id">ALAT 1-KLIK, MERGE &amp; EXPORT</span><span class="lang-en">1-CLICK TOOLS, MERGE &amp; EXPORT</span></span>
             <div class="btn-row" style="margin-top:6px;">
               <button type="button" class="btn sm" id="fixWW">✔ Whole Words</button>
               <button type="button" class="btn sm" id="fixDupes">🧹 Dupes</button>
@@ -666,6 +659,8 @@
               <button type="button" class="btn sm" id="toSmartRegex">/b/ → Regex</button>
               <button type="button" class="btn sm" id="fixNsfw">🔒 NSFW</button>
               <button type="button" class="btn sm" id="fixJai">⚡ JAI Ready</button>
+              <button type="button" class="btn sm" id="mergeBtn">🧩 Merge JSON</button>
+              <button type="button" class="btn sm" id="undoBtn" disabled>↩ Undo</button>
             </div>
             <div class="btn-row">
               <button type="button" class="btn primary" id="exportBtn">⬇ Export JSON</button>
@@ -678,13 +673,21 @@
           <div id="collisionBox" style="display:none;margin-top:12px;padding:10px 12px;border-radius:var(--r-md);background:var(--cobalt-soft);color:var(--cobalt);font-size:12px;"></div>
         </section>
 
+        <!-- Live Chat Simulator (with Bot Reply Echo Tester!) -->
         <section class="card">
           <span class="eyebrow">LIVE CHAT SIMULATOR</span>
           <h2><span class="lang-id">Simulasi Pesan RP</span><span class="lang-en">Simulate Chat Triggers</span></h2>
-          <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Ketik contoh chat buat cek entry mana yang nyala, ketarik <strong>Recursion</strong>, menang <strong>Inclusion Group</strong>, atau ketahan Selective.</p>
-          <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Type a sample message to see direct hits, <strong>Recursion</strong> chains, <strong>Inclusion Group</strong> winners, or gated entries.</p>
+          <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Tes pesanmu + balasan bot sebelumnya (buat ngecek <strong>Depth 1 vs 3+</strong> &amp; bot echo-loop di JAI), rantai <strong>Recursion</strong>, dan <strong>Inclusion Group</strong>.</p>
+          <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Test your message + previous bot reply (to test <strong>Depth 1 vs 3+</strong> &amp; JAI echo loops), <strong>Recursion</strong> chains, and <strong>Inclusion Groups</strong>.</p>
 
-          <textarea id="simInput" class="textarea" style="margin-top:8px;" placeholder="e.g. We are rayshifting from the command room before heading to the cafeteria..."></textarea>
+          <div style="margin-top:8px;">
+            <label class="label" for="simInput"><span class="lang-id">Pesan User Terbaru (Depth 1)</span><span class="lang-en">Latest User Message (Depth 1)</span></label>
+            <textarea id="simInput" class="textarea" placeholder="e.g. We are rayshifting from the command room before heading to the cafeteria..."></textarea>
+          </div>
+          <div style="margin-top:7px;">
+            <label class="label" for="simBotInput"><span class="lang-id">Balasan Bot Sebelumnya (Opsional · Depth 2+)</span><span class="lang-en">Previous Bot Reply (Optional · Depth 2+)</span></label>
+            <input id="simBotInput" class="input" placeholder="e.g. Mash adjusted her shield near Da Vinci's workshop..." />
+          </div>
 
           <div class="sim-controls">
             <div class="sim-left">
@@ -697,11 +700,13 @@
           <div id="simResults"></div>
         </section>
 
+        <!-- Entries Editor + Search + Bulk Actions -->
         <section class="card">
-          <span class="eyebrow"><span class="lang-id">EDITOR ENTRY &amp; SARAN PINTAR</span><span class="lang-en">ENTRIES EDITOR &amp; SMART FIXES</span></span>
+          <span class="eyebrow"><span class="lang-id">EDITOR ENTRY, BULK &amp; SARAN PINTAR</span><span class="lang-en">ENTRIES EDITOR, BULK &amp; SMART FIXES</span></span>
           <div class="search-row">
             <input type="search" id="entrySearch" class="input" placeholder="🔍 Search title or keyword..." />
             <button type="button" class="btn sm" id="sortOrderBtn" title="Sort by Order">⇅ Order</button>
+            <button type="button" class="btn sm" id="selectAllBtn" title="Select/Clear Visible">☑ All</button>
           </div>
           <div class="pill-row" id="filterBar" style="margin-top:7px;">
             <button type="button" class="pill active" data-filter="all">All</button>
@@ -709,6 +714,22 @@
             <button type="button" class="pill" data-filter="nsfw">NSFW</button>
             <button type="button" class="pill" data-filter="clean">Clean ✓</button>
           </div>
+
+          <!-- Bulk Action Bar (shows when >= 1 entry checked) -->
+          <div class="bulk-bar" id="bulkBar">
+            <div class="bulk-head">
+              <span id="bulkCount">0 selected</span>
+              <button type="button" class="btn sm" id="bulkClearBtn" style="padding:2px 8px;font-size:10px;">✕ Clear</button>
+            </div>
+            <div class="bulk-btns">
+              <button type="button" class="btn sm" id="bulkGroupBtn">🏷 Set Group</button>
+              <button type="button" class="btn sm" id="bulkOrderBtn">⇅ Set Order</button>
+              <button type="button" class="btn sm" id="bulkDepthBtn">📏 Set Depth</button>
+              <button type="button" class="btn sm" id="bulkToggleBtn">⏸ Enable/Disable</button>
+              <button type="button" class="btn sm danger" id="bulkDelBtn">🗑 Delete</button>
+            </div>
+          </div>
+
           <div class="entry-list" id="entryList"></div>
         </section>
       </div>
@@ -808,11 +829,9 @@
             <rect x="118" y="42" width="59" height="16" rx="5" fill="#FAD77A"/>
             <text x="123" y="53" fill="#132238" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">cafeteria</text>
             <text x="26" y="68" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="11">after lunch!"</text>
-
             <path d="M102 82V104M102 104L97 98M102 104L107 98" stroke="#D6453A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="110" y="85" width="76" height="15" rx="7.5" fill="#FDF0EE"/>
             <text x="117" y="96" fill="#D6453A" font-family="Outfit, sans-serif" font-size="8.5" font-weight="700">KEY MATCHED!</text>
-
             <rect x="14" y="110" width="176" height="92" rx="12" fill="#E8F8F1" stroke="#1D825A" stroke-width="1.8"/>
             <text x="26" y="128" fill="#1D825A" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.05em">2. LOREBOOK ENTRY FIRES</text>
             <text x="26" y="145" fill="#132238" font-family="Outfit, sans-serif" font-size="11.5" font-weight="700">📍 Chaldea Cafeteria</text>
@@ -822,9 +841,7 @@
             <text x="32" y="191" fill="#1D825A" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">Whole Words ✓</text>
             <rect x="99" y="182" width="46" height="13" rx="6.5" fill="#FFFFFF"/>
             <text x="106" y="191" fill="#1358B0" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">~75 tok</text>
-
             <path d="M194 156H222M222 156L216 151M222 156L216 161" stroke="#1358B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
             <rect x="228" y="16" width="178" height="186" rx="14" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.8"/>
             <text x="240" y="34" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.06em">3. FINAL AI PROMPT STACK</text>
             <rect x="240" y="43" width="154" height="24" rx="7" fill="#E3EFFC"/>
@@ -1005,20 +1022,20 @@
         </div>
       </section>
 
-      <!-- 02: BEFORE VS AFTER TRIM -->
+      <!-- 02: BEFORE VS AFTER TRIM + BALANCED NOTE -->
       <section class="card">
         <span class="eyebrow"><span class="lang-id">02 · BEFORE VS AFTER</span><span class="lang-en">02 · BEFORE VS. AFTER</span></span>
-        <h2><span class="lang-id">Bedanya Entry Boros vs Ramping</span><span class="lang-en">Bloated Prose vs. Lean Bullets</span></h2>
-        <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Fakta sama persis, tapi versi bullet hemat <strong>65% token</strong> dan jauh lebih patuh diikuti AI.</p>
-        <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Exact same facts, <strong>65% fewer tokens</strong>, and much higher LLM recall.</p>
+        <h2><span class="lang-id">Pangkas Basa-Basi Biar Hemat Token</span><span class="lang-en">Cutting Fluff vs. Keeping It Lean</span></h2>
+        <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Fakta sama persis, tapi versi rapi hemat <strong>65% token</strong> tanpa membuang detail penting.</p>
+        <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Exact same facts, <strong>65% fewer tokens</strong>—without losing a single useful detail.</p>
 
         <div class="ba-grid">
           <div class="ba-box bad">
-            <div class="ba-head"><span>✕ Before (Prose Wall)</span><span>~135 tokens</span></div>
+            <div class="ba-head"><span>⚠ Before (Fluffy / Bloated)</span><span>~135 tokens</span></div>
             <div class="ba-text">The Chaldea Cafeteria is an incredibly popular and bustling communal dining area located inside the main Chaldea facility where Masters and Servants alike gather at all hours of the day and night to enjoy delicious, freshly prepared hot meals that are completely free of charge. It is famously run by EMIYA and his dedicated kitchen staff, who make sure nobody goes hungry between dangerous Rayshift missions. During lunchtime it gets very noisy and chaotic, while late at night the lighting dims and it becomes a cozy, peaceful spot for quiet conversations over coffee.</div>
           </div>
           <div class="ba-box good">
-            <div class="ba-head"><span>✓ After (Clean Bullets)</span><span>~48 tokens</span></div>
+            <div class="ba-head"><span>✓ After (Lean Bullets)</span><span>~48 tokens</span></div>
             <div class="ba-text">&lt;location&gt;
 # Chaldea Cafeteria
 - 24/7 communal dining hall in Chaldea HQ; free hot meals &amp; coffee.
@@ -1026,6 +1043,11 @@
 - Vibe: loud/chaotic at lunch; dim and quiet late at night.
 &lt;/location&gt;</div>
           </div>
+        </div>
+
+        <div class="tip-note">
+          <span class="lang-id"><strong>Catatan:</strong> Nulis pakai paragraf (non-bullet) itu <strong>nggak salah</strong> kok! LLM modern tetap paham paragraf rapi—malah cocok buat ngejelasin suasana, nuansa emosi, atau dinamika hubungan. Format bullet cuma lebih disarankan sebagai default karena otomatis memangkas kata basa-basi, lebih hemat token, dan mencegah AI menjiplak kalimat lorebook mentah-mentah ke narasi. Intinya bukan soal bullet atau paragraf, tapi <strong>padat &amp; tanpa basa-basi</strong>.</span>
+          <span class="lang-en"><strong>Note:</strong> Non-bullet prose isn't "wrong"! Modern LLMs read clean paragraphs just fine—and tight prose is actually great for atmosphere, emotional nuance, or subtle relationship dynamics. Bullets are simply recommended as the default because they naturally trim filler words, save tokens, and stop the AI from copying your lorebook's exact wording into its narration. What matters most is <strong>cutting fluff, not the format</strong>.</span>
         </div>
       </section>
 
@@ -1091,8 +1113,8 @@
           <details class="guide-acc">
             <summary><span class="lang-id">💸 Token / API boros &amp; bot lupa chat terbaru</span><span class="lang-en">💸 High token usage &amp; bot ignores latest chat</span></summary>
             <div class="guide-body">
-              <div class="lang-id"><strong>Penyebab:</strong> Terlalu banyak entry Constant, entry terlalu panjang (&gt;350 token), atau 5 entry nyala bareng lewat Recursion.<br><strong>Solusi:</strong> Cek <strong>Pie Chart → Tokens</strong> di Scanner, pangkas jadi bullet singkat, dan taruh Constant di <code class="tag">Order 5–20</code> biar Prompt Caching aktif.</div>
-              <div class="lang-en"><strong>Cause:</strong> Too many Constant entries, long prose walls (&gt;350 tokens), or recursion blowouts.<br><strong>Fix:</strong> Check <strong>Pie Chart → Tokens</strong>, trim to bullets, and keep Constant at <code class="tag">Order 5–20</code> for Prompt Caching.</div>
+              <div class="lang-id"><strong>Penyebab:</strong> Terlalu banyak entry Constant, entry terlalu panjang (&gt;350 token), atau 5 entry nyala bareng lewat Recursion.<br><strong>Solusi:</strong> Cek <strong>Pie Chart → Tokens</strong> di Scanner, pangkas basa-basinya, dan taruh Constant di <code class="tag">Order 5–20</code> biar Prompt Caching aktif.</div>
+              <div class="lang-en"><strong>Cause:</strong> Too many Constant entries, bloated entries (&gt;350 tokens), or recursion blowouts.<br><strong>Fix:</strong> Check <strong>Pie Chart → Tokens</strong>, trim filler, and keep Constant at <code class="tag">Order 5–20</code> for Prompt Caching.</div>
             </div>
           </details>
         </div>
@@ -1137,20 +1159,16 @@
               <text x="26" y="86" fill="#60728A" font-family="Outfit, sans-serif" font-size="8.5" font-weight="700">PRIMARY KEYS (REGEX AUTO-DETECTED)</text>
               <rect x="26" y="92" width="225" height="24" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
               <text x="34" y="108" fill="#1358B0" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">/\bRayshift(?:s|ed|ing)?\b/i</text>
-
               <rect x="260" y="92" width="66" height="24" rx="7" fill="#FEF6E7"/>
               <text x="269" y="107" fill="#C47A19" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Sticky: 3</text>
               <rect x="332" y="92" width="62" height="24" rx="7" fill="#E3EFFC"/>
               <text x="340" y="107" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Ord: 100</text>
-
               <rect x="26" y="128" width="13" height="13" rx="3.5" fill="#1D825A"/>
               <path d="M29.5 134.5L31.8 136.8L35.8 132" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
               <text x="44" y="138" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Prevent Recursion</text>
-
               <rect x="164" y="128" width="13" height="13" rx="3.5" fill="#1D825A"/>
               <path d="M167.5 134.5L169.8 136.8L173.8 132" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
               <text x="182" y="138" fill="#132238" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Match Whole Words</text>
-
               <rect x="26" y="148" width="368" height="16" rx="8" fill="#FDF0EE"/>
               <text x="36" y="159" fill="#D6453A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.8" font-weight="700">★ Put Constant entries in Before Char (Order 5–20) for prompt caching!</text>
             </svg>
@@ -1183,27 +1201,23 @@
               <rect width="420" height="185" rx="14" fill="#FDFBF3"/>
               <rect x="14" y="14" width="392" height="36" rx="11" fill="#1358B0"/>
               <text x="26" y="36" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="10.5" font-weight="700">LUMIVERSE · LOREBOOK ENTRY CHECKS</text>
-
               <rect x="14" y="60" width="392" height="111" rx="12" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.6"/>
               <rect x="26" y="74" width="174" height="36" rx="9" fill="#E8F8F1" stroke="#1D825A" stroke-width="1.4"/>
               <rect x="36" y="85" width="14" height="14" rx="4" fill="#1D825A"/>
               <path d="M39.5 92L42 94.5L46.5 89.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
               <text x="57" y="90" fill="#132238" font-family="Outfit, sans-serif" font-size="10" font-weight="700">Match Whole Words</text>
               <text x="57" y="102" fill="#1D825A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700">Turn ON for Plain keys!</text>
-
               <rect x="210" y="74" width="184" height="36" rx="9" fill="#FDF0EE" stroke="#D6453A" stroke-width="1.4"/>
               <rect x="220" y="85" width="14" height="14" rx="4" fill="#D6453A"/>
               <text x="224.5" y="95.5" fill="#fff" font-family="Outfit, sans-serif" font-size="10" font-weight="700">!</text>
               <text x="241" y="90" fill="#132238" font-family="Outfit, sans-serif" font-size="10" font-weight="700">Use Regex Toggle</text>
               <text x="241" y="102" fill="#D6453A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700">OFF = Plain · ON = /b/i</text>
-
               <rect x="26" y="122" width="114" height="22" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
               <text x="36" y="136" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Sticky / Delay ✓</text>
               <rect x="148" y="122" width="122" height="22" rx="7" fill="#F5F9FE" stroke="#D5E8FA"/>
               <text x="158" y="136" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Prevent Rec: ON</text>
               <rect x="278" y="122" width="116" height="22" rx="7" fill="#FEF6E7"/>
               <text x="288" y="136" fill="#C47A19" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Multi-LB Ready</text>
-
               <text x="28" y="161" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Tip: Full parity with ST (Sticky, Cooldown, Delay, Recursion &amp; Token Budget).</text>
             </svg>
             <div class="visual-cap"><span>Lumiverse Lorebook Cheat-Sheet</span><em>Tap to zoom ⤢</em></div>
@@ -1237,20 +1251,16 @@
               <text x="26" y="38" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="10.5" font-weight="700">JANITOR AI · SCRIPTS / LOREBOOK</text>
               <rect x="282" y="22" width="114" height="24" rx="12" fill="#FFFFFF"/>
               <text x="292" y="37.5" fill="#1358B0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">&lt;&gt; Paste [ ]</text>
-
               <rect x="14" y="64" width="392" height="107" rx="12" fill="#FFFFFF" stroke="#1358B0" stroke-width="1.6"/>
               <rect x="26" y="76" width="115" height="36" rx="9" fill="#E8F8F1" stroke="#1D825A" stroke-width="1.2"/>
               <text x="35" y="91" fill="#1D825A" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Plain Words Only</text>
               <text x="35" y="104" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">Case Sens: OFF</text>
-
               <rect x="149" y="76" width="122" height="36" rx="9" fill="#FEF6E7" stroke="#C47A19" stroke-width="1.2"/>
               <text x="158" y="91" fill="#C47A19" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Message Depth: 1</text>
               <text x="158" y="104" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">Stops bot echo loops</text>
-
               <rect x="279" y="76" width="115" height="36" rx="9" fill="#E3EFFC"/>
               <text x="288" y="91" fill="#1358B0" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Inc. Groups</text>
               <text x="288" y="104" fill="#60728A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5">1 winner / group</text>
-
               <rect x="26" y="124" width="368" height="34" rx="9" fill="#0E1F36"/>
               <text x="37" y="139" fill="#8AC4FF" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">VERIFY IN TEST CHAT:</text>
               <text x="37" y="151" fill="#F6F2E7" font-family="JetBrains Mono, monospace" font-size="9">Show Debug Panel → Changes (see exact fired entries)</text>
@@ -1315,7 +1325,6 @@
   </nav>
 
   <script>
-    // Optional Screenshot Overrides (Built-in illustrated SVGs work out of the box!)
     const GUIDE_IMAGES = { how_to: "", st_setup: "", lumi_setup: "", jai_setup: "" };
     const DRAFT_KEY = 'lb_cafe_draft_v1';
 
@@ -1323,8 +1332,8 @@
     let rawLorebookObj = null, entriesList = [], currentFileName = 'lorebook.json';
     let targetMode = 'lumi-plain', activeFilter = 'all', chartMode = 'health', searchQuery = '';
     let lbMeta = { name: '', description: '' };
-    let lastAuditResults = [], lastScore = 100;
-    const openEntries = new Set();
+    let lastAuditResults = [], lastScore = 100, undoSnapshot = null;
+    const openEntries = new Set(), selectedEntries = new Set();
 
     const BANNED = new Set([
       'eyes','eye','hands','hand','fingers','finger','voice','breathing','breath','lips','mouth','tongue','skin','neck','body','heart','chest','legs','leg','hair','face','head','throat','stomach','back',
@@ -1357,16 +1366,35 @@
     const getProb = e => (e.probability === undefined || e.probability === null) ? 100 : Number(e.probability);
     const isWholeWordsSafe = e => targetMode === 'st' ? (e.matchWholeWords !== false) : (e.matchWholeWords === true);
 
-    // Auto-Save Draft to localStorage
+    // 1-Step Undo Snapshot
+    const undoBtn = document.getElementById('undoBtn');
+    function pushUndo(label) {
+      if (!rawLorebookObj) return;
+      syncRawOrder();
+      undoSnapshot = { raw: JSON.parse(JSON.stringify(rawLorebookObj)), mode: targetMode, label };
+      undoBtn.disabled = false;
+      undoBtn.title = `Undo ${label}`;
+    }
+    undoBtn.addEventListener('click', () => {
+      if (!undoSnapshot) return;
+      const snap = undoSnapshot;
+      undoSnapshot = null; undoBtn.disabled = true; undoBtn.title = 'Undo';
+      targetMode = snap.mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === targetMode));
+      syncModeUI();
+      rawLorebookObj = snap.raw;
+      entriesList = rawLorebookObj?.entries && !Array.isArray(rawLorebookObj.entries) ? Object.values(rawLorebookObj.entries) : (Array.isArray(rawLorebookObj?.entries) ? rawLorebookObj.entries : rawLorebookObj);
+      selectedEntries.clear(); openEntries.clear();
+      updateBulkBar(); updateFileMeta(); saveDraft(); runAudit(); runSim();
+      toast(`Undid: ${snap.label}`);
+    });
+
     function saveDraft() {
       if (!rawLorebookObj) return;
-      try {
-        syncRawOrder();
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ data: rawLorebookObj, fileName: currentFileName, meta: lbMeta, mode: targetMode }));
-      } catch {}
+      try { syncRawOrder(); localStorage.setItem(DRAFT_KEY, JSON.stringify({ data: rawLorebookObj, fileName: currentFileName, meta: lbMeta, mode: targetMode })); } catch {}
     }
 
-    // Visual Guide Cards: Tap-to-Zoom Lightbox + Optional Custom Image Override
+    // Visual Guide Cards: Lightbox + Optional Custom Image Override
     const lightbox = document.getElementById('lightbox'), lightboxInner = document.getElementById('lightboxInner');
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
     document.querySelectorAll('.visual-card[data-img-slot]').forEach(card => {
@@ -1383,14 +1411,8 @@
       });
     });
 
-    // Generic Modal Close Handlers
-    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => {
-      document.getElementById(b.dataset.closeModal).classList.remove('open');
-    }));
-    ['pasteModal', 'newEntryModal'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
-    });
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.closeModal).classList.remove('open')));
+    ['pasteModal', 'newEntryModal'].forEach(id => { const el = document.getElementById(id); el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); }); });
 
     // Pie / Donut Chart Renderer
     function renderPieChart() {
@@ -1437,7 +1459,6 @@
         return `<div class="leg-row"><span class="leg-l"><i class="leg-dot" style="background:${s.color};"></i>${s.label}</span><span class="leg-v">${unit}</span></div>`;
       }).join('');
     }
-
     document.querySelectorAll('.chart-toggle button').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.chart-toggle button').forEach(b => b.classList.remove('active')); btn.classList.add('active');
       chartMode = btn.dataset.chart; renderPieChart();
@@ -1473,19 +1494,17 @@
     lbDescEl.addEventListener('input', () => { lbMeta.description = lbDescEl.value.trim(); syncLbMetaToObj(); saveDraft(); });
 
     function clearWorkspace() {
-      rawLorebookObj = null; entriesList = []; lastAuditResults = []; currentFileName = 'lorebook.json'; lbMeta = { name: '', description: '' };
+      rawLorebookObj = null; entriesList = []; lastAuditResults = []; undoSnapshot = null; undoBtn.disabled = true;
+      currentFileName = 'lorebook.json'; lbMeta = { name: '', description: '' };
       searchQuery = ''; document.getElementById('entrySearch').value = '';
-      openEntries.clear(); hiddenFile.value = '';
+      openEntries.clear(); selectedEntries.clear(); updateBulkBar();
+      hiddenFile.value = ''; mergeFile.value = '';
       localStorage.removeItem(DRAFT_KEY);
-      document.getElementById('simInput').value = '';
-      document.getElementById('simResults').innerHTML = '';
-      document.getElementById('simTokens').textContent = '0 fired · ~0 tokens';
-      document.getElementById('entryList').innerHTML = '';
-      document.getElementById('collisionBox').style.display = 'none';
-      document.getElementById('workspace').style.display = 'none';
-      document.getElementById('lbMetaBox').open = false;
-      populateLbMetaUI();
-      toast('Workspace cleared! Ready for a new lorebook.');
+      document.getElementById('simInput').value = ''; document.getElementById('simBotInput').value = '';
+      document.getElementById('simResults').innerHTML = ''; document.getElementById('simTokens').textContent = '0 fired · ~0 tokens';
+      document.getElementById('entryList').innerHTML = ''; document.getElementById('collisionBox').style.display = 'none';
+      document.getElementById('workspace').style.display = 'none'; document.getElementById('lbMetaBox').open = false;
+      populateLbMetaUI(); toast('Workspace cleared! Ready for a new lorebook.');
     }
 
     function syncRawOrder() {
@@ -1511,6 +1530,72 @@
       entriesList.splice(fromIdx, 1); entriesList.splice(toIdx, 0, entry);
       syncRawOrder(); saveDraft(); runAudit(); runSim();
     }
+
+    function cloneEntry(entry) {
+      pushUndo('Clone Entry');
+      const copy = JSON.parse(JSON.stringify(entry));
+      const baseTitle = copy.comment || copy.name || `Entry #${copy.uid}`;
+      copy.comment = baseTitle + ' (Copy)';
+      if ('name' in copy) copy.name = copy.comment;
+      const idx = entriesList.indexOf(entry);
+      entriesList.splice(idx + 1, 0, copy);
+      syncRawOrder(); openEntries.add(copy); saveDraft(); updateFileMeta(); runAudit(); runSim();
+      toast(`Cloned "${baseTitle}"!`);
+    }
+
+    // Bulk Selection Bar
+    function updateBulkBar() {
+      const bar = document.getElementById('bulkBar');
+      const count = selectedEntries.size;
+      bar.classList.toggle('show', count > 0);
+      document.getElementById('bulkCount').textContent = `${count} selected`;
+    }
+    document.getElementById('bulkClearBtn').addEventListener('click', () => { selectedEntries.clear(); updateBulkBar(); runAudit(); });
+    document.getElementById('selectAllBtn').addEventListener('click', () => {
+      const vis = getFilteredResults().map(r => r.entry);
+      const allSel = vis.length > 0 && vis.every(e => selectedEntries.has(e));
+      if (allSel) vis.forEach(e => selectedEntries.delete(e));
+      else vis.forEach(e => selectedEntries.add(e));
+      updateBulkBar(); runAudit();
+    });
+    document.getElementById('bulkGroupBtn').addEventListener('click', () => {
+      const g = prompt('Set Inclusion Group for selected entries (leave blank to clear):', '');
+      if (g === null) return;
+      pushUndo('Bulk Set Group');
+      selectedEntries.forEach(e => { e.group = g.trim(); });
+      saveDraft(); runAudit(); runSim(); toast(`Updated group on ${selectedEntries.size} entries!`);
+    });
+    document.getElementById('bulkOrderBtn').addEventListener('click', () => {
+      const val = prompt('Set Order number for selected entries (e.g. 90, 120):', '100');
+      if (val === null || isNaN(Number(val))) return;
+      pushUndo('Bulk Set Order');
+      selectedEntries.forEach(e => { e.order = Number(val); });
+      saveDraft(); runAudit(); runSim(); toast(`Set Order = ${val} on ${selectedEntries.size} entries!`);
+    });
+    document.getElementById('bulkDepthBtn').addEventListener('click', () => {
+      const val = prompt('Set Message Depth for selected entries (1 = user-only, 3 = default):', '3');
+      if (val === null || isNaN(Number(val))) return;
+      pushUndo('Bulk Set Depth');
+      const d = Math.max(1, Number(val));
+      selectedEntries.forEach(e => { e.depth = d; });
+      saveDraft(); runAudit(); runSim(); toast(`Set Depth = ${d} on ${selectedEntries.size} entries!`);
+    });
+    document.getElementById('bulkToggleBtn').addEventListener('click', () => {
+      pushUndo('Bulk Enable/Disable');
+      const arr = [...selectedEntries];
+      const anyEnabled = arr.some(e => !(e.disable || e.enabled === false));
+      arr.forEach(e => { e.disable = anyEnabled; if ('enabled' in e) e.enabled = !anyEnabled; });
+      saveDraft(); runAudit(); runSim(); toast(anyEnabled ? `Disabled ${arr.length} entries` : `Enabled ${arr.length} entries`);
+    });
+    document.getElementById('bulkDelBtn').addEventListener('click', () => {
+      if (!confirm(`Delete ${selectedEntries.size} selected entries?`)) return;
+      pushUndo('Bulk Delete');
+      entriesList = entriesList.filter(e => !selectedEntries.has(e));
+      selectedEntries.forEach(e => openEntries.delete(e));
+      selectedEntries.clear();
+      syncRawOrder(); updateBulkBar(); saveDraft(); updateFileMeta(); runAudit(); runSim();
+      toast('Deleted selected entries!');
+    });
 
     // Smart Content-Based Suggestions
     function extractContentSuggestions(entry, existingKeys) {
@@ -1656,35 +1741,40 @@
       if (entriesList.length) { saveDraft(); runAudit(); runSim(); }
     }));
 
-    // Import / Paste / Sample / New Entry Presets / Clear
-    const hiddenFile = document.getElementById('hiddenFile'), dropzone = document.getElementById('dropzone');
+    // Import / Merge / Paste / Sample / New Entry Presets / Clear
+    const hiddenFile = document.getElementById('hiddenFile'), mergeFile = document.getElementById('mergeFile'), dropzone = document.getElementById('dropzone');
     document.getElementById('importTriggerBtn').addEventListener('click', () => hiddenFile.click());
+    document.getElementById('mergeBtn').addEventListener('click', () => mergeFile.click());
     document.getElementById('pasteTriggerBtn').addEventListener('click', () => {
       document.getElementById('pasteInput').value = '';
       document.getElementById('pasteModal').classList.add('open');
       setTimeout(() => document.getElementById('pasteInput').focus(), 60);
     });
     document.getElementById('pasteLoadBtn').addEventListener('click', () => {
-      const raw = document.getElementById('pasteInput').value.trim();
-      if (!raw) return;
+      const raw = document.getElementById('pasteInput').value.trim(); if (!raw) return;
       loadJSON(raw, 'pasted_lorebook.json');
       document.getElementById('pasteModal').classList.remove('open');
     });
 
+    function extractEntriesFromParsed(data) {
+      if (data?.entries && !Array.isArray(data.entries) && typeof data.entries === 'object') return Object.values(data.entries);
+      if (Array.isArray(data?.entries)) return data.entries;
+      if (Array.isArray(data)) return data;
+      throw new Error('Expected { "entries": {...} } or a JSON array [ ... ].');
+    }
+
     function loadJSON(text, filename, silent = false) {
       try {
         const data = JSON.parse(text);
-        let list = [];
-        if (data?.entries && !Array.isArray(data.entries) && typeof data.entries === 'object') list = Object.values(data.entries);
-        else if (Array.isArray(data?.entries)) list = data.entries;
-        else if (Array.isArray(data)) list = data;
-        else throw new Error('Expected { "entries": {...} } or a JSON array [ ... ].');
+        const list = extractEntriesFromParsed(data);
         rawLorebookObj = data; entriesList = list; currentFileName = filename || 'lorebook.json';
         lbMeta = {
           name: (data?.name || data?.originalData?.name || currentFileName.replace(/\.json$/i, '')).trim(),
           description: (data?.description || data?.originalData?.description || '').trim()
         };
-        openEntries.clear(); populateLbMetaUI();
+        openEntries.clear(); selectedEntries.clear(); updateBulkBar();
+        undoSnapshot = null; undoBtn.disabled = true;
+        populateLbMetaUI();
         document.getElementById('workspace').style.display = 'block';
         if (!silent) saveDraft();
         runAudit(); runSim();
@@ -1692,6 +1782,22 @@
       } catch (e) { alert('JSON Error: ' + e.message); }
     }
     hiddenFile.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => loadJSON(ev.target.result, f.name); r.readAsText(f); hiddenFile.value = ''; });
+    mergeFile.addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          const extra = extractEntriesFromParsed(data);
+          pushUndo('Merge JSON');
+          extra.forEach(item => entriesList.push(JSON.parse(JSON.stringify(item))));
+          syncRawOrder(); saveDraft(); updateFileMeta(); runAudit(); runSim();
+          toast(`Merged +${extra.length} entries from ${f.name}!`);
+        } catch (err) { alert('Merge JSON Error: ' + err.message); }
+      };
+      r.readAsText(f); mergeFile.value = '';
+    });
+
     dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.style.opacity = '0.88'; });
     dropzone.addEventListener('dragleave', () => { dropzone.style.opacity = '1'; });
     dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.style.opacity = '1'; const f = e.dataTransfer.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => loadJSON(ev.target.result, f.name); r.readAsText(f); });
@@ -1705,11 +1811,12 @@
           "1": { uid: 1, comment: "Command Room & Rayshift", key: ["/\\bRayshift(?:s|ed|ing)?\\b/i", "command room", "room", "coffin", "sheba"], keysecondary: [], content: "<location>\n- Central control hub of Chaldea where CHALDEAS and SHEBA monitor Singularities.\n- Masters enter Rayshift coffins here while Mash Kyrielight and Da Vinci oversee deployment.\n</location>", constant: false, selective: true, selectiveLogic: 0, order: 60, preventRecursion: false, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "", disable: false },
           "2": { uid: 2, comment: "Chaldea Cafeteria", key: ["cafeteria", "kitchen", "hq", "dining hall", "emiya"], keysecondary: [], content: "<location>\n- Bright communal dining hall inside Chaldea HQ, staffed by EMIYA and the kitchen team.\n- Serves free hot meals around the clock for Masters and Servants between missions.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 80, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
           "3": { uid: 3, comment: "Da Vinci's Workshop", key: ["workshop", "da vinci", "saint graph", "cafeteria"], keysecondary: [], content: "<location>\n- Cluttered atelier filled with Mystic Codes, mana prisms, and Saint Graph maintenance rigs.\n- Leonardo da Vinci handles equipment upgrades and Spirit Origin diagnostics here.\n</location>", constant: false, selective: false, selectiveLogic: 0, order: 90, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 85, useProbability: true, sticky: 2, cooldown: 0, delay: 0, depth: 3, group: "chaldea_wing", disable: false },
-          "4": { uid: 4, comment: "NPC: Mash Kyrielight", key: ["Mash", "Kyrielight", "shielder", "demi-servant"], keysecondary: [], content: "<npc>\n- Polite, dependable Demi-Servant (Shielder) who calls the Master Senpai.\n- Carries Lord Chaldeas and acts as primary frontline defender during Rayshift missions.\n</npc>", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 3, cooldown: 0, delay: 0, depth: 3, group: "", disable: false }
+          "4": { uid: 4, comment: "NPC: Mash Kyrielight", key: ["Mash", "Kyrielight", "shielder", "demi-servant"], keysecondary: [], content: "<npc>\n- Polite, dependable Demi-Servant (Shielder) who calls the Master Senpai.\n- Carries Lord Chaldeas and acts as primary frontline defender during Rayshift missions.\n</npc>", constant: false, selective: false, selectiveLogic: 0, order: 120, preventRecursion: true, excludeRecursion: false, matchWholeWords: true, probability: 100, useProbability: true, sticky: 3, cooldown: 0, delay: 0, depth: 1, group: "", disable: false }
         }
       };
       loadJSON(JSON.stringify(sample), 'sample_chaldea.json');
       document.getElementById('simInput').value = "We are rayshifting from the command room before heading to the cafeteria";
+      document.getElementById('simBotInput').value = "Mash waved from near Da Vinci's workshop.";
       runSim();
     });
 
@@ -1730,7 +1837,7 @@
       if (!rawLorebookObj) {
         rawLorebookObj = { name: 'New Lorebook', entries: {} }; entriesList = []; currentFileName = 'new_lorebook.json'; lbMeta = { name: 'New Lorebook', description: '' };
         populateLbMetaUI(); document.getElementById('lbMetaBox').open = true; document.getElementById('workspace').style.display = 'block';
-      }
+      } else { pushUndo('Add Entry'); }
       const nextUid = entriesList.length;
       const e = {
         uid: nextUid, displayIndex: nextUid, comment: tpl.comment, key: [...tpl.key], keysecondary: [...tpl.keysecondary],
@@ -1751,14 +1858,17 @@
     });
 
     function deleteEntry(entry) {
+      pushUndo('Delete Entry');
       const idx = entriesList.indexOf(entry); if (idx > -1) entriesList.splice(idx, 1);
-      openEntries.delete(entry); syncRawOrder(); saveDraft(); updateFileMeta(); runAudit(); runSim(); toast('Entry deleted!');
+      openEntries.delete(entry); selectedEntries.delete(entry); updateBulkBar();
+      syncRawOrder(); saveDraft(); updateFileMeta(); runAudit(); runSim(); toast('Entry deleted!');
     }
 
     // Search & Sort Order
     document.getElementById('entrySearch').addEventListener('input', e => { searchQuery = e.target.value.trim().toLowerCase(); runAudit(); });
     document.getElementById('sortOrderBtn').addEventListener('click', () => {
       if (!entriesList.length) return;
+      pushUndo('Sort by Order');
       entriesList.sort((a, b) => (Number(a.order ?? 100) - Number(b.order ?? 100)));
       syncRawOrder(); saveDraft(); runAudit(); toast('Sorted by Order (low → high)!');
     });
@@ -1841,6 +1951,19 @@
       return { entry, title, keys, secKeys, errors, warns, broadRecs, lowKeySuggestions, isNsfw, isConst, tokens, prob, minMsgs, depth, group: getGroup(entry) };
     }
 
+    function getFilteredResults() {
+      return lastAuditResults.filter(r => {
+        if (activeFilter === 'issues' && !(r.errors.length || r.warns.length)) return false;
+        if (activeFilter === 'nsfw' && !r.isNsfw) return false;
+        if (activeFilter === 'clean' && (r.errors.length || r.warns.length)) return false;
+        if (searchQuery) {
+          const hay = (r.title + ' ' + r.keys.join(' ') + ' ' + r.secKeys.join(' ') + ' ' + r.group).toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+    }
+
     function runAudit() {
       const results = entriesList.map(auditEntry);
       const keyMap = new Map();
@@ -1870,22 +1993,13 @@
       } else colBox.style.display = 'none';
 
       const listEl = document.getElementById('entryList'); listEl.innerHTML = '';
-      const filtered = results.filter(r => {
-        if (activeFilter === 'issues' && !(r.errors.length || r.warns.length)) return false;
-        if (activeFilter === 'nsfw' && !r.isNsfw) return false;
-        if (activeFilter === 'clean' && (r.errors.length || r.warns.length)) return false;
-        if (searchQuery) {
-          const hay = (r.title + ' ' + r.keys.join(' ') + ' ' + r.secKeys.join(' ') + ' ' + r.group).toLowerCase();
-          if (!hay.includes(searchQuery)) return false;
-        }
-        return true;
-      });
+      const filtered = getFilteredResults();
       if (!filtered.length) { listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--ink-2);font-size:12.5px;">No entries match this filter.</div>`; return; }
 
       const visibleEntries = filtered.map(r => r.entry), isJai = targetMode === 'jai';
 
       filtered.forEach((r, idx) => {
-        const det = document.createElement('details'); det.className = 'entry';
+        const det = document.createElement('details'); det.className = 'entry' + (selectedEntries.has(r.entry) ? ' selected' : '');
         if (openEntries.has(r.entry) || r.broadRecs.length > 0) det.open = true;
         det.addEventListener('toggle', () => { det.open ? openEntries.add(r.entry) : openEntries.delete(r.entry); });
 
@@ -1905,6 +2019,7 @@
 
         det.innerHTML = `
           <summary>
+            <input type="checkbox" class="ent-chk" ${selectedEntries.has(r.entry) ? 'checked' : ''} aria-label="Select entry" />
             <div class="sum-main"><div class="e-title">${escHtml(r.title)}</div><div class="e-meta">${escHtml(metaBits)}</div></div>
             <div class="sum-right">
               ${badge}
@@ -1943,11 +2058,22 @@
               <label><input type="checkbox" class="ed-er" ${r.entry.excludeRecursion ? 'checked' : ''} /> Exclude Rec</label>
             </div>
             <div class="btn-row" style="margin-top:2px;justify-content:space-between;">
-              <button type="button" class="btn sm mint ed-save">💾 Apply &amp; Re-Scan</button>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn sm mint ed-save">💾 Save</button>
+                <button type="button" class="btn sm ed-clone">📑 Clone</button>
+              </div>
               <button type="button" class="btn sm danger ed-del">🗑 Delete</button>
             </div>
           </div>
         `;
+
+        const chk = det.querySelector('.ent-chk');
+        chk.addEventListener('click', e => e.stopPropagation());
+        chk.addEventListener('change', () => {
+          chk.checked ? selectedEntries.add(r.entry) : selectedEntries.delete(r.entry);
+          det.classList.toggle('selected', chk.checked);
+          updateBulkBar();
+        });
 
         det.querySelector('.mv-up').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveEntry(r.entry, -1, visibleEntries); });
         det.querySelector('.mv-dn').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveEntry(r.entry, 1, visibleEntries); });
@@ -1965,18 +2091,18 @@
           const chips = box.querySelector('.rec-chips');
 
           const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rec-chip rm'; rm.textContent = `✕ Remove "${rec.broadKey}"`;
-          rm.addEventListener('click', () => { setKeys(r.entry, getKeys(r.entry, false).filter(k => k.toLowerCase() !== rec.broadKey.toLowerCase()), false); saveDraft(); runAudit(); runSim(); toast(`Removed "${rec.broadKey}"!`); });
+          rm.addEventListener('click', () => { pushUndo('Smart Fix'); setKeys(r.entry, getKeys(r.entry, false).filter(k => k.toLowerCase() !== rec.broadKey.toLowerCase()), false); saveDraft(); runAudit(); runSim(); toast(`Removed "${rec.broadKey}"!`); });
           chips.appendChild(rm);
 
           [...rec.compounds, ...rec.replacements].slice(0, 4).forEach(sug => {
             const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-chip'; b.textContent = `⇄ Use "${sug}"`;
-            b.addEventListener('click', () => { const cur = getKeys(r.entry, false).filter(k => k.toLowerCase() !== rec.broadKey.toLowerCase()); if (!cur.some(x => x.toLowerCase() === sug.toLowerCase())) cur.push(sug); setKeys(r.entry, cur, false); saveDraft(); runAudit(); runSim(); toast(`Replaced with "${sug}"!`); });
+            b.addEventListener('click', () => { pushUndo('Smart Fix'); const cur = getKeys(r.entry, false).filter(k => k.toLowerCase() !== rec.broadKey.toLowerCase()); if (!cur.some(x => x.toLowerCase() === sug.toLowerCase())) cur.push(sug); setKeys(r.entry, cur, false); saveDraft(); runAudit(); runSim(); toast(`Replaced with "${sug}"!`); });
             chips.appendChild(b);
           });
 
           if (rec.gateWords.length) {
             const g = document.createElement('button'); g.type = 'button'; g.className = 'rec-chip gt'; g.textContent = `🔒 Gate w/ ${rec.gateWords.slice(0, 3).join(', ')}`;
-            g.addEventListener('click', () => { r.entry.selective = true; r.entry.selectiveLogic = 0; const s = getKeys(r.entry, true); rec.gateWords.forEach(gw => { if (!s.some(x => x.toLowerCase() === gw.toLowerCase())) s.push(gw); }); setKeys(r.entry, s, true); saveDraft(); runAudit(); runSim(); toast(`Gated "${rec.broadKey}"!`); });
+            g.addEventListener('click', () => { pushUndo('Gate Key'); r.entry.selective = true; r.entry.selectiveLogic = 0; const s = getKeys(r.entry, true); rec.gateWords.forEach(gw => { if (!s.some(x => x.toLowerCase() === gw.toLowerCase())) s.push(gw); }); setKeys(r.entry, s, true); saveDraft(); runAudit(); runSim(); toast(`Gated "${rec.broadKey}"!`); });
             chips.appendChild(g);
           }
           host.appendChild(box);
@@ -2015,7 +2141,7 @@
           r.entry.excludeRecursion = det.querySelector('.ed-er').checked;
           openEntries.add(r.entry); saveDraft(); runAudit(); runSim(); toast('Saved & re-scanned!');
         });
-
+        det.querySelector('.ed-clone').addEventListener('click', () => cloneEntry(r.entry));
         det.querySelector('.ed-del').addEventListener('click', () => { if (confirm(`Delete "${r.title}"?`)) deleteEntry(r.entry); });
         listEl.appendChild(det);
       });
@@ -2025,7 +2151,7 @@
       document.querySelectorAll('#filterBar .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); activeFilter = p.dataset.filter; runAudit();
     }));
 
-    // Live Chat Simulator
+    // Live Chat Simulator (User + Optional Previous Bot Reply for Depth / Echo Testing)
     function matchKeyAgainst(haystack, key, entry) {
       if (isRegexKey(key)) { if (targetMode === 'lumi-plain' || targetMode === 'jai') return false; const p = parseRegexKey(key); return p && !p.error && p.re.test(haystack); }
       const cs = Boolean(entry.caseSensitive), ww = isWholeWordsSafe(entry);
@@ -2035,10 +2161,13 @@
     }
 
     function runSim() {
-      const text = document.getElementById('simInput').value, turn = Number(document.getElementById('simTurn').value) || 1;
+      const userText = document.getElementById('simInput').value;
+      const botText = document.getElementById('simBotInput').value;
+      const combinedText = userText + (botText.trim() ? '\n' + botText : '');
+      const turn = Number(document.getElementById('simTurn').value) || 1;
       const recOn = document.getElementById('simRecToggle').checked, resBox = document.getElementById('simResults'), tokEl = document.getElementById('simTokens');
       resBox.innerHTML = '';
-      if (!entriesList.length || !text.trim()) { tokEl.textContent = '0 fired · ~0 tokens'; return; }
+      if (!entriesList.length || (!userText.trim() && !botText.trim())) { tokEl.textContent = '0 fired · ~0 tokens'; return; }
 
       const fired = new Map(), blocked = [];
       entriesList.forEach(e => {
@@ -2046,15 +2175,31 @@
         const title = e.comment || e.name || `Entry #${e.uid}`;
         if ((e.useProbability || targetMode === 'jai') && getProb(e) === 0) return;
         if (e.constant) { fired.set(e, { entry: e, title, via: 'constant', key: 'Always On', source: 'Constant' }); return; }
-        const hitKey = getKeys(e, false).find(k => matchKeyAgainst(text, k, e));
-        if (!hitKey) return;
+
+        const d = e.depth !== undefined ? Number(e.depth) : 3;
+        const userHit = userText.trim() ? getKeys(e, false).find(k => matchKeyAgainst(userText, k, e)) : null;
+        const botHit = (!userHit && botText.trim()) ? getKeys(e, false).find(k => matchKeyAgainst(botText, k, e)) : null;
+
+        if (!userHit && !botHit) return;
+        if (botHit && d <= 1) {
+          blocked.push({ title, reason: `🛡️ Blocked bot echo "${botHit}" (Depth 1 = user-only)` });
+          return;
+        }
+
+        const hitKey = userHit || botHit;
+        const scanScope = d <= 1 ? userText : combinedText;
         const minM = getMinMsgs(e);
         if (minM && turn < minM) { blocked.push({ title, reason: `${targetMode === 'jai' ? 'Min Messages' : 'Delay'} (${turn}/${minM})` }); return; }
         const sec = getKeys(e, true);
-        if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(text, sk, e))) {
+        if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(scanScope, sk, e))) {
           blocked.push({ title, reason: `Matched "${hitKey}" · gated by Secondary Keys` }); return;
         }
-        fired.set(e, { entry: e, title, via: 'chat', key: hitKey, source: 'Your chat message' });
+        fired.set(e, {
+          entry: e, title,
+          via: userHit ? 'chat' : 'bot',
+          key: hitKey,
+          source: userHit ? 'Your chat message' : `Previous bot reply (Depth ${d}${targetMode === 'jai' ? ' · Echo!' : ''})`
+        });
       });
 
       let recCount = 0;
@@ -2068,7 +2213,7 @@
             if (hitKey) {
               const minM = getMinMsgs(e); if (minM && turn < minM) break;
               const sec = getKeys(e, true);
-              if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(text + '\n' + src.entry.content, sk, e))) break;
+              if (e.selective && sec.length > 0 && !sec.some(sk => matchKeyAgainst(combinedText + '\n' + src.entry.content, sk, e))) break;
               fired.set(e, { entry: e, title, via: 'recursion', key: hitKey, source: `Chained from "${src.title}"` });
               recCount++; break;
             }
@@ -2097,9 +2242,10 @@
       [...fired.values()].sort((a, b) => (b.entry.order ?? 0) - (a.entry.order ?? 0)).forEach(f => {
         tokens += Math.ceil((f.entry.content || '').length / 4);
         const prob = getProb(f.entry), probTag = prob < 100 ? `<span class="badge warn">${prob}%</span>` : '';
-        const card = document.createElement('div');
-        card.className = 'sim-card ' + (f.via === 'recursion' ? 'rec' : 'direct');
-        card.innerHTML = `<div class="sim-main"><div class="sim-title">${f.via === 'recursion' ? '🔗 ' : (f.via === 'constant' ? '★ ' : '✓ ')}${escHtml(f.title)}</div><div class="sim-sub">${escHtml(f.source)}</div></div><div class="sim-tags">${probTag}<code class="tag">${escHtml(f.key)}</code></div>`;
+        const cls = f.via === 'recursion' ? 'rec' : (f.via === 'bot' ? 'bot' : 'direct');
+        const icon = f.via === 'recursion' ? '🔗 ' : (f.via === 'constant' ? '★ ' : (f.via === 'bot' ? '💬 ' : '✓ '));
+        const card = document.createElement('div'); card.className = 'sim-card ' + cls;
+        card.innerHTML = `<div class="sim-main"><div class="sim-title">${icon}${escHtml(f.title)}</div><div class="sim-sub">${escHtml(f.source)}</div></div><div class="sim-tags">${probTag}<code class="tag">${escHtml(f.key)}</code></div>`;
         resBox.appendChild(card);
       });
 
@@ -2117,6 +2263,7 @@
       tokEl.textContent = `${fired.size} fired · ~${tokens} tokens`;
     }
     document.getElementById('simInput').addEventListener('input', runSim);
+    document.getElementById('simBotInput').addEventListener('input', runSim);
     document.getElementById('simTurn').addEventListener('input', runSim);
     document.getElementById('simRecToggle').addEventListener('change', runSim);
 
@@ -2132,18 +2279,21 @@
       });
     }
 
-    // 1-Click Tools & Export
-    document.getElementById('fixWW').addEventListener('click', () => { entriesList.forEach(e => { e.matchWholeWords = true; e.caseSensitive = false; }); saveDraft(); runAudit(); runSim(); toast('Match Whole Words = ON!'); });
+    // 1-Click Tools & Export (All Undo-Protected!)
+    document.getElementById('fixWW').addEventListener('click', () => { pushUndo('Whole Words'); entriesList.forEach(e => { e.matchWholeWords = true; e.caseSensitive = false; }); saveDraft(); runAudit(); runSim(); toast('Match Whole Words = ON!'); });
     document.getElementById('fixDupes').addEventListener('click', () => {
+      pushUndo('Remove Dupes');
       let n = 0; entriesList.forEach(e => { const seen = new Set(), out = []; getKeys(e, false).forEach(k => { const norm = k.replace(/^\/|\\b|\/[gimsuy]*$/gi, '').toLowerCase().trim(); if (seen.has(norm)) { n++; return; } seen.add(norm); out.push(k); }); setKeys(e, out, false); });
       saveDraft(); runAudit(); runSim(); toast(`Removed ${n} duplicates!`);
     });
     document.getElementById('toPlain').addEventListener('click', () => {
+      pushUndo('Convert to Plain');
       convertAllToPlain();
       if (targetMode !== 'jai') { targetMode = 'lumi-plain'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'lumi-plain')); syncModeUI(); }
       saveDraft(); runAudit(); runSim(); toast('Converted to plain words!');
     });
     document.getElementById('toSmartRegex').addEventListener('click', () => {
+      pushUndo('Convert to Regex');
       entriesList.forEach(e => {
         const keys = getKeys(e, false), exRx = keys.filter(isRegexKey), pl = keys.filter(k => !isRegexKey(k));
         if (!pl.length) return;
@@ -2158,6 +2308,7 @@
       saveDraft(); runAudit(); runSim(); toast('Smart-compressed to Regex!');
     });
     document.getElementById('fixNsfw').addEventListener('click', () => {
+      pushUndo('Harden NSFW');
       const sec = ['cock','dick','pussy','cunt','cum','orgasm','thrust','fuck','moan','nipple']; let c = 0;
       entriesList.forEach(e => {
         if (e.constant) return;
@@ -2172,6 +2323,7 @@
       saveDraft(); runAudit(); runSim(); toast(c ? `Hardened ${c} NSFW entries!` : 'No NSFW entries found.');
     });
     document.getElementById('fixJai').addEventListener('click', () => {
+      pushUndo('JAI Ready');
       convertAllToPlain();
       entriesList.forEach(e => { e.matchWholeWords = true; e.caseSensitive = false; e.sticky = 0; if (!e.depth || Number(e.depth) > 5) e.depth = 3; });
       targetMode = 'jai'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'jai')); syncModeUI();
