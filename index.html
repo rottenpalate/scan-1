@@ -1261,36 +1261,71 @@ document.getElementById('expJaiDl').addEventListener('click',()=>{const l=getExp
 document.getElementById('expJaiCp').addEventListener('click',()=>navigator.clipboard.writeText(JSON.stringify(buildJaiArrayPayload(getExportTargets()),null,2)).then(()=>toast('Copied JAI [] JSON')));
 document.getElementById('expJsDl').addEventListener('click',()=>{const l=getExportTargets(),rt=document.getElementById('expJsRoute').value,dl=`${getBaseSlug()}${exportScope==='selected'?'_selected_'+l.length:''}_jai_script.js`;triggerDownload(buildJaiAdvancedJs(l,rt),dl,'text/javascript');});
 document.getElementById('expJsCp').addEventListener('click',()=>navigator.clipboard.writeText(buildJaiAdvancedJs(getExportTargets(),document.getElementById('expJsRoute').value)).then(()=>toast('Copied JAI .js script')));
-
 /* ============================================================
-   SAFE UNIVERSAL PARSER: .json, .txt, & JAI Advanced Script .js
+   SAFE UNIVERSAL PARSER v2: .json, .txt, & JAI Advanced .js
+   (Balanced-brace static lexer — ZERO eval(), supports branching!)
    ============================================================ */
 function jsSkipWsComments(src,i){const n=src.length;while(i<n){const c=src[i];if(c===' '||c==='\t'||c==='\n'||c==='\r')i++;else if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;}else if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;}else break;}return i;}
 function jsReadString(src,i){const q=src[i++];let out='';const n=src.length;while(i<n){const c=src[i++];if(c==='\\'){if(i>=n)break;const nx=src[i++];if(nx==='n')out+='\n';else if(nx==='r')out+='\r';else if(nx==='t')out+='\t';else if(nx==='u'){const h=src.slice(i,i+4);if(/^[0-9a-fA-F]{4}$/.test(h)){out+=String.fromCharCode(parseInt(h,16));i+=4;}else out+='u';}else if(nx!=='\n')out+=nx;}else if(c===q)return{val:out,i};else out+=c;}return{val:out,i};}
+function jsReadRegex(src,i){let out='/',inChar=false;i++;const n=src.length;while(i<n){const c=src[i++];out+=c;if(c==='\\'){if(i<n)out+=src[i++];continue;}if(c==='[')inChar=true;else if(c===']')inChar=false;else if(c==='/'&&!inChar){let fl='';while(i<n&&/[gimsuy]/.test(src[i]))fl+=src[i++];return{val:out+fl,i};}}return{val:out,i};}
+function jsReadBalanced(src,openIdx,openCh,closeCh){let d=0,i=openIdx;const n=src.length;while(i<n){const c=src[i];if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;continue;}if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;continue;}if(c===openCh)d++;else if(c===closeCh){d--;if(d===0)return{inner:src.slice(openIdx+1,i),end:i+1};}i++;}return null;}
 function jsSkipUnknown(src,i){const n=src.length;let dP=0,dB=0,dC=0;while(i<n){i=jsSkipWsComments(src,i);const c=src[i];if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}if((c===','||c==='}'||c===']')&&dP===0&&dB===0&&dC===0)break;if(c==='(')dP++;else if(c===')')dP=Math.max(0,dP-1);else if(c==='[')dB++;else if(c===']')dB=Math.max(0,dB-1);else if(c==='{')dC++;else if(c==='}')dC=Math.max(0,dC-1);i++;}return i;}
-function jsParseValue(src,i){
+function jsParseValue(src,i,strVars){
   i=jsSkipWsComments(src,i);const c=src[i];
-  if(c==='"'||c==="'"||c==='`'){let r=jsReadString(src,i),str=r.val;i=r.i;while(true){const j=jsSkipWsComments(src,i);if(src[j]==='+'){const k=jsSkipWsComments(src,j+1);if(src[k]==='"'||src[k]==="'"||src[k]==='`'){const nx=jsReadString(src,k);str+=nx.val;i=nx.i;continue;}}break;}return{val:str,i};}
-  if(c==='['){i++;const arr=[];while(i<src.length){i=jsSkipWsComments(src,i);if(src[i]===']'){i++;break;}const it=jsParseValue(src,i);if(it.i===i){i++;continue;}if(it.val!==undefined)arr.push(it.val);i=jsSkipWsComments(src,it.i);if(src[i]===',')i++;else if(src[i]===']'){i++;break;}}return{val:arr,i};}
-  if(c==='{'){i++;const obj={};while(i<src.length){i=jsSkipWsComments(src,i);if(src[i]==='}'){i++;break;}let key='';if(src[i]==='"'||src[i]==="'"||src[i]==='`'){const kr=jsReadString(src,i);key=kr.val;i=kr.i;}else{const m=src.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/);if(!m){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}key=m[0];i+=key.length;}i=jsSkipWsComments(src,i);if(src[i]!==':'){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}i++;const vr=jsParseValue(src,i);if(vr.val!==undefined)obj[key]=vr.val;i=jsSkipWsComments(src,vr.i);if(src[i]===',')i++;else if(src[i]==='}'){i++;break;}}return{val:obj,i};}
+  if(c==='"'||c==="'"||c==='`'){let r=jsReadString(src,i),str=r.val;i=r.i;while(true){const j=jsSkipWsComments(src,i);if(src[j]==='+'){const k=jsSkipWsComments(src,j+1);if(src[k]==='"'||src[k]==="'"||src[k]==='`'){const nx=jsReadString(src,k);str+=nx.val;i=nx.i;continue;}const vm=src.slice(k).match(/^[A-Za-z_$][A-Za-z0-9_$]*/);if(vm&&strVars&&vm[0] in strVars){str+=strVars[vm[0]];i=k+vm[0].length;continue;}}break;}return{val:str,i};}
+  if(c==='/'&&src[i+1]!=='/'&&src[i+1]!=='*')return jsReadRegex(src,i);
+  if(c==='['){i++;const arr=[];while(i<src.length){i=jsSkipWsComments(src,i);if(src[i]===']'){i++;break;}const it=jsParseValue(src,i,strVars);if(it.i===i){i++;continue;}if(it.val!==undefined)arr.push(it.val);i=jsSkipWsComments(src,it.i);if(src[i]===',')i++;else if(src[i]===']'){i++;break;}}return{val:arr,i};}
+  if(c==='{'){i++;const obj={};while(i<src.length){i=jsSkipWsComments(src,i);if(src[i]==='}'){i++;break;}let key='';if(src[i]==='"'||src[i]==="'"||src[i]==='`'){const kr=jsReadString(src,i);key=kr.val;i=kr.i;}else{const m=src.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/);if(!m){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}key=m[0];i+=key.length;}i=jsSkipWsComments(src,i);if(src[i]!==':'){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}i++;const vr=jsParseValue(src,i,strVars);if(vr.val!==undefined)obj[key]=vr.val;i=jsSkipWsComments(src,vr.i);if(src[i]===',')i++;else if(src[i]==='}'){i++;break;}}return{val:obj,i};}
   if(src.startsWith('true',i)&&!/[A-Za-z0-9_$]/.test(src[i+4]||''))return{val:true,i:i+4};
   if(src.startsWith('false',i)&&!/[A-Za-z0-9_$]/.test(src[i+5]||''))return{val:false,i:i+5};
   if(src.startsWith('null',i)&&!/[A-Za-z0-9_$]/.test(src[i+4]||''))return{val:null,i:i+4};
   if(src.startsWith('undefined',i)&&!/[A-Za-z0-9_$]/.test(src[i+9]||''))return{val:undefined,i:i+9};
   const nm=src.slice(i).match(/^-?\d+(?:\.\d+)?/);if(nm)return{val:Number(nm[0]),i:i+nm[0].length};
+  const im=src.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/);if(im&&strVars&&im[0] in strVars){const nx=jsSkipWsComments(src,i+im[0].length);if(src[nx]!=='(')return{val:strVars[im[0]],i:i+im[0].length};}
   return{val:undefined,i:jsSkipUnknown(src,i)};
 }
-function normalizeJsEntry(o,idx){
+
+function jsEvalStringExpr(expr,strVars){
+  let i=0,out='',n=expr.length;
+  while(i<n){
+    i=jsSkipWsComments(expr,i);const c=expr[i];if(!c)break;
+    if(c==='"'||c==="'"||c==='`'){const r=jsReadString(expr,i);out+=r.val;i=r.i;continue;}
+    if(c==='+'){i++;continue;}
+    const vm=expr.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/);
+    if(vm){if(strVars&&vm[0] in strVars)out+=strVars[vm[0]];i+=vm[0].length;continue;}
+    i++;
+  }
+  return out.trim();
+}
+
+function jsCollectVars(src){
+  const strVars={},arrVars={},boolVars={};
+  const declRe=/\b(?:var|let|const)\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=/g;let m;
+  while((m=declRe.exec(src))!==null){
+    const name=m[1],pos=jsSkipWsComments(src,declRe.lastIndex),c=src[pos];
+    if(c==='"'||c==="'"||c==='`'){const r=jsParseValue(src,pos,strVars);if(typeof r.val==='string'&&r.val.trim())strVars[name]=r.val;}
+    else if(c==='['){const b=jsReadBalanced(src,pos,'[',']');if(b){const r=jsParseValue(src,pos,strVars);if(Array.isArray(r.val)&&r.val.length&&r.val.every(x=>typeof x==='string'))arrVars[name]=r.val.map(x=>x.trim()).filter(Boolean);}}
+    else{
+      const semi=src.indexOf(';',pos),nl=src.indexOf('\n',pos),end=semi>-1&&(nl===-1||semi<nl+160)?semi:(nl>-1?nl:Math.min(src.length,pos+240));
+      const expr=src.slice(pos,end);
+      if(/\.includes\(|\.test\(|\.indexOf\(|\bhasAny|\bhasAll/.test(expr))boolVars[name]=expr;
+    }
+  }
+  return{strVars,arrVars,boolVars};
+}
+
+function normalizeJsEntry(o,idx,fallbackName){
   if(!o||typeof o!=='object'||Array.isArray(o))return null;
-  const rawKeys=o.keywords??o.keys??o.key??o.triggers??o.keywords_any??null;
-  const hasContent=['personality','scenario','content','text','entry','summary','description','example_dialogs'].some(k=>typeof o[k]==='string'&&o[k].trim());
+  const rawKeys=o.keywords??o.keys??o.key??o.triggers??o.trigger??o.words??o.kw??o.patterns??o.regex??o.terms??o.keywords_any??null;
+  const cFields=['personality','scenario','content','text','entry','summary','description','desc','outcome','effect','event','lore','note','prompt','body','injection','append','example_dialogs'];
+  const hasContent=cFields.some(k=>typeof o[k]==='string'&&o[k].trim());
   const isConst=Boolean(o.constant||o.alwaysOn||o.always_on);if(!hasContent||(!rawKeys&&!isConst))return null;
   let keys=Array.isArray(rawKeys)?rawKeys.map(x=>String(x).trim()).filter(Boolean):(typeof rawKeys==='string'?rawKeys.split(',').map(x=>x.trim()).filter(Boolean):[]),hadWildcard=false;
   keys=keys.map(k=>{if(k.endsWith('*')&&!isRegexKey(k)){hadWildcard=true;return k.slice(0,-1).trim();}return k;}).filter(Boolean);
   const parts=[];
   if(typeof o.personality==='string'&&o.personality.trim())parts.push(o.personality.trim());
   if(typeof o.scenario==='string'&&o.scenario.trim())parts.push((parts.length?'[Scenario]\n':'')+o.scenario.trim());
-  ['content','entry','text','summary','description'].forEach(k=>{if(!parts.length&&typeof o[k]==='string'&&o[k].trim())parts.push(o[k].trim());});
+  cFields.forEach(k=>{if(k==='personality'||k==='scenario')return;if(!parts.length&&typeof o[k]==='string'&&o[k].trim())parts.push(o[k].trim());});
   let secKeys=[],logic=0,selective=Boolean(o.selective);const toArr=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):(typeof v==='string'?v.split(',').map(x=>x.trim()).filter(Boolean):[]);
   if(o.keysecondary||o.secondary_keys||o.secondary)secKeys=toArr(o.keysecondary??o.secondary_keys??o.secondary);
   else if(o.requireAll||o.andAll){secKeys=toArr(o.requireAll??o.andAll);logic=3;selective=true;}
@@ -1302,29 +1337,155 @@ function normalizeJsEntry(o,idx){
   let prob=100;const rawP=o.probability??o.chance;if(rawP!==undefined&&rawP!==null){if(typeof rawP==='string'&&rawP.includes('%'))prob=parseFloat(rawP)||100;else{const p=Number(rawP);if(!isNaN(p))prob=(p>0&&p<=1)?Math.round(p*100):Math.round(p);}}prob=Math.max(0,Math.min(100,prob));
   let order=100;if(o.order!==undefined&&!isNaN(Number(o.order)))order=Number(o.order);else if(o.priority!==undefined&&!isNaN(Number(o.priority))){const pr=Number(o.priority);order=pr>=1&&pr<=5?({5:10,4:50,3:100,2:150,1:200}[pr]||100):pr;}
   const minM=Math.max(0,Number(o.minMessages??o.delay??0)||0);
-  const title=String(o.comment??o.name??o.title??(keys[0]?`Entry: ${keys[0]}`:`JS Entry #${idx+1}`)).trim();
+  const title=String(o.comment??o.name??o.title??fallbackName??(keys[0]?`Entry: ${keys[0]}`:`JS Entry #${idx+1}`)).trim();
   const group=String(o.group??o.inclusionGroup??o.category??o.tag??'').trim();
   const pos=o.target==='scenario'||(o.scenario&&!o.personality)?0:1;
   return{entry:{uid:idx,displayIndex:idx,comment:title,key:keys,keysecondary:secKeys,content:parts.join('\n\n'),constant:isConst,selective,selectiveLogic:logic,order,position:pos,role:0,outletName:'',disable:Boolean(o.disable||o.enabled===false),excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:prob,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:o.wholeWord!==false,caseSensitive:Boolean(o.caseSensitive),sticky:targetMode==='jai'?0:2,cooldown:0,delay:minM,minMessages:minM,group,groupWeight:Number(o.groupWeight??100),groupOverride:Boolean(o.groupOverride),useGroupScoring:false},hadWildcard,hadShifts:Boolean(Array.isArray(o.shifts)&&o.shifts.length)};
 }
+
+function jsExtractCondInfo(cond,ctx,seenVars){
+  const keys=[];let minMsgs=0,expanded=cond;seenVars=seenVars||new Set();
+  // Resolve boolean condition variables declared earlier (e.g. var isSacrifice = ...)
+  Object.keys(ctx.boolVars).forEach(v=>{
+    if(seenVars.has(v))return;
+    if(new RegExp(`\\b${v}\\b`).test(cond)){seenVars.add(v);expanded+=' '+ctx.boolVars[v];}
+  });
+  // .includes('...') / .indexOf('...') / .startsWith('...')
+  let m;const incRe=/\.(?:includes|indexOf|startsWith)\(\s*(['"`])((?:\\.|(?!\1).)+)\1/g;
+  while((m=incRe.exec(expanded))!==null){const k=m[2].trim();if(k.length>=2)keys.push(k);}
+  // /regex/flags.test(...)
+  const rxRe=/\/((?:\\.|\[(?:\\.|[^\]])*\]|[^/\\\n])+)\/([gimsuy]*)\s*\.test\(/g;
+  while((m=rxRe.exec(expanded))!==null){keys.push(`/${m[1]}/${m[2]}`);}
+  // Inline arrays passed to helpers like hasAny(lastMessage, ["a","b"])
+  const arrRe=/\[\s*(?:['"`](?:\\.|[^'"`\\])+['"`]\s*,?\s*)+\]/g;
+  while((m=arrRe.exec(expanded))!==null){const parsed=jsParseValue(m[0],0,ctx.strVars);if(Array.isArray(parsed.val))parsed.val.forEach(x=>{if(typeof x==='string'&&x.trim().length>=2)keys.push(x.trim());});}
+  // Variable arrays like sacrificeKeys.some(...)
+  Object.keys(ctx.arrVars).forEach(v=>{if(new RegExp(`\\b${v}\\b`).test(expanded))ctx.arrVars[v].forEach(k=>{if(k.length>=2)keys.push(k);});});
+  // Message count gates: message_count >= 5
+  const mc=expanded.match(/(?:message_count|messageCount|msgCount|messages|turn)\s*(>=|>|==|===)\s*(\d+)/);
+  if(mc){const n=Number(mc[2]);minMsgs=mc[1]==='>'?n+1:n;}
+  return{keys:[...new Set(keys)],minMsgs};
+}
+
+function jsStripInnerIfs(body){
+  let out='',i=0,n=body.length;
+  while(i<n){
+    const c=body[i];
+    if(c==='"'||c==="'"||c==='`'){const r=jsReadString(body,i);out+=body.slice(i,r.i);i=r.i;continue;}
+    if(c==='/'&&body[i+1]==='/'){const st=i;i+=2;while(i<n&&body[i]!=='\n')i++;out+=body.slice(st,i);continue;}
+    if(c==='/'&&body[i+1]==='*'){const st=i;i+=2;while(i<n&&!(body[i]==='*'&&body[i+1]==='/'))i++;i+=2;out+=body.slice(st,i);continue;}
+    if(body.slice(i).match(/^if\s*\(/)){
+      const pStart=body.indexOf('(',i),p=jsReadBalanced(body,pStart,'(',')');
+      if(p){const bStart=jsSkipWsComments(body,p.end);if(body[bStart]==='{'){const b=jsReadBalanced(body,bStart,'{','}');if(b){i=b.end;continue;}}}
+    }
+    out+=c;i++;
+  }
+  return out;
+}
+
+function jsExtractBodyContent(body,ctx){
+  const direct=jsStripInnerIfs(body),chunks=[];let hasScenario=false,hasPers=false;
+  const assRe=/\b(personality|scenario|content|lore|injection|output|eventText)\s*\+?=\s*/g;let m;
+  while((m=assRe.exec(direct))!==null){
+    const field=m[1];let end=assRe.lastIndex,dP=0,dB=0;
+    while(end<direct.length){
+      const ch=direct[end];
+      if(ch==='"'||ch==="'"||ch==='`'){end=jsReadString(direct,end).i;continue;}
+      if(ch==='(')dP++;else if(ch===')')dP=Math.max(0,dP-1);else if(ch==='[')dB++;else if(ch===']')dB=Math.max(0,dB-1);
+      if(ch===';'&&dP===0&&dB===0)break;
+      end++;
+    }
+    const val=jsEvalStringExpr(direct.slice(assRe.lastIndex,end),ctx.strVars);
+    if(val){chunks.push(val);if(field==='scenario')hasScenario=true;if(field==='personality')hasPers=true;}
+    assRe.lastIndex=end+1;
+  }
+  // Also catch .push("...") style appends
+  const pushRe=/\.push\s*\(/g;
+  while((m=pushRe.exec(direct))!==null){
+    const p=jsReadBalanced(direct,pushRe.lastIndex-1,'(',')');
+    if(p){const val=jsEvalStringExpr(p.inner,ctx.strVars);if(val&&val.length>12)chunks.push(val);}
+  }
+  return{text:[...new Set(chunks)].join('\n\n'),pos:(hasScenario&&!hasPers)?0:1};
+}
+
+function jsPrevComment(src,idx){
+  const before=src.slice(Math.max(0,idx-160),idx).trimEnd();
+  const lines=before.split('\n'),last=lines[lines.length-1].trim();
+  const m=last.match(/^\/\/\s*(.+)/);
+  return m?m[1].replace(/[-=]{2,}/g,'').trim().slice(0,52):'';
+}
+
+function jsWalkIfBranches(src,ctx,parent,out){
+  let i=0,n=src.length;
+  while(i<n){
+    const c=src[i];
+    if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}
+    if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;continue;}
+    const isIf=/^if\s*\(/.test(src.slice(i))&&(i===0||!/[A-Za-z0-9_$]/.test(src[i-1]));
+    if(isIf){
+      const label=jsPrevComment(src,i);
+      const pStart=src.indexOf('(',i),p=jsReadBalanced(src,pStart,'(',')');
+      if(!p){i++;continue;}
+      const bStart=jsSkipWsComments(src,p.end);
+      if(src[bStart]!=='{'){i=p.end;continue;}
+      const b=jsReadBalanced(src,bStart,'{','}');
+      if(!b){i=p.end;continue;}
+      const info=jsExtractCondInfo(p.inner,ctx);
+      const direct=jsExtractBodyContent(b.inner,ctx);
+      const allKeys=info.keys.length?info.keys:[];
+      const secKeys=parent&&parent.keys.length&&allKeys.length?parent.keys.filter(k=>!allKeys.includes(k)):[];
+      const useKeys=allKeys.length?allKeys:(parent?parent.keys:[]);
+      const minM=Math.max(info.minMsgs,parent?parent.minMsgs:0);
+      const cleanLabel=label||(parent&&parent.title?`${parent.title}${allKeys[0]?' — '+allKeys[0]:''}`:(allKeys[0]?allKeys[0]:`Branch #${out.length+1}`));
+      if(direct.text&&useKeys.length){
+        const idx=out.length;
+        out.push({uid:idx,displayIndex:idx,comment:cleanLabel,key:useKeys,keysecondary:secKeys,content:direct.text,constant:false,selective:secKeys.length>0,selectiveLogic:0,order:100+(idx*5),position:direct.pos,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:minM,minMessages:minM,group:parent&&parent.title?parent.title.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,24):'',groupWeight:100,groupOverride:false,useGroupScoring:false});
+      }
+      // Recurse into nested if/else if branches inside this body
+      if(/\bif\s*\(/.test(b.inner)){
+        jsWalkIfBranches(b.inner,ctx,{keys:useKeys,minMsgs:minM,title:cleanLabel},out);
+      }
+      i=b.end;continue;
+    }
+    i++;
+  }
+}
+
 function parseJaiAdvancedJs(src){
-  const collected=[];let wildcards=0,shifts=0;
+  const ctx=jsCollectVars(src),collected=[];let wildcards=0,shifts=0;
+  // Pass 1A: Array literals of lorebook objects
   for(let i=0;i<src.length;i++){
     const c=src[i];
     if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i-1;continue;}
     if(c==='/'&&src[i+1]==='/'){i+=2;while(i<src.length&&src[i]!=='\n')i++;continue;}
     if(c==='/'&&src[i+1]==='*'){i+=2;while(i<src.length&&!(src[i]==='*'&&src[i+1]==='/'))i++;i++;continue;}
-    if(c==='['){const peek=jsSkipWsComments(src,i+1);if(src[peek]==='{'){const parsed=jsParseValue(src,i);if(Array.isArray(parsed.val)&&parsed.val.length){const norm=parsed.val.map((o,idx)=>normalizeJsEntry(o,collected.length+idx)).filter(Boolean);if(norm.length){norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});i=parsed.i-1;}}}}
+    if(c==='['){const peek=jsSkipWsComments(src,i+1);if(src[peek]==='{'){const parsed=jsParseValue(src,i,ctx.strVars);if(Array.isArray(parsed.val)&&parsed.val.length){const norm=parsed.val.map((o,idx)=>normalizeJsEntry(o,collected.length+idx)).filter(Boolean);if(norm.length){norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});i=parsed.i-1;}}}}
   }
   if(collected.length)return{entries:collected,wildcards,shifts,kind:'Advanced JS array'};
-  const ifRe=/if\s*\(([^)]{3,260})\)\s*\{([\s\S]{1,1200}?)\}/g;let m;
-  while((m=ifRe.exec(src))!==null){
-    const ks=[...m[1].matchAll(/\.includes\(\s*(['"`])((?:\\.|(?!\1).)+)\1/g)].map(x=>x[2].trim()).filter(Boolean);
-    const ps=[...m[2].matchAll(/(?:personality|scenario|content)\s*\+?=\s*(['"`])((?:\\.|(?!\1).)+)\1/g)].map(x=>x[2].replace(/\\n/g,'\n').replace(/\\'/g,"'").replace(/\\"/g,'"').trim()).filter(Boolean);
-    if(ks.length&&ps.length){const idx=collected.length;collected.push({uid:idx,displayIndex:idx,comment:`Script: ${ks[0]}`,key:[...new Set(ks)],keysecondary:[],content:ps.join('\n\n'),constant:false,selective:false,selectiveLogic:0,order:100,position:1,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:0,minMessages:0,group:'',groupWeight:100,groupOverride:false,useGroupScoring:false});}
+
+  // Pass 1B: Object dictionary map { eventName: { keywords: [...], scenario: "..." }, ... }
+  for(let i=0;i<src.length;i++){
+    const c=src[i];
+    if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i-1;continue;}
+    if(c==='/'&&src[i+1]==='/'){i+=2;while(i<src.length&&src[i]!=='\n')i++;continue;}
+    if(c==='/'&&src[i+1]==='*'){i+=2;while(i<src.length&&!(src[i]==='*'&&src[i+1]==='/'))i++;i++;continue;}
+    if(c==='='&&src[jsSkipWsComments(src,i+1)]==='{'){
+      const p=jsParseValue(src,i+1,ctx.strVars);
+      if(p.val&&typeof p.val==='object'&&!Array.isArray(p.val)){
+        const norm=Object.entries(p.val).map(([k,v],idx)=>normalizeJsEntry(v,collected.length+idx,k)).filter(Boolean);
+        if(norm.length>=2){norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});i=p.i-1;}
+      }
+    }
   }
-  return collected.length?{entries:collected,wildcards:0,shifts:0,kind:'if/includes script'}:null;
+  if(collected.length)return{entries:collected,wildcards,shifts,kind:'Advanced JS object map'};
+
+  // Pass 2: Balanced-brace if / else if / nested branching outcomes
+  jsWalkIfBranches(src,ctx,null,collected);
+  if(collected.length)return{entries:collected,wildcards:0,shifts:0,kind:'Branching if/else JS script'};
+  return null;
 }
+
 function parsePlainTxt(text,filename){
   const clean=text.replace(/\r\n/g,'\n').trim();if(!clean)return null;
   let blocks=clean.split(/\n\s*-{3,}\s*\n/).map(s=>s.trim()).filter(Boolean);
@@ -1336,13 +1497,15 @@ function extractEntries(d){if(d?.entries&&!Array.isArray(d.entries)&&typeof d.en
 function parseAnyLorebook(text,filename){
   const trimmed=text.trim();if(!trimmed)throw new Error('File or pasted text is empty.');
   try{const data=JSON.parse(trimmed);return{data,list:extractEntries(data),format:'json',note:''};}catch{}
-  if(/\.js$/i.test(filename||'')||/\b(dynamicLore|lorebook|personality|scenario|keywords|includes\s*\()\b/.test(trimmed)){
+  const looksJs=/\.js$/i.test(filename||'')||/\b(context\.character|last_message|lastMessage|dynamicLore|function\s*\()\b/.test(trimmed);
+  if(looksJs){
     const jr=parseJaiAdvancedJs(trimmed);
     if(jr&&jr.entries.length){
       const map={};jr.entries.forEach((e,i)=>{map[String(i)]=e;});const base=(filename||'advanced_script').replace(/\.(js|txt)$/i,''),ex=[];
       if(jr.wildcards)ex.push(`${jr.wildcards} wildcard (*) trimmed`);if(jr.shifts)ex.push(`${jr.shifts} shifts[] skipped (review manually)`);
       return{data:{name:base,scanDepth:4,description:`Converted from ${jr.kind}`,entries:map},list:jr.entries,format:'js',note:`<span class="lang-id"><strong>Dikonversi dari ${escHtml(jr.kind)} (.js):</strong> ${jr.entries.length} entry aman diekstrak (tanpa <code>eval</code>)${ex.length?' · '+escHtml(ex.join(', ')):''}. Cek kembali keyword &amp; posisi sebelum export.</span><span class="lang-en"><strong>Converted from ${escHtml(jr.kind)} (.js):</strong> ${jr.entries.length} entries safely extracted (no <code>eval</code>)${ex.length?' · '+escHtml(ex.join(', ')):''}. Review keys &amp; positions before exporting.</span>`};
     }
+    throw new Error('JS script detected, but no lorebook array/object or if(includes/test) → personality/scenario blocks were found. Paste a short snippet of the script format so the parser can support it!');
   }
   const tr=parsePlainTxt(trimmed,filename);
   if(tr){const map={};tr.entries.forEach((e,i)=>{map[String(i)]=e;});const base=(filename||'imported_notes').replace(/\.(txt|md)$/i,'');return{data:{name:base,scanDepth:4,description:'Imported from plain text',entries:map},list:tr.entries,format:'txt',note:`<span class="lang-id"><strong>Diimpor dari file teks (.txt):</strong> ${tr.entries.length} entry dibuat (dipisah per <code>---</code> atau heading <code>#</code>).</span><span class="lang-en"><strong>Imported from plain text (.txt):</strong> ${tr.entries.length} entry/entries created (split by <code>---</code> or <code>#</code> headings).</span>`};}
