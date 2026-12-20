@@ -51,10 +51,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13.
 [data-lang="both"] p.lang-en,[data-lang="both"] div.lang-en,[data-lang="both"] ul.lang-en,[data-lang="both"] span.lang-en{color:var(--ink-2);font-size:12px;}
 [data-lang="both"] p.lang-en,[data-lang="both"] div.lang-en,[data-lang="both"] ul.lang-en{margin-top:4px;}
 [data-lang="both"] .badge .lang-en,[data-lang="both"] .q-btn .lang-en{display:none!important;}
-[data-lang="both"] .tip-note span.lang-en,[data-lang="both"] .avoid-note span.lang-en,[data-lang="both"] .info-banner span.lang-en,[data-lang="both"] .issue span.lang-en{display:block;margin-top:3px;opacity:.84;font-size:11px;color:inherit;}
+[data-lang="both"] .tip-note span.lang-en,[data-lang="both"] .avoid-note span.lang-en,[data-lang="both"] .info-banner span.lang-en,[data-lang="both"] .issue span.lang-en,[data-lang="both"] .col-help span.lang-en{display:block;margin-top:3px;opacity:.84;font-size:11px;color:inherit;}
 [data-lang="en"] .lang-en{color:inherit;font-size:inherit;margin-top:0;}
 
-.app{max-width:520px;margin:0 auto;padding:0 12px 24px;}
+.app{max-width:520px;margin:0 auto;padding:0 12px 24px;overflow-x:clip;}
 .topbar{position:sticky;top:0;z-index:40;margin:0 -12px 10px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--top-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
 .brand{display:flex;align-items:center;gap:6px;min-width:0;}
 .brand strong{font-family:var(--display);font-size:19.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;}
@@ -75,8 +75,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13.
 .hero-cup p{font-size:12px;color:var(--ink-2);margin-top:4px;max-width:300px;}
 .hero-art{width:80px;height:80px;flex-shrink:0;}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:15px 14px;margin-bottom:10px;}
-.intro-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r-xl);padding:14px;margin-bottom:10px;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:15px 14px;margin-bottom:10px;min-width:0;max-width:100%;}
+.intro-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r-xl);padding:14px;margin-bottom:10px;min-width:0;max-width:100%;}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
 .sec-label{display:block;font-size:10px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
 .card-head .sec-label{margin-bottom:0;}
@@ -144,6 +144,22 @@ h2{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.2;let
 .stat-box strong{display:block;font-family:var(--mono);font-size:15px;font-weight:600;line-height:1.15;}
 .stat-box span{font-size:9.5px;color:var(--ink-3);}
 
+/* Clear Collision Cards (Zero Horizontal Overflow!) */
+#collisionBox{display:none;margin-top:11px;min-width:0;max-width:100%;}
+.col-summary{font-size:11.5px;color:var(--ink-2);margin-bottom:7px;line-height:1.4;}
+.col-summary strong{color:var(--ink);}
+.col-item{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:var(--r-md);padding:9px 10px;margin-bottom:7px;min-width:0;max-width:100%;}
+.col-item.grouped{border-left-color:var(--ok);}
+.col-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;}
+.col-key{font-family:var(--mono);font-size:10px;line-height:1.4;background:var(--input-bg);color:var(--ink-2);border:1px solid var(--line);border-radius:7px;padding:5px 8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:68px;overflow-y:auto;max-width:100%;margin-bottom:6px;}
+.col-entries{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;}
+.col-ent-btn{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--ink);font-family:var(--sans);font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;min-width:0;}
+.col-ent-btn:hover{border-color:var(--accent);}
+.col-ent-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;}
+.col-grp-tag{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);padding:1px 5px;border-radius:5px;white-space:nowrap;flex-shrink:0;}
+.col-help{font-size:11px;color:var(--ink-2);line-height:1.44;padding-top:6px;border-top:1px solid var(--line);}
+.col-help strong{color:var(--ink);} .col-help code{font-family:var(--mono);font-size:10px;background:var(--surface-3);padding:0 4px;border-radius:4px;color:var(--ink);}
+
 .entries-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px;flex-wrap:wrap;}
 .entries-title{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--ink-2);}
 .entries-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
@@ -170,7 +186,7 @@ code.tag{font-family:var(--mono);font-size:10.5px;background:var(--surface-3);co
 .tag-cat.nsfw{background:var(--nsfw-soft);color:var(--nsfw);border-color:color-mix(in srgb,var(--nsfw) 28%,transparent);}
 
 .entry-list{display:flex;flex-direction:column;gap:7px;position:relative;}
-details.entry{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 11px 11px 6px;transition:border-color .14s,opacity .14s,filter .14s;}
+details.entry{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 11px 11px 6px;transition:border-color .14s,opacity .14s,filter .14s;min-width:0;max-width:100%;}
 details.entry.is-const{border-left:3px solid var(--accent);} details.entry.is-nsfw{border-left:3px solid var(--nsfw);}
 details.entry[open]{background:var(--surface);border-color:var(--line-2);}
 details.entry.is-const[open]{border-left-color:var(--accent);} details.entry.is-nsfw[open]{border-left-color:var(--nsfw);}
@@ -203,7 +219,7 @@ details.entry>summary::-webkit-details-marker{display:none;}
 details.entry[open]>summary .chev{transform:rotate(90deg);color:var(--ink-2);}
 
 .issues{display:flex;flex-direction:column;gap:4px;margin:10px 0 8px 6px;}
-.issue{font-size:11.5px;padding:6px 9px;border-radius:var(--r-sm);line-height:1.38;border:1px solid transparent;}
+.issue{font-size:11.5px;padding:6px 9px;border-radius:var(--r-sm);line-height:1.38;border:1px solid transparent;overflow-wrap:anywhere;word-break:break-word;}
 .issue.err{background:var(--err-soft);color:var(--err);border-color:color-mix(in srgb,var(--err) 22%,transparent);}
 .issue.warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 22%,transparent);}
 .rec-box{background:var(--surface-2);border:1px dashed var(--line-2);border-radius:var(--r-md);padding:9px 10px;margin:7px 0 7px 6px;}
@@ -230,14 +246,17 @@ details.sub-acc[open] .sub-l::before{transform:rotate(90deg);}
 .entry-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;flex-wrap:wrap;}
 .entry-foot-l{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
 
+/* Simulator Cards — Zero Horizontal Overflow! */
 .sim-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .sim-left{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-2);flex-wrap:wrap;}
 .sim-left label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
-.sim-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:var(--r-md);margin-top:6px;border:1px solid var(--line);background:var(--surface-2);}
+.sim-card{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:9px 10px;border-radius:var(--r-md);margin-top:6px;border:1px solid var(--line);background:var(--surface-2);min-width:0;max-width:100%;}
 .sim-card.direct{border-left:3px solid var(--ok);} .sim-card.bot{border-left:3px solid var(--accent);} .sim-card.rec{border-left:3px solid var(--ink-3);} .sim-card.blocked{border-left:3px solid var(--warn);opacity:.88;}
-.sim-main{min-width:0;} .sim-title{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sim-sub{font-size:10.5px;color:var(--ink-2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sim-tags{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.sim-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.sim-main{min-width:0;}
+.sim-title{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;}
+.sim-sub{font-size:10.5px;color:var(--ink-2);overflow-wrap:anywhere;word-break:break-word;}
+.sim-key{font-family:var(--mono);font-size:10px;line-height:1.38;background:var(--input-bg);color:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:4px 7px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:54px;overflow-y:auto;max-width:100%;}
 .sim-warn-banner{margin-top:8px;padding:8px 10px;border-radius:var(--r-md);background:var(--err-soft);border:1px solid color-mix(in srgb,var(--err) 25%,transparent);color:var(--err);font-size:11.5px;}
 
 .visual-card{margin-top:10px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:9px;cursor:zoom-in;}
@@ -478,7 +497,7 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
           <button type="button" class="btn sm pink" id="fixNsfw">NSFW Gate</button><button type="button" class="btn sm" id="fixJai">JAI Ready</button>
           <button type="button" class="btn sm" id="copyJsonBtn">Copy JSON</button><button type="button" class="btn sm" id="copyJaiBtn">Copy JAI []</button>
         </div>
-        <div id="collisionBox" style="display:none;margin-top:9px;padding:9px 11px;border-radius:var(--r-md);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn);font-size:11.5px;"></div>
+        <div id="collisionBox"></div>
       </section>
 
       <section class="card">
@@ -661,116 +680,65 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
       <h2>Position, Depth, Role &amp; Order</h2>
       <p class="lang-id" style="color:var(--ink-2);font-size:12px;">Mengatur <strong>di mana</strong>, <strong>sebagai suara siapa</strong>, dan <strong>seberapa kuat</strong> entry masuk ke prompt AI.</p>
       <p class="lang-en" style="color:var(--ink-2);font-size:12px;">Controls <strong>where</strong>, <strong>as whose voice</strong>, and <strong>how strongly</strong> an entry enters the prompt.</p>
-
-      <div class="inj-card">
-        <h3>1. Position</h3>
-        <div class="inj-sub"><span class="lang-id">Apa itu &amp; cocok buat apa</span><span class="lang-en">What it is &amp; best use</span></div>
-        <div class="def-list">
-          <div class="def-item"><div class="def-top"><code class="tag">Before Char</code><span class="badge info">Top / Cached</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Ditaruh di bagian paling atas, sebelum Character Card.<br><strong>Cocok:</strong> World Setting / aturan Constant biar bagian atas prompt stabil &amp; hemat <strong>prompt cache</strong>.</div><div class="def-desc lang-en"><strong>What it is:</strong> Placed near the very top, before the Character Card.<br><strong>Best for:</strong> Constant World rules so the prefix stays stable for <strong>prompt caching</strong>.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">After Char</code><span class="badge ok">Default</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Ditaruh tepat sesudah Character Card.<br><strong>Cocok:</strong> Default paling aman untuk Location, Side NPC, item, dan lore biasa (nggak ganggu sifat inti karakter).</div><div class="def-desc lang-en"><strong>What it is:</strong> Placed right after the Character Card.<br><strong>Best for:</strong> Safest default for Locations, Side NPCs, items, and normal lore.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Before / After EM</code><span class="badge info">Style</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Sebelum/sesudah <em>Example Messages</em> (contoh dialog karakter).<br><strong>Cocok:</strong> Gaya bicara, aksen, atau format dialog yang berubah sesuai situasi.</div><div class="def-desc lang-en"><strong>What it is:</strong> Around <em>Example Messages</em>.<br><strong>Best for:</strong> Speech style, dialect, or formatting cues tied to examples.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Before / After AN</code><span class="badge warn">Mid-Strong</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Nempel sebelum/sesudah <em>Author's Note</em>.<br><strong>Cocok:</strong> Pengaruh sedang–kuat (suasana scene, tone genre, kondisi emosi).</div><div class="def-desc lang-en"><strong>What it is:</strong> Attached right before/after the <em>Author's Note</em>.<br><strong>Best for:</strong> Medium–strong guidance like mood, genre tone, or emotional state.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">@ Depth</code><span class="badge pink">Strongest</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Diselipkan langsung di tengah/bawah riwayat chat berdasarkan angka Depth.<br><strong>Cocok:</strong> Instruksi instan yang harus langsung diikuti AI (NSFW, pacing, status adegan, aturan khusus).</div><div class="def-desc lang-en"><strong>What it is:</strong> Injected directly inside chat history at the chosen Depth.<br><strong>Best for:</strong> High-priority cues the AI must follow immediately (NSFW, pacing, active state).</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Outlet</code><span class="badge off">Manual</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Slot kosong bernama (<code class="tag">{{outlet::nama}}</code>). Tidak muncul otomatis di prompt.<br><strong>Cocok:</strong> Preset custom yang menaruh macro outlet di lokasi spesifik.</div><div class="def-desc lang-en"><strong>What it is:</strong> A named slot (<code class="tag">{{outlet::name}}</code>) that only injects where your preset puts that macro.</div></div>
+      <div class="inj-card"><h3>1. Position</h3><div class="inj-sub"><span class="lang-id">Apa itu &amp; cocok buat apa</span><span class="lang-en">What it is &amp; best use</span></div><div class="def-list">
+        <div class="def-item"><div class="def-top"><code class="tag">Before Char</code><span class="badge info">Top / Cached</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Di atas sebelum Character Card.<br><strong>Cocok:</strong> World Setting / Constant biar hemat <strong>prompt cache</strong>.</div><div class="def-desc lang-en"><strong>What it is:</strong> Near the top, before the Character Card.<br><strong>Best for:</strong> Constant World rules for stable <strong>prompt caching</strong>.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">After Char</code><span class="badge ok">Default</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Tepat sesudah Character Card.<br><strong>Cocok:</strong> Default aman untuk Location, Side NPC, item, dan lore biasa.</div><div class="def-desc lang-en"><strong>What it is:</strong> Right after the Character Card.<br><strong>Best for:</strong> Safest default for Locations, NPCs, items, and normal lore.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Before / After EM</code><span class="badge info">Style</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Sekitar <em>Example Messages</em>.<br><strong>Cocok:</strong> Gaya bicara, aksen, atau format dialog.</div><div class="def-desc lang-en"><strong>What it is:</strong> Around <em>Example Messages</em>.<br><strong>Best for:</strong> Speech style, dialect, or formatting cues.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Before / After AN</code><span class="badge warn">Mid-Strong</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Nempel di sekitar <em>Author's Note</em>.<br><strong>Cocok:</strong> Pengaruh sedang–kuat (suasana, tone, kondisi emosi).</div><div class="def-desc lang-en"><strong>What it is:</strong> Attached around the <em>Author's Note</em>.<br><strong>Best for:</strong> Medium–strong guidance (mood, tone, emotion).</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">@ Depth</code><span class="badge pink">Strongest</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Diselipkan langsung di tengah/bawah riwayat chat.<br><strong>Cocok:</strong> Instruksi instan (NSFW, pacing, status adegan).</div><div class="def-desc lang-en"><strong>What it is:</strong> Injected inside chat history at the chosen Depth.<br><strong>Best for:</strong> High-priority cues (NSFW, pacing, active state).</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Outlet</code><span class="badge off">Manual</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Slot bernama (<code class="tag">{{outlet::nama}}</code>). Hanya muncul di tempat preset menaruh macro tersebut.</div><div class="def-desc lang-en"><strong>What it is:</strong> A named slot (<code class="tag">{{outlet::name}}</code>) that only injects where your preset puts that macro.</div></div>
+      </div></div>
+      <div class="inj-card"><h3>2. Depth <span class="badge warn" style="margin-left:4px;">ST vs JAI</span></h3>
+        <div class="inj-sub">ST / Lumiverse — @ Depth (<span class="lang-id">posisi dari bawah</span><span class="lang-en">from bottom</span>)</div><div class="def-list">
+          <div class="def-item"><div class="def-top"><code class="tag">Depth 0</code><span class="badge pink">Max Pull</span></div><div class="def-desc lang-id">Paling bawah setelah pesan terbaru — pengaruh paling kuat (bagus buat pengingat format singkat, hati-hati bisa kaku).</div><div class="def-desc lang-en">Very bottom after latest message — strongest pull (good for short reminders, can feel rigid if overused).</div></div>
+          <div class="def-item"><div class="def-top"><code class="tag">Depth 1–2</code><span class="badge ok">Sweet Spot</span></div><div class="def-desc lang-id">Tepat sebelum 1–2 pesan terakhir — kuat tapi tetap natural. Ideal untuk <strong>NSFW</strong>, <strong>pacing</strong>, atau status adegan.</div><div class="def-desc lang-en">Just before last 1–2 messages — strong yet natural. Ideal for <strong>NSFW</strong>, <strong>pacing</strong>, or active state.</div></div>
+          <div class="def-item"><div class="def-top"><code class="tag">Depth 3–4</code><span class="badge info">Balanced</span></div><div class="def-desc lang-id">Dekat akhir chat tanpa mendominasi — paling pas buat <strong>Location</strong> &amp; <strong>Side NPC</strong>.</div><div class="def-desc lang-en">Near end without overpowering — great for <strong>Locations</strong> &amp; <strong>NPCs</strong>.</div></div>
+          <div class="def-item"><div class="def-top"><code class="tag">Depth 5+</code><span class="badge off">Subtle</span></div><div class="def-desc lang-id">Lebih jauh ke atas — lembut buat lore latar sekunder.</div><div class="def-desc lang-en">Higher up — softer background lore.</div></div>
+        </div>
+        <div class="inj-sub" style="margin-top:10px;">Janitor AI — Message Depth (<span class="lang-id">pesan yg di-scan</span><span class="lang-en">messages scanned</span>)</div><div class="def-list">
+          <div class="def-item"><div class="def-top"><code class="tag">Depth 1</code><span class="badge ok">Anti-Loop</span></div><div class="def-desc lang-id">Cuma scan pesan user terakhir — balasan bot tidak memicu ulang keyword (cegah <em>echo-loop</em>).</div><div class="def-desc lang-en">Scans user's latest message only — stops bot echo loops.</div></div>
+          <div class="def-item"><div class="def-top"><code class="tag">Depth 3–5</code><span class="badge info">Continuity</span></div><div class="def-desc lang-id">Scan 3–5 pesan terakhir agar lokasi/NPC tetap aktif beberapa giliran.</div><div class="def-desc lang-en">Scans last 3–5 messages for short-scene continuity.</div></div>
+          <div class="def-item"><div class="def-top"><code class="tag">Depth 6+</code><span class="badge warn">Risky</span></div><div class="def-desc lang-id">Scan terlalu jauh — adegan lama bisa terus nyala lagi.</div><div class="def-desc lang-en">Too far back — finished scenes keep re-firing.</div></div>
         </div>
       </div>
-
-      <div class="inj-card">
-        <h3>2. Depth <span class="badge warn" style="margin-left:4px;">ST vs JAI</span></h3>
-        <div class="inj-sub">ST / Lumiverse — @ Depth (<span class="lang-id">posisi dari bawah</span><span class="lang-en">distance from bottom</span>)</div>
-        <div class="def-list">
-          <div class="def-item"><div class="def-top"><code class="tag">Depth 0</code><span class="badge pink">Max Pull</span></div><div class="def-desc lang-id">Paling bawah, tepat sesudah pesan terbaru. <strong>Kenapa:</strong> paling segar diingat AI — bagus buat pengingat singkat/format, tapi hati-hati bisa bikin AI kaku atau ngulang info.</div><div class="def-desc lang-en">Very bottom, after the latest message. <strong>Why:</strong> strongest immediate pull — good for strict reminders, though overusing can feel rigid.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Depth 1–2</code><span class="badge ok">Sweet Spot</span></div><div class="def-desc lang-id">Tepat sebelum 1–2 pesan terakhir. <strong>Kenapa:</strong> pengaruh kuat tapi tetap natural saat AI menulis narasi. Ideal untuk <strong>NSFW</strong>, <strong>pacing</strong>, atau status luka/emosi.</div><div class="def-desc lang-en">Just before the last 1–2 messages. <strong>Why:</strong> strong influence without feeling robotic. Ideal for <strong>NSFW</strong>, <strong>pacing</strong>, or active state.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Depth 3–4</code><span class="badge info">Balanced</span></div><div class="def-desc lang-id">Cukup dekat ke akhir chat tapi tidak mendominasi. <strong>Kenapa:</strong> paling pas buat konteks <strong>Location</strong> &amp; <strong>Side NPC</strong> supaya terasa menyatu dengan cerita.</div><div class="def-desc lang-en">Close enough to recall clearly without overpowering. <strong>Why:</strong> ideal for <strong>Locations</strong> &amp; <strong>NPCs</strong> to blend naturally.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Depth 5+</code><span class="badge off">Subtle</span></div><div class="def-desc lang-id">Lebih jauh ke atas di riwayat chat. <strong>Kenapa:</strong> lembut untuk latar belakang sekunder agar tidak menggeser fokus pesan terakhirmu.</div><div class="def-desc lang-en">Higher up in history. <strong>Why:</strong> softer influence for background lore so latest messages stay in focus.</div></div>
-        </div>
-        <div class="inj-sub" style="margin-top:11px;">Janitor AI — Message Depth (<span class="lang-id">jumlah pesan yg di-scan</span><span class="lang-en">messages scanned</span>)</div>
-        <div class="def-list">
-          <div class="def-item"><div class="def-top"><code class="tag">Depth 1</code><span class="badge ok">Anti-Loop</span></div><div class="def-desc lang-id">Cuma scan pesan terakhir user. <strong>Kenapa lebih baik:</strong> balasan bot tidak ikut memicu ulang keyword, jadi ampuh mencegah <em>echo-loop</em> (terutama NSFW &amp; emosi).</div><div class="def-desc lang-en">Scans only the latest user message. <strong>Why it's better:</strong> bot replies can't re-trigger their own lore (stops echo loops).</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Depth 3–5</code><span class="badge info">Continuity</span></div><div class="def-desc lang-id">Scan 3–5 pesan terakhir. <strong>Kenapa:</strong> lokasi/NPC tetap aktif beberapa giliran meski tidak diulang tiap pesan.</div><div class="def-desc lang-en">Scans last 3–5 messages. <strong>Why:</strong> keeps active locations/NPCs alive across a short scene.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Depth 6+</code><span class="badge warn">Risky</span></div><div class="def-desc lang-id">Scan terlalu jauh ke belakang — adegan yang sudah selesai bisa terus nyala lagi.</div><div class="def-desc lang-en">Scans too far back — finished scenes keep re-firing needlessly.</div></div>
-        </div>
-      </div>
-
-      <div class="inj-card">
-        <h3>3. Role</h3>
-        <div class="inj-sub"><span class="lang-id">Sebagai suara siapa entry dibaca AI</span><span class="lang-en">Whose voice the AI reads it as</span></div>
-        <div class="def-list">
-          <div class="def-item"><div class="def-top"><code class="tag">System</code><span class="badge ok">Default</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> Pesan instruksi dari "narator/engine" di balik layar.<br><strong>Efek &amp; kapan dipakai:</strong> Dianggap kebenaran objektif dunia. Pakai ini sebagai default untuk <strong>95% entry</strong> (World, Location, NPC, NSFW, aturan).</div><div class="def-desc lang-en"><strong>What it is:</strong> Behind-the-scenes engine/narrator instructions.<br><strong>Effect &amp; best for:</strong> Treated as objective world truth. Best default for <strong>95% of entries</strong>.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">User</code><span class="badge info">Nudge</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> AI membacanya seolah <em>kamu ({{user}})</em> yang mengatakan / mengingatkan hal itu.<br><strong>Efek &amp; kapan dipakai:</strong> Beberapa model lebih patuh pada permintaan user dibanding system (mis. pengingat pacing atau aturan gaya). Jangan dipakai buat rahasia karakter biar nggak aneh.</div><div class="def-desc lang-en"><strong>What it is:</strong> Framed as if <em>you ({{user}})</em> said or reminded the AI of this.<br><strong>Effect &amp; best for:</strong> Some LLMs obey user-framed nudges better (e.g., pacing/style cues). Avoid for hidden NPC secrets.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Assistant</code><span class="badge warn">Rare</span></div><div class="def-desc lang-id"><strong>Apa itu:</strong> AI membacanya seolah <em>dirinya sendiri</em> yang barusan menulis teks itu.<br><strong>Efek &amp; kapan dipakai:</strong> Jarang dipakai — cocok buat mengarahkan nada bicara, monolog internal, atau efek <em>prefill</em>. Kurang cocok buat fakta kaku.</div><div class="def-desc lang-en"><strong>What it is:</strong> Framed as if <em>the AI itself</em> already wrote it.<br><strong>Effect &amp; best for:</strong> Rare — useful for voice/tone/prefill nudging, less ideal for rigid world facts.</div></div>
-        </div>
-      </div>
-
-      <div class="inj-card">
-        <h3>4. Order</h3>
-        <div class="def-list" style="margin-top:4px;">
-          <div class="def-item"><div class="def-desc lang-id"><code class="tag">5–20</code> World / Constant (atas, ramah cache) · <code class="tag">85–110</code> Location · <code class="tag">120–150</code> Side NPC · <code class="tag">170–210</code> Secret · <code class="tag">220+</code> NSFW (bawah, prioritas kuat) · <code class="tag">300+</code> Random Events.</div><div class="def-desc lang-en"><code class="tag">5–20</code> World / Constant (top, cache-friendly) · <code class="tag">85–110</code> Location · <code class="tag">120–150</code> Side NPC · <code class="tag">170–210</code> Secret · <code class="tag">220+</code> NSFW (bottom, strong priority) · <code class="tag">300+</code> Random Events.</div></div>
-        </div>
-      </div>
+      <div class="inj-card"><h3>3. Role</h3><div class="def-list">
+        <div class="def-item"><div class="def-top"><code class="tag">System</code><span class="badge ok">Default</span></div><div class="def-desc lang-id">Instruksi narator/engine — dianggap fakta objektif dunia. Default untuk <strong>95% entry</strong>.</div><div class="def-desc lang-en">Engine/narrator instructions — treated as objective truth. Default for <strong>95% of entries</strong>.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">User</code><span class="badge info">Nudge</span></div><div class="def-desc lang-id">Dibaca seolah <em>kamu ({{user}})</em> yang mengingatkan. Bagus buat cue gaya/pacing; hindari untuk rahasia karakter.</div><div class="def-desc lang-en">Framed as if <em>{{user}}</em> said it. Useful for pacing/style nudges; avoid for hidden secrets.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Assistant</code><span class="badge warn">Rare</span></div><div class="def-desc lang-id">Dibaca seolah <em>AI sendiri</em> yang menulisnya — jarang dipakai (efek nada bicara / prefill).</div><div class="def-desc lang-en">Framed as if <em>the AI itself</em> wrote it — rare (voice/prefill nudging).</div></div>
+      </div></div>
+      <div class="inj-card"><h3>4. Order</h3><div class="def-list" style="margin-top:4px;"><div class="def-item"><div class="def-desc"><code class="tag">5–20</code> World/Constant · <code class="tag">85–110</code> Location · <code class="tag">120–150</code> Side NPC · <code class="tag">170–210</code> Secret · <code class="tag">220+</code> NSFW · <code class="tag">300+</code> Random Events.</div></div></div></div>
     </section>
 
     <section class="card">
       <span class="sec-label"><span class="lang-id">05 · ACTIVATION, TIMING &amp; LAINNYA</span><span class="lang-en">05 · ACTIVATION, TIMING &amp; MORE</span></span>
       <h2><span class="lang-id">Selective Logic, Probability, Cooldown &amp; Metadata</span><span class="lang-en">Selective Logic, Probability, Timing &amp; Metadata</span></h2>
-
-      <div class="inj-card">
-        <h3>1. Selective Logic</h3>
-        <div class="inj-sub"><span class="lang-id">Dipakai saat Selective ON + ada Secondary Keys</span><span class="lang-en">Used when Selective is ON + Secondary Keys are set</span></div>
-        <div class="tbl-wrap"><table class="tbl" style="table-layout:fixed;">
-          <thead><tr><th style="width:27%;">Logic</th><th style="width:40%;"><span class="lang-id">Artinya</span><span class="lang-en">Meaning</span></th><th style="width:33%;"><span class="lang-id">Cocok Buat</span><span class="lang-en">Best For</span></th></tr></thead>
-          <tbody>
-            <tr><td><code class="tag">AND ANY</code></td><td><span class="lang-id">Primary cocok <strong>DAN minimal 1</strong> Secondary ikut muncul.</span><span class="lang-en">Primary matches <strong>AND at least 1</strong> Secondary appears.</span></td><td><span class="lang-id">Default aman (mis. <strong>NSFW</strong>: <code class="tag">bed</code> + <code class="tag">moan/thrust</code>).</span><span class="lang-en">Safest default (e.g. <strong>NSFW</strong> gating).</span></td></tr>
-            <tr><td><code class="tag">AND ALL</code></td><td><span class="lang-id">Primary cocok <strong>DAN semua</strong> Secondary wajib ada bareng.</span><span class="lang-en">Primary matches <strong>AND every</strong> Secondary must appear.</span></td><td><span class="lang-id">Event/plot super spesifik biar nggak bocor.</span><span class="lang-en">Ultra-specific scene or quest triggers.</span></td></tr>
-            <tr><td><code class="tag">NOT ANY</code></td><td><span class="lang-id">Primary cocok <strong>asal tidak ada satu pun</strong> Secondary muncul.</span><span class="lang-en">Fires <strong>only if NONE</strong> of the Secondary keys appear.</span></td><td><span class="lang-id">Skip saat suasana tertentu (mis. skip kalau ada <code class="tag">fight</code>).</span><span class="lang-en">Block during specific moods (e.g. <code class="tag">fight</code>).</span></td></tr>
-            <tr><td><code class="tag">NOT ALL</code></td><td><span class="lang-id">Primary cocok <strong>kecuali semua</strong> Secondary muncul bareng.</span><span class="lang-en">Fires <strong>unless ALL</strong> Secondary keys appear together.</span></td><td><span class="lang-id">Jarang dipakai — pengecualian kombinasi ketat.</span><span class="lang-en">Rare — strict multi-word exclusions.</span></td></tr>
-          </tbody>
-        </table></div>
-        <div class="def-list" style="margin-top:8px;">
-          <div class="def-item"><div class="def-desc lang-id"><strong>Toggle Activation:</strong> <code class="tag">Constant</code> = selalu nyala tanpa keyword · <code class="tag">Selective</code> = wajib lolos aturan Secondary di atas · <code class="tag">Whole Words</code> = cegah kata nyempil (<code class="tag">ai</code> di <code class="tag">wait</code>) · <code class="tag">Case Sens.</code> = bedakan kapitalisasi (biasanya OFF).</div><div class="def-desc lang-en"><strong>Activation toggles:</strong> <code class="tag">Constant</code> = always on · <code class="tag">Selective</code> = enforce Secondary rule above · <code class="tag">Whole Words</code> = stop partial hits (<code class="tag">ai</code> in <code class="tag">wait</code>) · <code class="tag">Case Sens.</code> = match exact case (keep OFF).</div></div>
-        </div>
+      <div class="inj-card"><h3>1. Selective Logic</h3><div class="inj-sub"><span class="lang-id">Dipakai saat Selective ON + Secondary Keys terisi</span><span class="lang-en">Used when Selective is ON + Secondary Keys are set</span></div>
+        <div class="tbl-wrap"><table class="tbl" style="table-layout:fixed;"><thead><tr><th style="width:27%;">Logic</th><th style="width:40%;"><span class="lang-id">Artinya</span><span class="lang-en">Meaning</span></th><th style="width:33%;"><span class="lang-id">Cocok Buat</span><span class="lang-en">Best For</span></th></tr></thead><tbody>
+          <tr><td><code class="tag">AND ANY</code></td><td><span class="lang-id">Primary + <strong>min. 1</strong> Secondary cocok.</span><span class="lang-en">Primary + <strong>at least 1</strong> Secondary.</span></td><td><span class="lang-id">Default aman (<strong>NSFW</strong>).</span><span class="lang-en">Safest default (<strong>NSFW</strong>).</span></td></tr>
+          <tr><td><code class="tag">AND ALL</code></td><td><span class="lang-id">Primary + <strong>semua</strong> Secondary wajib ada.</span><span class="lang-en">Primary + <strong>every</strong> Secondary.</span></td><td><span class="lang-id">Plot/event super spesifik.</span><span class="lang-en">Ultra-specific events.</span></td></tr>
+          <tr><td><code class="tag">NOT ANY</code></td><td><span class="lang-id">Primary tanpa <strong>satu pun</strong> Secondary.</span><span class="lang-en">Primary with <strong>NONE</strong> of Secondary.</span></td><td><span class="lang-id">Skip saat mood tertentu (<code class="tag">fight</code>).</span><span class="lang-en">Block during moods (<code class="tag">fight</code>).</span></td></tr>
+          <tr><td><code class="tag">NOT ALL</code></td><td><span class="lang-id">Primary kecuali <strong>semua</strong> Secondary bareng.</span><span class="lang-en">Unless <strong>ALL</strong> Secondary appear.</span></td><td><span class="lang-id">Pengecualian ketat (jarang).</span><span class="lang-en">Strict exclusions (rare).</span></td></tr>
+        </tbody></table></div>
+        <div class="def-list" style="margin-top:8px;"><div class="def-item"><div class="def-desc lang-id"><strong>Toggle:</strong> <code class="tag">Constant</code> = selalu nyala · <code class="tag">Selective</code> = wajib lolos aturan di atas · <code class="tag">Whole Words</code> = cegah nyempil (<code class="tag">ai</code> di <code class="tag">wait</code>) · <code class="tag">Case Sens.</code> = bedakan kapitalisasi (biasanya OFF).</div><div class="def-desc lang-en"><strong>Toggles:</strong> <code class="tag">Constant</code> = always on · <code class="tag">Selective</code> = enforce rule above · <code class="tag">Whole Words</code> = stop partial hits · <code class="tag">Case Sens.</code> = exact case (keep OFF).</div></div></div>
       </div>
-
-      <div class="inj-card">
-        <h3>2. Probability %</h3>
-        <div class="inj-sub"><span class="lang-id">Peluang entry nyala saat keyword cocok</span><span class="lang-en">Chance to fire when keywords match</span></div>
-        <div class="tbl-wrap"><table class="tbl" style="table-layout:fixed;">
-          <thead><tr><th style="width:26%;">%</th><th style="width:74%;"><span class="lang-id">Efek &amp; Kapan Dipakai</span><span class="lang-en">Effect &amp; When to Use</span></th></tr></thead>
-          <tbody>
-            <tr><td><code class="tag">100%</code></td><td><span class="lang-id">Selalu nyala tiap keyword cocok. <strong>Default</strong> untuk World, Location, NPC, NSFW.</span><span class="lang-en">Always fires when matched. <strong>Default</strong> for core lore.</span></td></tr>
-            <tr><td><code class="tag">50–80%</code></td><td><span class="lang-id">Sering muncul tapi tetap ada variasi (kebiasaan kecil / detail suasana).</span><span class="lang-en">Mostly triggers with light variety (quirks, ambient flavor).</span></td></tr>
-            <tr><td><code class="tag">15–25%</code></td><td><span class="lang-id">Sesekali saja — pas untuk <strong>Random Event</strong> / kejutan.</span><span class="lang-en">Occasional — ideal for <strong>Random Events</strong> / surprises.</span></td></tr>
-            <tr><td><code class="tag">0%</code></td><td><span class="lang-id"><strong>Entry mati</strong> (nggak bakal nyala walau aktif). Pakai switch OFF kalau mau pause.</span><span class="lang-en"><strong>Dead entry</strong> (never fires). Use the OFF switch to pause instead.</span></td></tr>
-          </tbody>
-        </table></div>
-      </div>
-
-      <div class="inj-card">
-        <h3>3. Timing <span class="badge warn" style="margin-left:4px;">ST / Lumi</span></h3>
-        <div class="inj-sub"><span class="lang-id">Kapan &amp; berapa lama entry bertahan</span><span class="lang-en">When &amp; how long an entry stays active</span></div>
-        <div class="def-list">
-          <div class="def-item"><div class="def-top"><code class="tag">Sticky</code><span class="badge ok">2–5</span></div><div class="def-desc lang-id">Entry <strong>tetap nyala selama X giliran</strong> setelah terakhir terpicu walau keyword nggak diulang. Bagus untuk Location (<code class="tag">2–3</code>) &amp; NSFW (<code class="tag">5</code>).</div><div class="def-desc lang-en">Keeps the entry active for <strong>X more messages</strong> after triggering even if the keyword isn't repeated. Great for Locations (<code class="tag">2–3</code>) &amp; NSFW (<code class="tag">5</code>).</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Cooldown</code><span class="badge info">10–25</span></div><div class="def-desc lang-id">Entry <strong>istirahat selama X giliran</strong> setelah nyala (nggak bisa dipicu ulang dulu). Cocok untuk <strong>Random Event</strong> biar nggak spam.</div><div class="def-desc lang-en">Locks the entry out for <strong>X messages</strong> after firing so it can't spam. Ideal for <strong>Random Events</strong>.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Delay / Min Msgs</code><span class="badge warn">12–25</span></div><div class="def-desc lang-id">Entry <strong>belum boleh nyala</strong> sampai chat mencapai minimal X pesan. Cocok untuk <strong>Secret / Twist</strong>. <em>(Di Janitor AI cuma <strong>Min Messages</strong> yang dipakai — Sticky &amp; Cooldown diabaikan.)</em></div><div class="def-desc lang-en">Blocks the entry until the chat reaches at least <strong>X messages</strong>. Great for <strong>Secrets / Twists</strong>. <em>(Janitor AI only uses <strong>Min Messages</strong> — ignores Sticky &amp; Cooldown.)</em></div></div>
-        </div>
-      </div>
-
-      <div class="inj-card">
-        <h3>4. Group &amp; Recursion</h3>
-        <div class="def-list">
-          <div class="def-item"><div class="def-top"><code class="tag">Inclusion Group</code></div><div class="def-desc lang-id">Mengelompokkan entry yang bersaing pakai nama sama (mis. <code class="tag">chaldea_wing</code>). Kalau beberapa nyala bareng, cuma <strong>1 pemenang</strong> yang masuk (berdasarkan <strong>Order</strong>, <strong>Weight</strong>, atau <strong>Prioritize</strong>).</div><div class="def-desc lang-en">Groups competing entries under one tag. If multiple match at once, only <strong>1 winner</strong> injects (by <strong>Order</strong>, <strong>Weight</strong>, or <strong>Prioritize</strong>).</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Prevent Rec</code><span class="badge info">Outbound</span></div><div class="def-desc lang-id">Mencegah <strong>isi teks</strong> entry ini memicu entry lain (cegah efek domino / boros token).</div><div class="def-desc lang-en">Stops this entry's <strong>own text</strong> from triggering other entries (prevents chain blowouts).</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Exclude Rec</code><span class="badge err">Inbound</span></div><div class="def-desc lang-id">Entry <strong>hanya nyala dari chat langsung</strong> — nggak bisa kepicu gara-gara disebut di entry lain. Wajib buat Secret &amp; NSFW.</div><div class="def-desc lang-en">Entry <strong>only fires from real chat</strong> — never from text inside another entry. Great for Secrets &amp; NSFW.</div></div>
-          <div class="def-item"><div class="def-top"><code class="tag">Delay Until Rec</code></div><div class="def-desc lang-id">Kebalikannya: baru ikut dicek kalau sudah ada entry lain yang memicu recursion.</div><div class="def-desc lang-en">Opposite: only checked during recursive scans triggered by another entry.</div></div>
-        </div>
-      </div>
-
-      <div class="inj-card">
-        <h3>5. Metadata <span class="badge off" style="margin-left:4px;">Read-Only</span></h3>
-        <div class="def-list">
-          <div class="def-item"><div class="def-desc lang-id"><strong>Apa itu &amp; kenapa nggak bisa diedit?</strong><br>• <code class="tag">UID</code> = nomor ID unik internal yang dipakai SillyTavern / Lumiverse buat mengenali dan menjaga urutan entry saat export/import — sengaja <strong>otomatis &amp; dikunci</strong> biar file JSON nggak rusak.<br>• <code class="tag">tokens</code> &amp; <code class="tag">chars</code> = hitungan otomatis dari isi <strong>Content</strong> (update live saat kamu ngetik).</div><div class="def-desc lang-en"><strong>What is it &amp; why can't I edit it?</strong><br>• <code class="tag">UID</code> = internal unique ID used by SillyTavern / Lumiverse to track and order entries safely — intentionally <strong>auto-managed &amp; locked</strong> so your JSON never breaks.<br>• <code class="tag">tokens</code> &amp; <code class="tag">chars</code> = live counts calculated automatically from your <strong>Content</strong> text as you type.</div></div>
-        </div>
-      </div>
+      <div class="inj-card"><h3>2. Probability %</h3><div class="tbl-wrap"><table class="tbl" style="table-layout:fixed;"><thead><tr><th style="width:26%;">%</th><th style="width:74%;"><span class="lang-id">Efek &amp; Kapan Dipakai</span><span class="lang-en">Effect &amp; Best Use</span></th></tr></thead><tbody>
+        <tr><td><code class="tag">100%</code></td><td><span class="lang-id">Selalu nyala tiap cocok. Default World, Location, NPC, NSFW.</span><span class="lang-en">Always fires. Default for core lore.</span></td></tr>
+        <tr><td><code class="tag">50–80%</code></td><td><span class="lang-id">Sering muncul dengan sedikit variasi (kebiasaan/flavor).</span><span class="lang-en">Mostly triggers with light variety.</span></td></tr>
+        <tr><td><code class="tag">15–25%</code></td><td><span class="lang-id">Sesekali saja — pas untuk <strong>Random Event</strong>.</span><span class="lang-en">Occasional — ideal for <strong>Random Events</strong>.</span></td></tr>
+        <tr><td><code class="tag">0%</code></td><td><span class="lang-id"><strong>Entry mati</strong>. Pakai switch OFF untuk pause.</span><span class="lang-en"><strong>Dead entry</strong>. Use OFF switch instead.</span></td></tr>
+      </tbody></table></div></div>
+      <div class="inj-card"><h3>3. Timing <span class="badge warn" style="margin-left:4px;">ST / Lumi</span></h3><div class="def-list">
+        <div class="def-item"><div class="def-top"><code class="tag">Sticky</code><span class="badge ok">2–5</span></div><div class="def-desc lang-id"><strong>Tetap nyala X giliran</strong> setelah terpicu walau keyword tak diulang. Cocok Location (<code class="tag">2–3</code>) &amp; NSFW (<code class="tag">5</code>).</div><div class="def-desc lang-en">Stays active <strong>X more messages</strong> after triggering. Great for Locations &amp; NSFW.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Cooldown</code><span class="badge info">10–25</span></div><div class="def-desc lang-id"><strong>Istirahat X giliran</strong> setelah nyala agar tak spam. Cocok <strong>Random Event</strong>.</div><div class="def-desc lang-en">Locks out for <strong>X messages</strong> after firing. Great for <strong>Random Events</strong>.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Delay / Min Msgs</code><span class="badge warn">12–25</span></div><div class="def-desc lang-id"><strong>Belum boleh nyala</strong> sampai minimal X pesan. Cocok <strong>Secret / Twist</strong>. <em>(JAI cuma pakai Min Messages.)</em></div><div class="def-desc lang-en">Blocked until <strong>X messages</strong>. Great for <strong>Secrets</strong>. <em>(JAI only uses Min Messages.)</em></div></div>
+      </div></div>
+      <div class="inj-card"><h3>4. Group &amp; Recursion</h3><div class="def-list">
+        <div class="def-item"><div class="def-top"><code class="tag">Inclusion Group</code></div><div class="def-desc lang-id">Entry dengan nama grup sama saling bersaing — cuma <strong>1 pemenang</strong> masuk (Order / Weight / Prioritize).</div><div class="def-desc lang-en">Entries sharing a group compete — only <strong>1 winner</strong> injects (Order / Weight / Prioritize).</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Prevent Rec</code><span class="badge info">Outbound</span></div><div class="def-desc lang-id">Cegah <strong>isi teks</strong> entry ini memicu entry lain.</div><div class="def-desc lang-en">Stops this entry's text from triggering others.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Exclude Rec</code><span class="badge err">Inbound</span></div><div class="def-desc lang-id"><strong>Hanya nyala dari chat langsung</strong> — wajib untuk Secret &amp; NSFW.</div><div class="def-desc lang-en">Only fires from real chat — great for Secrets &amp; NSFW.</div></div>
+        <div class="def-item"><div class="def-top"><code class="tag">Delay Until Rec</code></div><div class="def-desc lang-id">Baru dicek saat ada entry lain yang memicu recursion.</div><div class="def-desc lang-en">Only checked during recursive scans.</div></div>
+      </div></div>
+      <div class="inj-card"><h3>5. Metadata <span class="badge off" style="margin-left:4px;">Read-Only</span></h3><div class="def-list"><div class="def-item"><div class="def-desc lang-id"><strong>Kenapa nggak bisa diedit?</strong> <code class="tag">UID</code> = ID unik internal ST/Lumi (dikunci otomatis biar JSON aman). <code class="tag">tokens</code> &amp; <code class="tag">chars</code> = hitungan live dari isi Content.</div><div class="def-desc lang-en"><strong>Why read-only?</strong> <code class="tag">UID</code> = auto-managed internal ID for safe export. <code class="tag">tokens</code> &amp; <code class="tag">chars</code> update live from Content.</div></div></div></div>
     </section>
 
     <section class="card">
@@ -820,7 +788,6 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
   <button type="button" data-view="guide"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 015.5 4H11a2 2 0 012 2v13.5a2 2 0 00-2-2H5.5A1.5 1.5 0 014 16V5.5zM20 5.5A1.5 1.5 0 0018.5 4H13a2 2 0 00-2 2v13.5a2 2 0 012-2h5.5a1.5 1.5 0 001.5-1.5V5.5z" stroke="currentColor" stroke-width="1.7"/></svg><span>Guide</span></button>
   <button type="button" data-view="engines"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Engines</span></button>
 </div></nav>
-
 <script>
 const GUIDE_IMAGES={how_to:"",st_setup:"",lumi_setup:"",jai_setup:""};
 const DRAFT_KEY='lb_cafe_draft_v1',htmlEl=document.documentElement;
@@ -1084,14 +1051,50 @@ function buildFormHtml(r,isJai,idx){
 
 function runAudit(){
   const results=entriesList.map(auditEntry),keyMap=new Map();let offCount=0;
-  results.forEach(r=>{if(r.isOff){offCount++;return;}if(r.isConst)return;new Set(r.keys.map(k=>k.replace(/^\/|\\b|\/[gimsuy]*$/gi,'').toLowerCase())).forEach(nk=>{if(!nk)return;if(!keyMap.has(nk))keyMap.set(nk,[]);keyMap.get(nk).push(r.title);});});
-  const collisions=[];keyMap.forEach((t,k)=>{if(t.length>1)collisions.push({key:k,titles:t});});
+  results.forEach((r,idx)=>{
+    if(r.isOff){offCount++;return;}if(r.isConst)return;
+    new Set(r.keys.map(k=>k.replace(/^\/|\\b|\/[gimsuy]*$/gi,'').toLowerCase())).forEach(nk=>{
+      if(!nk)return;if(!keyMap.has(nk))keyMap.set(nk,[]);
+      keyMap.get(nk).push({title:r.title,group:r.group,idx});
+    });
+  });
+  const collisions=[];
+  keyMap.forEach((items,k)=>{
+    if(items.length<=1)return;
+    const gLists=items.map(it=>it.group?it.group.split(',').map(g=>g.trim().toLowerCase()).filter(Boolean):[]);
+    const shared=(gLists.length&&gLists.every(g=>g.length>0))?gLists[0].filter(g=>gLists.every(a=>a.includes(g))):[];
+    collisions.push({key:k,items,shared,isGrouped:shared.length>0});
+  });
+  const realCols=collisions.filter(c=>!c.isGrouped),grpCols=collisions.filter(c=>c.isGrouped);
   let te=0,tw=0;results.forEach(r=>{te+=r.errors.length;tw+=r.warns.length;});
-  lastAuditResults=results;lastScore=Math.max(0,Math.min(100,Math.round(100-(((te*10)+(tw*3)+(collisions.length*4))/Math.max(1,entriesList.length*0.6)))));
+  lastAuditResults=results;lastScore=Math.max(0,Math.min(100,Math.round(100-(((te*10)+(tw*3)+(realCols.length*4))/Math.max(1,entriesList.length*0.6)))));
   renderPieChart();updateBookPills();
-  document.getElementById('stCount').textContent=entriesList.length;document.getElementById('stErr').textContent=te;document.getElementById('stWarn').textContent=tw;document.getElementById('stCol').textContent=collisions.length;
+  document.getElementById('stCount').textContent=entriesList.length;document.getElementById('stErr').textContent=te;document.getElementById('stWarn').textContent=tw;document.getElementById('stCol').textContent=realCols.length;
   document.getElementById('offFilterPill').textContent=offCount>0?`OFF (${offCount})`:'OFF';
-  const cb=document.getElementById('collisionBox');if(collisions.length){cb.style.display='block';cb.innerHTML=`<strong>${collisions.length} <span class="lang-id">Tabrakan</span><span class="lang-en">Collisions</span>:</strong> `+collisions.slice(0,5).map(c=>`<code class="tag">${escHtml(c.key)}</code> → ${c.titles.map(escHtml).join(' & ')}`).join(' · ');}else cb.style.display='none';
+
+  const cb=document.getElementById('collisionBox');
+  if(collisions.length){
+    cb.style.display='block';
+    const sortedCols=[...realCols,...grpCols];
+    const headTxt=`<div class="col-summary"><strong>${realCols.length}</strong> <span class="lang-id">tabrakan perlu dicek</span><span class="lang-en">collision(s) to check</span>${grpCols.length?` · <strong>${grpCols.length}</strong> <span class="lang-id">sengaja digrup (aman)</span><span class="lang-en">grouped (intentional)</span>`:''}</div>`;
+    cb.innerHTML=headTxt+sortedCols.slice(0,10).map(c=>{
+      const statusBadge=c.isGrouped?`<span class="badge ok">GROUPED ✓</span>`:`<span class="badge warn"><span class="lang-id">TABRAKAN</span><span class="lang-en">COLLISION</span></span>`;
+      const grpChip=c.isGrouped?`<span class="col-grp-tag">grp: ${escHtml(c.shared[0])}</span>`:'';
+      const entBtns=c.items.map(it=>`<button type="button" class="col-ent-btn" data-jump-idx="${it.idx}"><span class="col-ent-name">• ${escHtml(it.title)}</span><span class="col-grp-tag">${it.group?escHtml(it.group):'no group'}</span></button>`).join('');
+      const helpTxt=c.isGrouped
+        ?`<span class="lang-id"><strong>Aman:</strong> Semua entry ini satu Inclusion Group <code>${escHtml(c.shared[0])}</code>, jadi memang dirancang berbagi trigger agar engine memilih <strong>1 pemenang</strong> tiap giliran. Ketuk nama entry untuk mengedit.</span><span class="lang-en"><strong>Intentional:</strong> All entries share Inclusion Group <code>${escHtml(c.shared[0])}</code>, so only <strong>1 winner</strong> fires per turn. Tap an entry to edit.</span>`
+        :`<span class="lang-id"><strong>Apa yang harus dilakukan?</strong> (1) Kalau cuma mau <strong>1 yang nyala</strong> per giliran, samakan <strong>Inclusion Group</strong>-nya. (2) Kalau pemicunya harus beda, ubah/hapus keyword yang sama. (3) Abaikan jika memang sengaja mau semuanya nyala bareng.</span><span class="lang-en"><strong>What to do?</strong> (1) If only <strong>1 should fire</strong> at a time, give them the same <strong>Inclusion Group</strong>. (2) Otherwise, change/remove the overlapping keyword. (3) Ignore if you want all of them firing together.</span>`;
+      return `<div class="col-item ${c.isGrouped?'grouped':''}"><div class="col-top">${statusBadge}${grpChip}<span class="tok-mono">${c.items.length} entries</span></div><div class="col-key">${escHtml(c.key)}</div><div class="col-entries">${entBtns}</div><div class="col-help">${helpTxt}</div></div>`;
+    }).join('')+(sortedCols.length>10?`<div class="tok-mono">+ ${sortedCols.length-10} more...</div>`:'');
+    cb.querySelectorAll('[data-jump-idx]').forEach(btn=>btn.addEventListener('click',()=>{
+      const ent=entriesList[Number(btn.dataset.jumpIdx)];if(!ent)return;
+      if(activeFilter!=='all'){activeFilter='all';document.querySelectorAll('#filterBar .pill[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));}
+      if(searchQuery){searchQuery='';document.getElementById('entrySearch').value='';}
+      openEntries.add(ent);runAudit();
+      const target=[...entryListEl.querySelectorAll('details.entry')].find(d=>d._entryRef===ent);
+      if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+    }));
+  }else cb.style.display='none';
 
   entryListEl.classList.toggle('select-mode',selectMode);entryListEl.innerHTML='';
   const filtered=getFilteredResults();
@@ -1143,7 +1146,7 @@ function runSim(){
   let recC=0;if(recOn){const srcs=[...fired.values()].filter(f=>!f.entry.preventRecursion&&(f.entry.content||'').trim());entriesList.forEach(e=>{if(fired.has(e)||isEntryDisabled(e)||e.excludeRecursion||e.constant)return;const title=e.comment||e.name||`Entry #${e.uid}`;for(const s of srcs){const hk=getKeys(e,false).find(k=>matchKeyAgainst(s.entry.content,k,e));if(hk){const mm=getMinMsgs(e);if(mm&&turn<mm)break;if(!passesSelective(e,getKeys(e,true),ct+'\n'+s.entry.content))break;fired.set(e,{entry:e,title,via:'recursion',key:hk,source:`From "${s.title}"`});recC++;break;}}});}
   const grps=new Map();fired.forEach(f=>{const g=getGroup(f.entry);if(!g)return;g.split(',').map(x=>x.trim()).filter(Boolean).forEach(gn=>{if(!grps.has(gn))grps.set(gn,[]);grps.get(gn).push(f);});});
   grps.forEach((ms,gn)=>{const act=ms.filter(m=>fired.has(m.entry));if(act.length<=1)return;act.sort((a,b)=>(Number(!!b.entry.groupOverride)-Number(!!a.entry.groupOverride))||((b.entry.order??0)-(a.entry.order??0))||((b.entry.groupWeight??100)-(a.entry.groupWeight??100)));const w=act[0];w.source+=` · Won "${gn}"`;act.slice(1).forEach(l=>{fired.delete(l.entry);blocked.push({title:l.title,reason:`Lost "${gn}" to "${w.title}"`});});});
-  let tokens=0;[...fired.values()].sort((a,b)=>(b.entry.order??0)-(a.entry.order??0)).forEach(f=>{tokens+=Math.ceil((f.entry.content||'').length/4);const p=getProb(f.entry),pt=p<100?`<span class="badge warn">${p}%</span>`:'',c=f.via==='recursion'?'rec':(f.via==='bot'?'bot':'direct'),d=document.createElement('div');d.className='sim-card '+c;d.innerHTML=`<div class="sim-main"><div class="sim-title">${escHtml(f.title)}</div><div class="sim-sub">${escHtml(f.source)}</div></div><div class="sim-tags">${pt}<code class="tag">${escHtml(f.key)}</code></div>`;res.appendChild(d);});
+  let tokens=0;[...fired.values()].sort((a,b)=>(b.entry.order??0)-(a.entry.order??0)).forEach(f=>{tokens+=Math.ceil((f.entry.content||'').length/4);const p=getProb(f.entry),pt=p<100?`<span class="badge warn">${p}%</span>`:'',c=f.via==='recursion'?'rec':(f.via==='bot'?'bot':'direct'),d=document.createElement('div');d.className='sim-card '+c;d.innerHTML=`<div class="sim-row-top"><div class="sim-title">${escHtml(f.title)}</div>${pt}</div><div class="sim-sub">${escHtml(f.source)}</div><div class="sim-key">${escHtml(f.key)}</div>`;res.appendChild(d);});
   blocked.forEach(b=>{const d=document.createElement('div');d.className='sim-card blocked';d.innerHTML=`<div class="sim-main"><div class="sim-title">${escHtml(b.title)}</div><div class="sim-sub">${escHtml(b.reason)}</div></div>`;res.appendChild(d);});
   if(recC>=4){const w=document.createElement('div');w.className='sim-warn-banner';w.innerHTML=`<strong>Recursion Blowout (${recC} chained!)</strong> — enable Prevent Recursion.`;res.prepend(w);}
   tok.textContent=`${fired.size} fired · ~${tokens}t`;
