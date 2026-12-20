@@ -51,7 +51,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13.
 [data-lang="both"] p.lang-en,[data-lang="both"] div.lang-en,[data-lang="both"] ul.lang-en,[data-lang="both"] span.lang-en{color:var(--ink-2);font-size:12px;}
 [data-lang="both"] p.lang-en,[data-lang="both"] div.lang-en,[data-lang="both"] ul.lang-en{margin-top:4px;}
 [data-lang="both"] .badge .lang-en,[data-lang="both"] .q-btn .lang-en{display:none!important;}
-[data-lang="both"] .tip-note span.lang-en,[data-lang="both"] .avoid-note span.lang-en,[data-lang="both"] .info-banner span.lang-en,[data-lang="both"] .issue span.lang-en,[data-lang="both"] .col-help span.lang-en,[data-lang="both"] .tok-warn span.lang-en{display:block;margin-top:3px;opacity:.84;font-size:11px;color:inherit;}
+[data-lang="both"] .tip-note span.lang-en,[data-lang="both"] .avoid-note span.lang-en,[data-lang="both"] .info-banner span.lang-en,[data-lang="both"] .issue span.lang-en,[data-lang="both"] .col-help span.lang-en,[data-lang="both"] .tok-warn span.lang-en,[data-lang="both"] .exp-desc span.lang-en{display:block;margin-top:3px;opacity:.84;font-size:11px;color:inherit;}
 [data-lang="en"] .lang-en{color:inherit;font-size:inherit;margin-top:0;}
 
 .app{max-width:520px;margin:0 auto;padding:0 12px 24px;overflow-x:clip;}
@@ -89,7 +89,6 @@ h2{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.2;let
 .q-btn.accent-q{background:var(--accent-btn);color:var(--on-accent);border-color:transparent;}
 .q-btn svg{width:17px;height:17px;} .q-btn span{font-size:11px;font-weight:600;}
 
-/* Empty-state shortcut card */
 .empty-shortcuts{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:14px;margin-bottom:10px;}
 .empty-shortcuts p{font-size:12px;color:var(--ink-2);margin-top:2px;margin-bottom:9px;}
 .shortcut-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
@@ -114,8 +113,7 @@ h2{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.2;let
 .stat-pill.warn-pill{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 25%,transparent);}
 .stat-pill.warn-pill b{color:var(--warn);}
 
-/* Token & Context Warning Box */
-#tokenWarnBox{display:none;margin-top:9px;display:flex;flex-direction:column;gap:5px;}
+#tokenWarnBox{display:none;margin-top:9px;flex-direction:column;gap:5px;}
 .tok-warn{font-size:11.5px;padding:7px 10px;border-radius:var(--r-sm);line-height:1.4;border:1px solid transparent;}
 .tok-warn.err{background:var(--err-soft);color:var(--err);border-color:color-mix(in srgb,var(--err) 22%,transparent);}
 .tok-warn.warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 22%,transparent);}
@@ -358,6 +356,21 @@ details.guide-acc[open] summary::after{transform:rotate(90deg);}
 .kbd-hint{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-top:8px;line-height:1.5;}
 .kbd-hint code{background:var(--surface-2);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--ink-2);}
 
+/* Export Modal & .js Warning */
+.exp-list{display:flex;flex-direction:column;gap:9px;}
+.exp-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:11px;}
+.exp-card.js-card{border-color:color-mix(in srgb,var(--warn) 40%,transparent);}
+.exp-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;}
+.exp-title{font-size:13px;font-weight:600;color:var(--ink);}
+.exp-desc{font-size:11.5px;color:var(--ink-2);line-height:1.42;}
+.exp-warn-box{margin:8px 0;padding:9px 10px;border-radius:var(--r-sm);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 26%,transparent);font-size:11px;line-height:1.45;color:var(--ink-2);}
+.exp-warn-box strong{color:var(--warn);}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.exp-cols div b{display:block;font-size:10.5px;margin-bottom:2px;}
+.exp-cols .ok-col b{color:var(--ok);} .exp-cols .no-col b{color:var(--err);}
+.exp-cols ul{margin-left:14px;display:flex;flex-direction:column;gap:1px;}
+.exp-found{margin-top:6px;padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn);font-weight:500;}
+
 .preview-box{background:var(--input-bg);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 11px;font-size:12.5px;margin-top:8px;white-space:pre-wrap;word-break:break-word;}
 mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-weight:600;}
 .rx-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 11px;margin-bottom:7px;}
@@ -372,6 +385,7 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
 .bottom-nav button.active{color:var(--accent);background:var(--accent-soft);font-weight:600;}
 #hiddenFile,#mergeFile,#pasteFile{display:none;}
 @media (max-width:460px){.dot-tag{display:none;}.hdr-btn .lbl-hide{display:none;}.hdr-btn.themes-btn{width:29px;padding:0;}}
+@media (max-width:400px){.exp-cols{grid-template-columns:1fr;}}
 @media (max-width:390px){.stats-row{grid-template-columns:repeat(2,1fr);}.set-grid,.recipes,.grid-2,.preset-grid,.shortcut-row{grid-template-columns:1fr;}.pie-wrap{flex-direction:column;align-items:stretch;}.pie-ring{margin:0 auto;}.pill.collapse-pill{margin-left:0;}}
 </style>
 </head>
@@ -382,6 +396,68 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
 <input type="file" id="pasteFile" accept=".json,.txt,.js,application/json,text/plain,text/javascript,application/javascript" />
 
 <div class="modal-bg" id="lightbox"><div class="lightbox-inner" id="lightboxInner"></div></div>
+
+<div class="modal-bg" id="exportModal"><div class="modal-card wide">
+  <div class="modal-head">
+    <h3 id="expModalTitle">Export Lorebook</h3>
+    <button type="button" class="modal-x" data-close-modal="exportModal">✕</button>
+  </div>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-top"><span class="exp-title">SillyTavern / Lumiverse</span><span class="badge info">.json object</span></div>
+      <p class="exp-desc"><span class="lang-id">Format penuh <code class="tag">{ name, entries }</code> — semua field ikut (Sticky, Cooldown, Delay, Recursion, Injection, Role, Outlet, Regex).</span><span class="lang-en">Full <code class="tag">{ name, entries }</code> format — keeps every field (Sticky, Cooldown, Delay, Recursion, Injection, Role, Outlet, Regex).</span></p>
+      <div class="btn-row"><button type="button" class="btn sm primary" id="expStDl">⬇ Download JSON</button><button type="button" class="btn sm" id="expStCp">Copy JSON</button></div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top"><span class="exp-title">Janitor AI Lorebook</span><span class="badge ok">[] .json array</span></div>
+      <p class="exp-desc"><span class="lang-id">Array <code class="tag">[ ... ]</code> untuk editor <code class="tag">&lt;&gt;</code> Janitor AI. Tips: klik <strong>JAI Ready</strong> dulu jika masih ada regex.</span><span class="lang-en">Array <code class="tag">[ ... ]</code> for Janitor AI's <code class="tag">&lt;&gt;</code> editor. Tip: run <strong>JAI Ready</strong> first if you have regex keys.</span></p>
+      <div class="btn-row"><button type="button" class="btn sm primary" id="expJaiDl">⬇ Download [] JSON</button><button type="button" class="btn sm" id="expJaiCp">Copy JAI []</button></div>
+    </div>
+
+    <div class="exp-card js-card">
+      <div class="exp-top"><span class="exp-title">Janitor AI Advanced Script</span><span class="badge warn">.js ES5</span></div>
+      <p class="exp-desc"><span class="lang-id">Script ES5 murni (<code class="tag">var</code> + fungsi biasa) siap tempel ke <strong>Advanced Scripts</strong>. Entry OFF otomatis dilewati.</span><span class="lang-en">Pure ES5 script (<code class="tag">var</code> + classic functions) ready for <strong>Advanced Scripts</strong>. OFF entries are skipped.</span></p>
+      <div class="exp-warn-box">
+        <strong><span class="lang-id">⚠ Baca dulu sebelum export .js — apa yang ikut &amp; tidak ikut:</span><span class="lang-en">⚠ Read first before exporting .js — what's included vs. skipped:</span></strong>
+        <div class="exp-cols">
+          <div class="ok-col">
+            <b><span class="lang-id">✓ Ikut (.js)</span><span class="lang-en">✓ Included</span></b>
+            <ul>
+              <li>Keywords (plain &amp; <code class="tag">/regex/i</code>)</li>
+              <li>Whole Words &amp; Case Sens.</li>
+              <li>Constant (always on)</li>
+              <li>Secondary + Selective Logic</li>
+              <li>Probability % &amp; Min Msgs</li>
+              <li>Inclusion Group (+ Weight)</li>
+              <li>Routing Scenario / Personality</li>
+            </ul>
+          </div>
+          <div class="no-col">
+            <b><span class="lang-id">✕ Tidak ikut (limit JAI)</span><span class="lang-en">✕ Skipped (JAI limit)</span></b>
+            <ul>
+              <li>Sticky &amp; Cooldown</li>
+              <li>Recursion (Prevent/Exclude/Delay)</li>
+              <li>@ Depth injection position</li>
+              <li>Role (User / Assistant)</li>
+              <li>Outlet Name</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-found" id="expJsFound" style="display:none;"></div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <label class="label" for="expJsRoute"><span class="lang-id">Tujuan Teks (Routing)</span><span class="lang-en">Injection Target</span></label>
+        <select class="select" id="expJsRoute">
+          <option value="auto">Auto (Before Char → scenario, others → personality)</option>
+          <option value="personality">All → context.character.personality</option>
+          <option value="scenario">All → context.character.scenario</option>
+        </select>
+      </div>
+      <div class="btn-row"><button type="button" class="btn sm primary" id="expJsDl">⬇ Download .js</button><button type="button" class="btn sm" id="expJsCp">Copy .js</button></div>
+    </div>
+  </div>
+</div></div>
 
 <div class="modal-bg" id="settingsModal"><div class="modal-card">
   <div class="modal-head"><h3>Themes &amp; Preferences</h3><button type="button" class="modal-x" data-close-modal="settingsModal">✕</button></div>
@@ -445,7 +521,7 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
     <div class="brand"><strong>Lorebook<em>.</em></strong><span class="dot-tag">CAFÉ STUDIO</span></div>
     <div class="top-ctrl">
       <button type="button" class="hdr-btn sq" id="topImportBtn" title="Import .json / .txt / .js"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L8 8m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="hdr-btn sq" id="topExportBtn" title="Export JSON"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="hdr-btn sq" id="topExportBtn" title="Export (.json / .js)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="hdr-btn lang-box" id="langCycleBtn" title="Switch language (ID / ID+EN / EN)">ID</button>
       <button type="button" class="hdr-btn themes-btn" id="settingsBtn" title="Themes & Settings"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="7" height="15" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg><span class="lbl-hide">Themes</span></button>
     </div>
@@ -455,8 +531,8 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
     <section class="hero-cup">
       <div>
         <h1><span class="lang-id">Rapikan Lorebook-mu</span><span class="lang-en">Brew a Cleaner Lorebook</span></h1>
-        <p class="lang-id">Support <strong>.json</strong>, <strong>.txt</strong>, &amp; auto-convert <strong>JAI Advanced .js</strong> — scan, edit, simulasi, export.</p>
-        <p class="lang-en">Supports <strong>.json</strong>, <strong>.txt</strong>, &amp; auto-converts <strong>JAI Advanced .js</strong> — scan, edit, simulate, export.</p>
+        <p class="lang-id">Support <strong>.json</strong>, <strong>.txt</strong>, &amp; import/export <strong>JAI Advanced .js</strong> — scan, edit, simulasi.</p>
+        <p class="lang-en">Supports <strong>.json</strong>, <strong>.txt</strong>, &amp; <strong>JAI Advanced .js</strong> import/export — scan, edit, simulate.</p>
       </div>
       <svg class="hero-art" viewBox="0 0 124 124" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M88 22L90.5 16L93 22L99 24.5L93 27L90.5 33L88 27L82 24.5L88 22Z" fill="#E0607E"/>
@@ -492,13 +568,12 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
     </div>
 
     <div class="info-banner" id="jaiBanner">
-      <span class="lang-id"><strong>Mode Janitor AI aktif:</strong> Cek plain-word keys (tanpa regex), skip Sticky/Recursion, cek <strong>Message Depth</strong> &amp; <strong>Inclusion Group</strong>. Bisa import file <strong>.js Advanced Script</strong> atau pakai <strong>Copy JAI []</strong> buat editor <code class="tag">&lt;&gt;</code>.</span>
-      <span class="lang-en"><strong>Janitor AI Mode:</strong> Plain-word keys (no regex), skips Sticky/Recursion, checks <strong>Message Depth</strong> &amp; <strong>Inclusion Groups</strong>. Import <strong>.js Advanced Scripts</strong> or use <strong>Copy JAI []</strong> for <code class="tag">&lt;&gt;</code>.</span>
+      <span class="lang-id"><strong>Mode Janitor AI aktif:</strong> Cek plain-word keys (tanpa regex), skip Sticky/Recursion, cek <strong>Message Depth</strong> &amp; <strong>Inclusion Group</strong>. Pakai tombol <strong>↓</strong> untuk export <strong>[] .json</strong> atau <strong>.js Advanced Script</strong>.</span>
+      <span class="lang-en"><strong>Janitor AI Mode:</strong> Plain-word keys (no regex), skips Sticky/Recursion, checks <strong>Message Depth</strong> &amp; <strong>Inclusion Groups</strong>. Use <strong>↓</strong> to export <strong>[] .json</strong> or <strong>.js Advanced Script</strong>.</span>
     </div>
 
     <div class="info-banner" id="convertBanner"></div>
 
-    <!-- Empty-state Quick Shortcuts -->
     <section class="empty-shortcuts" id="emptyShortcuts">
       <span class="sec-label"><span class="lang-id">PINTASAN CEPAT</span><span class="lang-en">QUICK SHORTCUTS</span></span>
       <p class="lang-id">Baru bikin Lorebook atau bingung soal Injection, Depth, &amp; Regex? Mulai dari sini:</p>
@@ -528,7 +603,7 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
             </div>
             <div><label class="label-caps" for="lbDesc">Description</label><input id="lbDesc" class="input" placeholder="Short description..." /></div>
             <div><label class="label-caps" for="lbFile">Export Filename</label><input id="lbFile" class="input mono" placeholder="lorebook.json" /></div>
-            <div class="btn-row" style="justify-content:space-between;margin-top:2px;"><button type="button" class="btn sm" id="exportBtn">Download JSON</button><button type="button" class="btn sm danger" id="clearAllBtn">Delete Book</button></div>
+            <div class="btn-row" style="justify-content:space-between;margin-top:2px;"><button type="button" class="btn sm primary" id="exportBtn">⬇ Export…</button><button type="button" class="btn sm danger" id="clearAllBtn">Delete Book</button></div>
           </div>
         </div>
         <div class="card-head"><span class="sec-label">Audit</span><div class="seg-pills chart-toggle"><button type="button" class="active" data-chart="health">Health</button><button type="button" data-chart="tokens">Tokens</button></div></div>
@@ -577,7 +652,7 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
         <div class="drag-hint"><span class="lang-id">Seret ikon ⋮⋮ untuk ubah urutan</span><span class="lang-en">Drag ⋮⋮ to reorder</span></div>
         <div class="bulk-bar" id="bulkBar">
           <div class="bulk-head"><span id="bulkCount">0 selected</span><div class="bulk-head-btns"><button type="button" class="btn sm" id="bulkSelectAllBtn">Select All</button><button type="button" class="btn sm" id="bulkClearBtn">Clear</button><button type="button" class="btn sm primary" id="bulkDoneBtn">Done</button></div></div>
-          <div class="bulk-btns"><button type="button" class="btn sm" id="bulkExportBtn">⬇ Export</button><button type="button" class="btn sm" id="bulkGroupBtn">Group</button><button type="button" class="btn sm" id="bulkOrderBtn">Order</button><button type="button" class="btn sm" id="bulkDepthBtn">Depth</button><button type="button" class="btn sm" id="bulkToggleBtn">ON / OFF</button><button type="button" class="btn sm danger" id="bulkDelBtn">Delete</button></div>
+          <div class="bulk-btns"><button type="button" class="btn sm" id="bulkExportBtn">⬇ Export…</button><button type="button" class="btn sm" id="bulkGroupBtn">Group</button><button type="button" class="btn sm" id="bulkOrderBtn">Order</button><button type="button" class="btn sm" id="bulkDepthBtn">Depth</button><button type="button" class="btn sm" id="bulkToggleBtn">ON / OFF</button><button type="button" class="btn sm danger" id="bulkDelBtn">Delete</button></div>
         </div>
         <div class="entry-list" id="entryList"></div>
       </section>
@@ -811,26 +886,25 @@ mark.hl{background:#FDE047;color:#111827;padding:0 3px;border-radius:4px;font-we
       <div class="visual-card" data-img-slot="st_setup"><svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="185" rx="14" fill="#FDFBF3"/><rect x="14" y="14" width="392" height="44" rx="11" fill="#2A64B5"/><text x="26" y="31" fill="#FFF" font-family="Outfit,sans-serif" font-size="10" font-weight="700">SILLYTAVERN · WORLD INFO GLOBALS</text><rect x="26" y="37" width="84" height="14" rx="7" fill="rgba(255,255,255,.2)"/><text x="34" y="47" fill="#FFF" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700">Depth: 2–4</text><rect x="116" y="37" width="90" height="14" rx="7" fill="rgba(255,255,255,.2)"/><text x="124" y="47" fill="#FFF" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700">Budget: 20%</text><rect x="212" y="37" width="110" height="14" rx="7" fill="#E8F7F0"/><text x="220" y="47" fill="#167E56" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700">Auto-Regex ✓</text><rect x="14" y="68" width="392" height="103" rx="12" fill="#FFF" stroke="#2A64B5" stroke-width="1.6"/><text x="26" y="86" fill="#54657C" font-family="Outfit,sans-serif" font-size="8.5" font-weight="700">PRIMARY KEYS (REGEX AUTO-DETECTED)</text><rect x="26" y="92" width="225" height="24" rx="7" fill="#F4F6FA" stroke="#DCE5F2"/><text x="34" y="108" fill="#2A64B5" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600">/\bRayshift(?:s|ed|ing)?\b/i</text><rect x="260" y="92" width="66" height="24" rx="7" fill="#FEF5E6"/><text x="269" y="107" fill="#B26A10" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Sticky: 3</text><rect x="332" y="92" width="62" height="24" rx="7" fill="#E3EFFC"/><text x="340" y="107" fill="#2A64B5" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Ord: 100</text><rect x="26" y="128" width="13" height="13" rx="3.5" fill="#167E56"/><path d="M29.5 134.5L31.8 136.8L35.8 132" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><text x="44" y="138" fill="#172235" font-family="Inter,sans-serif" font-size="10" font-weight="700">Prevent Recursion</text><rect x="164" y="128" width="13" height="13" rx="3.5" fill="#167E56"/><path d="M167.5 134.5L169.8 136.8L173.8 132" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><text x="182" y="138" fill="#172235" font-family="Inter,sans-serif" font-size="10" font-weight="700">Match Whole Words</text><rect x="26" y="148" width="368" height="16" rx="8" fill="#FDF0EE"/><text x="36" y="159" fill="#CF453E" font-family="Inter,sans-serif" font-size="8.8" font-weight="700">★ Put Constant entries in Before Char (Order 5–20) for prompt caching!</text></svg><div class="visual-cap"><span>SillyTavern World Info Cheat-Sheet</span><em>Tap to zoom ⤢</em></div></div>
       <div class="set-grid"><div class="set-box"><div class="sk">Scan Depth</div><div class="sv">2 – 4</div><div class="sd">Cek 2–4 pesan terakhir.</div></div><div class="set-box"><div class="sk">Token Budget</div><div class="sv">15% – 25%</div><div class="sd">Batas konteks lore.</div></div><div class="set-box"><div class="sk">Keyword Style</div><div class="sv">Auto Regex</div><div class="sd">Baca <code class="tag">/\b...\b/i</code> otomatis.</div></div><div class="set-box"><div class="sk">Sticky / Delay</div><div class="sv">Full Support</div><div class="sd">Sticky, Cooldown, Delay, Rec.</div></div></div>
       <div class="recipes"><div class="recipe"><div class="rt">World / Roster</div><div><span class="rtag">Order 5–20</span><span class="rtag">Before Char</span></div></div><div class="recipe"><div class="rt">Location / NPC</div><div><span class="rtag">Order 85–150</span><span class="rtag">Sticky 2–3</span></div></div><div class="recipe"><div class="rt">Secret / Twist</div><div><span class="rtag">Delay 12–25</span><span class="rtag">Exclude Rec</span></div></div><div class="recipe"><div class="rt" style="color:var(--nsfw);">NSFW</div><div><span class="rtag">Sticky 5</span><span class="rtag">Depth 1–2</span></div></div></div>
-      <div class="tip-note"><strong>Flow:</strong> Mode <code class="tag">ST</code> → opsional klik <strong>Regex</strong> → <strong>Download JSON</strong>.</div>
+      <div class="tip-note"><strong>Flow:</strong> Mode <code class="tag">ST</code> → opsional klik <strong>Regex</strong> → tombol <strong>↓ Export</strong> → <strong>SillyTavern / Lumiverse .json</strong>.</div>
     </section></div>
     <div class="eng-pane" id="pane-lumi"><section class="card">
       <span class="sec-label">LUMIVERSE</span><h2><span class="lang-id">Setting Lorebook di Lumiverse</span><span class="lang-en">Recommended Lumiverse Settings</span></h2>
       <div class="visual-card" data-img-slot="lumi_setup"><svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="185" rx="14" fill="#FDFBF3"/><rect x="14" y="14" width="392" height="36" rx="11" fill="#2A64B5"/><text x="26" y="36" fill="#FFF" font-family="Outfit,sans-serif" font-size="10.5" font-weight="700">LUMIVERSE · LOREBOOK ENTRY CHECKS</text><rect x="14" y="60" width="392" height="111" rx="12" fill="#FFF" stroke="#2A64B5" stroke-width="1.6"/><rect x="26" y="74" width="174" height="36" rx="9" fill="#E8F7F0" stroke="#167E56" stroke-width="1.4"/><rect x="36" y="85" width="14" height="14" rx="4" fill="#167E56"/><path d="M39.5 92L42 94.5L46.5 89.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><text x="57" y="90" fill="#172235" font-family="Outfit,sans-serif" font-size="10" font-weight="700">Match Whole Words</text><text x="57" y="102" fill="#167E56" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Turn ON for Plain keys!</text><rect x="210" y="74" width="184" height="36" rx="9" fill="#FDF0EE" stroke="#CF453E" stroke-width="1.4"/><rect x="220" y="85" width="14" height="14" rx="4" fill="#CF453E"/><text x="224.5" y="95.5" fill="#fff" font-family="Outfit,sans-serif" font-size="10" font-weight="700">!</text><text x="241" y="90" fill="#172235" font-family="Outfit,sans-serif" font-size="10" font-weight="700">Use Regex Toggle</text><text x="241" y="102" fill="#CF453E" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">OFF = Plain · ON = /b/i</text><rect x="26" y="122" width="114" height="22" rx="7" fill="#F4F6FA" stroke="#DCE5F2"/><text x="36" y="136" fill="#2A64B5" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Sticky / Delay ✓</text><rect x="148" y="122" width="122" height="22" rx="7" fill="#F4F6FA" stroke="#DCE5F2"/><text x="158" y="136" fill="#2A64B5" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Prevent Rec: ON</text><rect x="278" y="122" width="116" height="22" rx="7" fill="#FEF5E6"/><text x="288" y="136" fill="#B26A10" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Multi-LB Ready</text><text x="28" y="161" fill="#54657C" font-family="Inter,sans-serif" font-size="9">Tip: Full parity with ST (Sticky, Cooldown, Delay, Recursion &amp; Token Budget).</text></svg><div class="visual-cap"><span>Lumiverse Lorebook Cheat-Sheet</span><em>Tap to zoom ⤢</em></div></div>
       <div class="set-grid"><div class="set-box"><div class="sk">Scan Depth &amp; Budget</div><div class="sv">2–4 · 20%</div><div class="sd">Support penuh seperti ST.</div></div><div class="set-box"><div class="sk">Sticky / Delay</div><div class="sv">Full Support</div><div class="sd">Sticky, Cooldown, Delay, Rec.</div></div><div class="set-box"><div class="sk">Use Regex Toggle</div><div class="sv">Per-Entry</div><div class="sd">Default OFF — centang jika regex.</div></div><div class="set-box"><div class="sk">Whole Words</div><div class="sv">Wajib ON</div><div class="sd">Wajib untuk Plain keys.</div></div></div>
       <div class="recipes"><div class="recipe"><div class="rt">World / Roster</div><div><span class="rtag">Order 5–20</span><span class="rtag">Prevent Rec</span></div></div><div class="recipe"><div class="rt">Location / NPC</div><div><span class="rtag">Order 85–150</span><span class="rtag">Sticky 2–3</span></div></div><div class="recipe"><div class="rt">Secret / Twist</div><div><span class="rtag">Delay 12–25</span><span class="rtag">Exclude Rec</span></div></div><div class="recipe"><div class="rt" style="color:var(--nsfw);">NSFW</div><div><span class="rtag">Sticky 5</span><span class="rtag">No Rec</span></div></div></div>
-      <div class="tip-note"><strong>Flow:</strong> <code class="tag">Lumi</code> / <code class="tag">Lumi Rx</code> → <strong>Whole Words ON</strong> → <strong>Download JSON</strong>.</div>
+      <div class="tip-note"><strong>Flow:</strong> <code class="tag">Lumi</code> / <code class="tag">Lumi Rx</code> → <strong>Whole Words ON</strong> → tombol <strong>↓ Export</strong>.</div>
     </section></div>
     <div class="eng-pane" id="pane-jai"><section class="card">
       <span class="sec-label">JANITOR AI</span><h2><span class="lang-id">Setting Lorebook di Janitor AI</span><span class="lang-en">Recommended Janitor AI Settings</span></h2>
       <div class="visual-card" data-img-slot="jai_setup"><svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="185" rx="14" fill="#FDFBF3"/><rect x="14" y="14" width="392" height="40" rx="11" fill="#2A64B5"/><text x="26" y="38" fill="#FFF" font-family="Outfit,sans-serif" font-size="10.5" font-weight="700">JANITOR AI · SCRIPTS / LOREBOOK</text><rect x="282" y="22" width="114" height="24" rx="12" fill="#FFF"/><text x="292" y="37.5" fill="#2A64B5" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">&lt;&gt; Paste [ ]</text><rect x="14" y="64" width="392" height="107" rx="12" fill="#FFF" stroke="#2A64B5" stroke-width="1.6"/><rect x="26" y="76" width="115" height="36" rx="9" fill="#E8F7F0" stroke="#167E56" stroke-width="1.2"/><text x="35" y="91" fill="#167E56" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Plain Words Only</text><text x="35" y="104" fill="#54657C" font-family="Inter,sans-serif" font-size="8.5">Case Sens: OFF</text><rect x="149" y="76" width="122" height="36" rx="9" fill="#FEF5E6" stroke="#B26A10" stroke-width="1.2"/><text x="158" y="91" fill="#B26A10" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Message Depth: 1</text><text x="158" y="104" fill="#54657C" font-family="Inter,sans-serif" font-size="8.5">Stops bot echo loops</text><rect x="279" y="76" width="115" height="36" rx="9" fill="#E3EFFC"/><text x="288" y="91" fill="#2A64B5" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">Inc. Groups</text><text x="288" y="104" fill="#54657C" font-family="Inter,sans-serif" font-size="8.5">1 winner / group</text><rect x="26" y="124" width="368" height="34" rx="9" fill="#0E1F36"/><text x="37" y="139" fill="#8AC4FF" font-family="Outfit,sans-serif" font-size="9.5" font-weight="700">VERIFY IN TEST CHAT:</text><text x="37" y="151" fill="#F6F2E7" font-family="JetBrains Mono,monospace" font-size="9">Show Debug Panel → Changes (see exact fired entries)</text></svg><div class="visual-cap"><span>Janitor AI Scripts Cheat-Sheet</span><em>Tap to zoom ⤢</em></div></div>
       <div class="set-grid"><div class="set-box"><div class="sk">Keyword Style</div><div class="sv">Plain Only</div><div class="sd">Case Sensitive: <strong>OFF</strong>.</div></div><div class="set-box"><div class="sk">Message Depth</div><div class="sv">1 / 3–5</div><div class="sd">1 = user-only (anti loop).</div></div><div class="set-box"><div class="sk">Sticky / Rec</div><div class="sv">None</div><div class="sd">Rerolls tiap turn.</div></div><div class="set-box"><div class="sk">Max / Entry</div><div class="sv">&lt;150 tok</div><div class="sd">Ringkas &amp; fokus.</div></div></div>
       <div class="recipes"><div class="recipe"><div class="rt">World / Core</div><div><span class="rtag">Order 5–20</span><span class="rtag">&lt;150 tok</span></div></div><div class="recipe"><div class="rt">Location / NPC</div><div><span class="rtag">Depth 3</span><span class="rtag">Inc. Group</span></div></div><div class="recipe"><div class="rt">Secret / Twist</div><div><span class="rtag">Min Msg 12–25</span><span class="rtag">Depth 1–3</span></div></div><div class="recipe"><div class="rt" style="color:var(--nsfw);">NSFW</div><div><span class="rtag">Depth 1–2</span><span class="rtag">Selective ON</span></div></div></div>
-      <div class="tip-note"><strong>Flow:</strong> Klik <strong>JAI Ready</strong> → <strong>Copy JAI []</strong> → paste ke <code class="tag">&lt;&gt;</code> → cek <strong>Debug Panel → Changes</strong>.</div>
+      <div class="tip-note"><strong>Flow:</strong> Klik <strong>JAI Ready</strong> → tombol <strong>↓ Export</strong> → pilih <strong>[] .json</strong> atau <strong>.js Advanced Script</strong> → cek <strong>Debug Panel → Changes</strong>.</div>
     </section></div>
-    <section class="card"><span class="sec-label">QUICK CONVERT</span><h2><span class="lang-id">Pindah File Antar Platform</span><span class="lang-en">Convert Between Platforms</span></h2><div class="guide-body" style="border-top:none;margin-top:4px;padding-top:0;"><ul class="lang-id"><li><strong>ST ↔ Lumiverse:</strong> Langsung kompatibel! Jika regex, nyalakan <strong>Use Regex</strong> di Lumi (atau klik <strong>Plain</strong>).</li><li><strong>ST / Lumi → JAI:</strong> Import → klik <strong>JAI Ready</strong> → pangkas entry &gt;150t → <strong>Copy JAI []</strong>.</li><li><strong>JAI → ST / Lumi:</strong> Paste array JAI → opsional <strong>Regex</strong> → atur Sticky &amp; Prevent Rec → Export.</li><li><strong>JAI Advanced .js → Lorebook:</strong> Langsung Import file <strong>.js</strong> / <strong>.txt</strong> (otomatis dikonversi aman tanpa <code>eval</code>).</li></ul><ul class="lang-en"><li><strong>ST ↔ Lumiverse:</strong> Directly compatible! Enable <strong>Use Regex</strong> in Lumi (or click <strong>Plain</strong>).</li><li><strong>ST / Lumi → JAI:</strong> Import → click <strong>JAI Ready</strong> → trim &gt;150t → <strong>Copy JAI []</strong>.</li><li><strong>JAI → ST / Lumi:</strong> Paste array → optionally <strong>Regex</strong> → set Sticky &amp; Prevent Rec → Export.</li><li><strong>JAI Advanced .js → Lorebook:</strong> Directly import <strong>.js</strong> / <strong>.txt</strong> files (auto-converted safely without <code>eval</code>).</li></ul></div></section>
+    <section class="card"><span class="sec-label">QUICK CONVERT</span><h2><span class="lang-id">Pindah File Antar Platform</span><span class="lang-en">Convert Between Platforms</span></h2><div class="guide-body" style="border-top:none;margin-top:4px;padding-top:0;"><ul class="lang-id"><li><strong>ST ↔ Lumiverse:</strong> Langsung kompatibel! Jika regex, nyalakan <strong>Use Regex</strong> di Lumi (atau klik <strong>Plain</strong>).</li><li><strong>ST / Lumi → JAI:</strong> Import → klik <strong>JAI Ready</strong> → pangkas entry &gt;150t → Export <strong>[] .json</strong> atau <strong>.js</strong>.</li><li><strong>JAI → ST / Lumi:</strong> Paste array / import <strong>.js</strong> → opsional <strong>Regex</strong> → atur Sticky &amp; Prevent Rec → Export.</li><li><strong>JAI Advanced .js ↔ Lorebook:</strong> Import &amp; Export langsung didukung secara aman tanpa <code>eval</code>.</li></ul><ul class="lang-en"><li><strong>ST ↔ Lumiverse:</strong> Directly compatible! Enable <strong>Use Regex</strong> in Lumi (or click <strong>Plain</strong>).</li><li><strong>ST / Lumi → JAI:</strong> Import → click <strong>JAI Ready</strong> → trim &gt;150t → Export <strong>[] .json</strong> or <strong>.js</strong>.</li><li><strong>JAI → ST / Lumi:</strong> Paste array / import <strong>.js</strong> → optionally <strong>Regex</strong> → set Sticky &amp; Prevent Rec → Export.</li><li><strong>JAI Advanced .js ↔ Lorebook:</strong> Both import &amp; export supported safely without <code>eval</code>.</li></ul></div></section>
   </main>
 </div>
-
 <nav class="bottom-nav"><div class="bottom-nav-inner">
   <button type="button" class="active" data-view="audit"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Scanner</span></button>
   <button type="button" data-view="regex"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6L4 12L8 18M16 6L20 12L16 18M13.5 5L10.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Regex</span></button>
@@ -844,7 +918,7 @@ let rawLorebookObj=null,entriesList=[],currentFileName='lorebook.json';
 let targetMode='lumi-plain',activeFilter='all',chartMode='health',searchQuery='';
 let editorMode=localStorage.getItem('lb_editor_mode')||'pro';
 let lbMeta={name:'',description:'',folder:'',scanDepth:4};
-let lastAuditResults=[],lastScore=100,undoStack=[],redoStack=[],selectMode=false;
+let lastAuditResults=[],lastScore=100,undoStack=[],redoStack=[],selectMode=false,exportScope='all';
 const MAX_UNDO=15;
 const openEntries=new Set(),selectedEntries=new Set(),dirtyEntries=new Set();
 let autoOpenedBroad=new Set(),activeContentTarget=null;
@@ -872,16 +946,12 @@ const getMinMsgs=e=>Number(e.minMessages??e.delay??0),getGroup=e=>String(e.group
 const isWholeWordsSafe=e=>targetMode==='st'?(e.matchWholeWords!==false):(e.matchWholeWords===true);
 const isEntryDisabled=e=>Boolean(e.disable||e.enabled===false);
 
-// Navigation Helper
 function switchView(viewId){
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===viewId));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+viewId));
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function syncEmptyShortcuts(){
-  const es=document.getElementById('emptyShortcuts');
-  if(es)es.style.display=rawLorebookObj?'none':'block';
-}
+function syncEmptyShortcuts(){const es=document.getElementById('emptyShortcuts');if(es)es.style.display=rawLorebookObj?'none':'block';}
 document.querySelectorAll('[data-jump-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.jumpView)));
 
 // Preferences
@@ -914,82 +984,39 @@ document.querySelectorAll('.visual-card[data-img-slot]').forEach(card=>{
   card.addEventListener('click',()=>{const m=card.querySelector('svg,img');if(!m)return;lightboxInner.innerHTML='';lightboxInner.appendChild(m.cloneNode(true));lightbox.classList.add('open');});
 });
 document.querySelectorAll('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.closeModal).classList.remove('open')));
-['settingsModal','pasteModal','newEntryModal','contentModal'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');});});
+['settingsModal','pasteModal','newEntryModal','contentModal','exportModal'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');});});
 
 // Multi-step Undo / Redo Stack
 const undoBtn=document.getElementById('undoBtn'),redoBtn=document.getElementById('redoBtn');
-function captureState(label){
-  syncRawOrder();
-  return{raw:JSON.parse(JSON.stringify(rawLorebookObj)),mode:targetMode,meta:JSON.parse(JSON.stringify(lbMeta)),fileName:currentFileName,label};
-}
+function captureState(label){syncRawOrder();return{raw:JSON.parse(JSON.stringify(rawLorebookObj)),mode:targetMode,meta:JSON.parse(JSON.stringify(lbMeta)),fileName:currentFileName,label};}
 function updateUndoRedoUI(){
-  undoBtn.disabled=!undoStack.length;
-  undoBtn.title=undoStack.length?`Undo: ${undoStack[undoStack.length-1].label} (${undoStack.length}) · Ctrl+Z`:'Undo';
-  redoBtn.disabled=!redoStack.length;
-  redoBtn.title=redoStack.length?`Redo: ${redoStack[redoStack.length-1].label} (${redoStack.length}) · Ctrl+Y`:'Redo';
+  undoBtn.disabled=!undoStack.length;undoBtn.title=undoStack.length?`Undo: ${undoStack[undoStack.length-1].label} (${undoStack.length}) · Ctrl+Z`:'Undo';
+  redoBtn.disabled=!redoStack.length;redoBtn.title=redoStack.length?`Redo: ${redoStack[redoStack.length-1].label} (${redoStack.length}) · Ctrl+Y`:'Redo';
 }
-function pushUndo(label){
-  if(!rawLorebookObj)return;
-  undoStack.push(captureState(label));
-  if(undoStack.length>MAX_UNDO)undoStack.shift();
-  redoStack=[];
-  updateUndoRedoUI();
-}
+function pushUndo(label){if(!rawLorebookObj)return;undoStack.push(captureState(label));if(undoStack.length>MAX_UNDO)undoStack.shift();redoStack=[];updateUndoRedoUI();}
 function applySnapshot(s){
-  targetMode=s.mode;
-  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===targetMode));
-  syncModeUI();
-  rawLorebookObj=s.raw;
-  lbMeta=s.meta||lbMeta;
-  currentFileName=s.fileName||currentFileName;
-  entriesList=extractEntries(rawLorebookObj);
-  selectedEntries.clear();openEntries.clear();dirtyEntries.clear();autoOpenedBroad=new Set();
-  setSelectMode(false);populateLbMetaUI();saveDraft();runAudit();runSim();
+  targetMode=s.mode;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===targetMode));syncModeUI();
+  rawLorebookObj=s.raw;lbMeta=s.meta||lbMeta;currentFileName=s.fileName||currentFileName;entriesList=extractEntries(rawLorebookObj);
+  selectedEntries.clear();openEntries.clear();dirtyEntries.clear();autoOpenedBroad=new Set();setSelectMode(false);populateLbMetaUI();saveDraft();runAudit();runSim();
 }
-function doUndo(){
-  if(!undoStack.length||!rawLorebookObj)return;
-  const snap=undoStack.pop();
-  redoStack.push(captureState(snap.label));
-  applySnapshot(snap);updateUndoRedoUI();toast(`Undid: ${snap.label}`);
-}
-function doRedo(){
-  if(!redoStack.length||!rawLorebookObj)return;
-  const snap=redoStack.pop();
-  undoStack.push(captureState(snap.label));
-  applySnapshot(snap);updateUndoRedoUI();toast(`Redid: ${snap.label}`);
-}
-undoBtn.addEventListener('click',doUndo);
-redoBtn.addEventListener('click',doRedo);
+function doUndo(){if(!undoStack.length||!rawLorebookObj)return;const snap=undoStack.pop();redoStack.push(captureState(snap.label));applySnapshot(snap);updateUndoRedoUI();toast(`Undid: ${snap.label}`);}
+function doRedo(){if(!redoStack.length||!rawLorebookObj)return;const snap=redoStack.pop();undoStack.push(captureState(snap.label));applySnapshot(snap);updateUndoRedoUI();toast(`Redid: ${snap.label}`);}
+undoBtn.addEventListener('click',doUndo);redoBtn.addEventListener('click',doRedo);
 
-// Desktop Keyboard Shortcuts
+// Keyboard Shortcuts
 document.addEventListener('keydown',e=>{
-  const tag=(e.target.tagName||'').toLowerCase();
-  const inField=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
-  if(e.key==='Escape'){
-    document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));
-    return;
-  }
+  const tag=(e.target.tagName||'').toLowerCase(),inField=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
+  if(e.key==='Escape'){document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));return;}
   if(!(e.ctrlKey||e.metaKey))return;
   const k=e.key.toLowerCase();
-  if(k==='s'){
-    e.preventDefault();
-    const openSave=inField&&e.target.closest('details.entry')?.querySelector('.ed-save');
-    if(openSave){openSave.click();return;}
-    doExport();
-    return;
-  }
+  if(k==='s'){e.preventDefault();const openSave=inField&&e.target.closest('details.entry')?.querySelector('.ed-save');if(openSave){openSave.click();return;}openExportModal('all');return;}
   if(inField)return;
   if(k==='z'&&!e.shiftKey){e.preventDefault();doUndo();}
   else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();doRedo();}
 });
 
 // Dirty / Unsaved Tracking
-function markDirty(det,entry){
-  dirtyEntries.add(entry);
-  det.classList.add('is-dirty');
-  const sb=det.querySelector('.ed-save');
-  if(sb){sb.classList.add('dirty-save');sb.textContent='Save •';}
-}
+function markDirty(det,entry){dirtyEntries.add(entry);det.classList.add('is-dirty');const sb=det.querySelector('.ed-save');if(sb){sb.classList.add('dirty-save');sb.textContent='Save •';}}
 
 document.getElementById('bookToggleBtn').addEventListener('click',()=>{const dr=document.getElementById('bookMetaDrawer'),op=dr.style.display==='none';dr.style.display=op?'block':'none';document.getElementById('bookChevron').textContent=op?'▴':'▾';});
 function toggleEntryEnabled(entry){pushUndo('Toggle ON/OFF');const nowOff=!isEntryDisabled(entry);entry.disable=nowOff;if('enabled' in entry)entry.enabled=!nowOff;saveDraft();runAudit();runSim();toast(nowOff?`OFF: ${entry.comment||entry.name||'Entry'}`:`ON: ${entry.comment||entry.name||'Entry'}`);}
@@ -1001,38 +1028,21 @@ const updCm=()=>{const v=cmTa.value;cmSt.textContent=`# ${Math.ceil(v.length/4)}
 function openContentModal(title,ta,hint,det,entry){activeContentTarget={ta,hint,det,entry};cmTi.textContent=title||'Edit Content';cmTa.value=ta.value;updCm();document.getElementById('contentModal').classList.add('open');setTimeout(()=>cmTa.focus(),50);}
 cmTa.addEventListener('input',updCm);
 document.getElementById('cmInsertChips').addEventListener('click',e=>{const b=e.target.closest('.ins-chip');if(!b)return;const ins=b.dataset.ins,s=cmTa.selectionStart,ed=cmTa.selectionEnd,v=cmTa.value;cmTa.value=v.slice(0,s)+ins+v.slice(ed);cmTa.selectionStart=cmTa.selectionEnd=s+ins.length;cmTa.focus();updCm();});
-document.getElementById('cmDoneBtn').addEventListener('click',()=>{
-  if(activeContentTarget){
-    const changed=activeContentTarget.ta.value!==cmTa.value;
-    activeContentTarget.ta.value=cmTa.value;
-    activeContentTarget.hint.textContent=`# ${Math.ceil(cmTa.value.length/4)} tokens`;
-    if(changed&&activeContentTarget.det&&activeContentTarget.entry)markDirty(activeContentTarget.det,activeContentTarget.entry);
-  }
-  document.getElementById('contentModal').classList.remove('open');
-});
+document.getElementById('cmDoneBtn').addEventListener('click',()=>{if(activeContentTarget){const chg=activeContentTarget.ta.value!==cmTa.value;activeContentTarget.ta.value=cmTa.value;activeContentTarget.hint.textContent=`# ${Math.ceil(cmTa.value.length/4)} tokens`;if(chg&&activeContentTarget.det&&activeContentTarget.entry)markDirty(activeContentTarget.det,activeContentTarget.entry);}document.getElementById('contentModal').classList.remove('open');});
 
-// Pie Chart + Token & Context Warnings
+// Token & Context Warnings
 function renderTokenWarnings(){
   const box=document.getElementById('tokenWarnBox');if(!box)return;
   const active=entriesList.filter(e=>!isEntryDisabled(e));
   const constTok=active.filter(e=>e.constant).reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0);
   const actTok=active.reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0);
   const msgs=[];
-  if(constTok>600){
-    msgs.push({cls:'err',id:`Total Constant terlalu tinggi (~${constTok}t > 600t)! Entry Constant selalu terkirim di tiap pesan — pertimbangkan ubah sebagian jadi keyword-triggered.`,en:`Constant total is too high (~${constTok}t > 600t)! Constant entries send on every single message — consider converting some to keyword triggers.`});
-  }else if(constTok>400){
-    msgs.push({cls:'warn',id:`Total Constant agak tinggi (~${constTok}t, ideal < 400t).`,en:`Constant total is getting heavy (~${constTok}t, ideal < 400t).`});
-  }
-  if(targetMode==='jai'&&actTok>1500){
-    const pct16=Math.round(actTok/16000*100);
-    msgs.push({cls:'warn',id:`Mode JAI: total semua entry aktif ~${actTok}t (~${pct16}% dari 16k). Hanya entry yang terpicu yang masuk — tetap jaga tiap entry < 150t.`,en:`JAI mode: total active pool is ~${actTok}t (~${pct16}% of 16k). Only triggered entries inject — keep individual entries < 150t.`});
-  }else if(actTok>8000){
-    const pct16=Math.round(actTok/16000*100),pct32=Math.round(actTok/32000*100);
-    msgs.push({cls:'info',id:`Info Konteks: jika SEMUA entry nyala bareng = ~${actTok}t (~${pct16}% dari 16k / ~${pct32}% dari 32k). Pastikan Token Budget di frontend aktif.`,en:`Context note: if EVERY entry fired at once = ~${actTok}t (~${pct16}% of 16k / ~${pct32}% of 32k). Keep frontend Token Budget enabled.`});
-  }
+  if(constTok>600)msgs.push({cls:'err',id:`Total Constant terlalu tinggi (~${constTok}t > 600t)! Constant selalu terkirim tiap pesan — ubah sebagian jadi keyword-triggered.`,en:`Constant total is too high (~${constTok}t > 600t)! Constant entries send on every message — consider converting some to keyword triggers.`});
+  else if(constTok>400)msgs.push({cls:'warn',id:`Total Constant agak tinggi (~${constTok}t, ideal < 400t).`,en:`Constant total is getting heavy (~${constTok}t, ideal < 400t).`});
+  if(targetMode==='jai'&&actTok>1500){const p16=Math.round(actTok/16000*100);msgs.push({cls:'warn',id:`Mode JAI: total entry aktif ~${actTok}t (~${p16}% dari 16k). Hanya entry terpicu yang masuk — jaga tiap entry < 150t.`,en:`JAI mode: total active pool ~${actTok}t (~${p16}% of 16k). Only triggered entries inject — keep each entry < 150t.`});}
+  else if(actTok>8000){const p16=Math.round(actTok/16000*100),p32=Math.round(actTok/32000*100);msgs.push({cls:'info',id:`Info Konteks: jika SEMUA entry nyala bareng = ~${actTok}t (~${p16}% dari 16k / ~${p32}% dari 32k). Pastikan Token Budget aktif.`,en:`Context note: if EVERY entry fired at once = ~${actTok}t (~${p16}% of 16k / ~${p32}% of 32k). Keep frontend Token Budget enabled.`});}
   if(!msgs.length){box.style.display='none';box.innerHTML='';return;}
-  box.style.display='flex';
-  box.innerHTML=msgs.map(m=>`<div class="tok-warn ${m.cls}">${biMsg(m)}</div>`).join('');
+  box.style.display='flex';box.innerHTML=msgs.map(m=>`<div class="tok-warn ${m.cls}">${biMsg(m)}</div>`).join('');
 }
 
 function renderPieChart(){
@@ -1050,18 +1060,10 @@ document.querySelectorAll('.chart-toggle button').forEach(btn=>btn.addEventListe
 // Book Meta
 const lbNameEl=document.getElementById('lbName'),lbFileEl=document.getElementById('lbFile'),lbDescEl=document.getElementById('lbDesc'),lbFolderEl=document.getElementById('lbFolder'),lbScanDepthEl=document.getElementById('lbScanDepth');
 function updateBookPills(){
-  const active=entriesList.filter(e=>!isEntryDisabled(e));
-  const consts=active.filter(e=>e.constant);
-  const constTok=consts.reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0);
-  const actTok=active.reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0);
-  const totTok=entriesList.reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0);
-  const pct16=Math.round(actTok/16000*100),pct32=Math.round(actTok/32000*100);
-  document.getElementById('lbMetaPills').innerHTML=
-    `<span class="stat-pill"><b>${active.length}/${entriesList.length}</b> active</span>`+
-    `<span class="stat-pill ${constTok>400?'warn-pill':''}"><b>${consts.length}</b> const (${constTok}t)</span>`+
-    `<span class="stat-pill"># <b>${actTok}</b> active tok</span>`+
-    `<span class="stat-pill">${totTok} total</span>`+
-    `<span class="stat-pill ${pct16>=50?'warn-pill':''}">~${pct16}%/16k · ${pct32}%/32k</span>`;
+  const active=entriesList.filter(e=>!isEntryDisabled(e)),consts=active.filter(e=>e.constant);
+  const constTok=consts.reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0),actTok=active.reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0),totTok=entriesList.reduce((a,e)=>a+Math.ceil((e.content||'').length/4),0);
+  const p16=Math.round(actTok/16000*100),p32=Math.round(actTok/32000*100);
+  document.getElementById('lbMetaPills').innerHTML=`<span class="stat-pill"><b>${active.length}/${entriesList.length}</b> active</span><span class="stat-pill ${constTok>400?'warn-pill':''}"><b>${consts.length}</b> const (${constTok}t)</span><span class="stat-pill"># <b>${actTok}</b> active tok</span><span class="stat-pill">${totTok} total</span><span class="stat-pill ${p16>=50?'warn-pill':''}">~${p16}%/16k · ${p32}%/32k</span>`;
   document.getElementById('entriesHeaderLbl').textContent=`ENTRIES (${entriesList.length})`;
   renderTokenWarnings();
 }
@@ -1071,28 +1073,15 @@ function populateLbMetaUI(){lbNameEl.value=lbMeta.name;lbFileEl.value=currentFil
 lbNameEl.addEventListener('input',()=>{const prev=lbMeta.name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'_')+'.json';lbMeta.name=lbNameEl.value.trim();if(!currentFileName||currentFileName==='new_lorebook.json'||currentFileName===prev){currentFileName=(lbMeta.name?lbMeta.name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''):'lorebook')+'.json';lbFileEl.value=currentFileName;}syncLbMetaToObj();updateFileMeta();saveDraft();});
 lbFileEl.addEventListener('input',()=>{currentFileName=lbFileEl.value.trim()||'lorebook.json';updateFileMeta();saveDraft();});
 lbFolderEl.addEventListener('input',()=>{lbMeta.folder=lbFolderEl.value.trim();syncLbMetaToObj();updateFileMeta();saveDraft();});
-lbScanDepthEl.addEventListener('input',()=>{lbMeta.scanDepth=lbScanDepthEl.value;syncLbMetaToObj();saveDraft();});
+lbScanDepthEl.addEventListener('input',()=>{lbMeta.scanDepth=lbScanDepthEl.value;syncLbMetaToObj();updateFileMeta();saveDraft();});
 lbDescEl.addEventListener('input',()=>{lbMeta.description=lbDescEl.value.trim();syncLbMetaToObj();saveDraft();});
 
-function showConvertBanner(msgHtml){
-  const el=document.getElementById('convertBanner');
-  if(!msgHtml){el.classList.remove('show');el.innerHTML='';return;}
-  el.innerHTML=msgHtml;el.classList.add('show');
-}
-
-function clearWorkspace(){
-  rawLorebookObj=null;entriesList=[];lastAuditResults=[];undoStack=[];redoStack=[];updateUndoRedoUI();
-  currentFileName='lorebook.json';lbMeta={name:'',description:'',folder:'',scanDepth:4};searchQuery='';document.getElementById('entrySearch').value='';
-  openEntries.clear();selectedEntries.clear();dirtyEntries.clear();autoOpenedBroad=new Set();setSelectMode(false);localStorage.removeItem(DRAFT_KEY);
-  document.getElementById('simInput').value='';document.getElementById('simBotInput').value='';document.getElementById('simResults').innerHTML='';
-  document.getElementById('simTokens').textContent='0 fired · ~0t';document.getElementById('entryList').innerHTML='';
-  document.getElementById('collisionBox').style.display='none';document.getElementById('workspace').style.display='none';
-  document.getElementById('bookMetaDrawer').style.display='none';showConvertBanner('');populateLbMetaUI();toast('Cleared');
-}
+function showConvertBanner(h){const el=document.getElementById('convertBanner');if(!h){el.classList.remove('show');el.innerHTML='';return;}el.innerHTML=h;el.classList.add('show');}
+function clearWorkspace(){rawLorebookObj=null;entriesList=[];lastAuditResults=[];undoStack=[];redoStack=[];updateUndoRedoUI();currentFileName='lorebook.json';lbMeta={name:'',description:'',folder:'',scanDepth:4};searchQuery='';document.getElementById('entrySearch').value='';openEntries.clear();selectedEntries.clear();dirtyEntries.clear();autoOpenedBroad=new Set();setSelectMode(false);localStorage.removeItem(DRAFT_KEY);document.getElementById('simInput').value='';document.getElementById('simBotInput').value='';document.getElementById('simResults').innerHTML='';document.getElementById('simTokens').textContent='0 fired · ~0t';document.getElementById('entryList').innerHTML='';document.getElementById('collisionBox').style.display='none';document.getElementById('workspace').style.display='none';document.getElementById('bookMetaDrawer').style.display='none';showConvertBanner('');populateLbMetaUI();toast('Cleared');}
 function syncRawOrder(){if(!rawLorebookObj)return;syncLbMetaToObj();if(rawLorebookObj.entries&&!Array.isArray(rawLorebookObj.entries)){const r={};entriesList.forEach((it,i)=>{it.uid=i;it.displayIndex=i;r[String(i)]=it;});rawLorebookObj.entries=r;}else if(Array.isArray(rawLorebookObj.entries)){entriesList.forEach((it,i)=>{it.displayIndex=i;});rawLorebookObj.entries=entriesList;}else if(Array.isArray(rawLorebookObj)){entriesList.forEach((it,i)=>{it.displayIndex=i;});}}
 function cloneEntry(entry){pushUndo('Duplicate');const copy=JSON.parse(JSON.stringify(entry));const b=copy.comment||copy.name||`Entry #${copy.uid}`;copy.comment=b+' (Copy)';if('name' in copy)copy.name=copy.comment;entriesList.splice(entriesList.indexOf(entry)+1,0,copy);syncRawOrder();openEntries.add(copy);saveDraft();updateFileMeta();runAudit();runSim();toast(`Duplicated "${b}"`);}
 
-// Select Mode & Bulk (with Export Selected!)
+// Select Mode & Bulk
 const selectModeBtn=document.getElementById('selectModeBtn'),collapseAllBtn=document.getElementById('collapseAllBtn');
 function setSelectMode(on){selectMode=Boolean(on);if(!selectMode)selectedEntries.clear();selectModeBtn.classList.toggle('select-active',selectMode);selectModeBtn.textContent=selectMode?'Cancel':'☐ Select';document.getElementById('entryList').classList.toggle('select-mode',selectMode);updateBulkBar();}
 function updateBulkBar(){const c=selectedEntries.size;document.getElementById('bulkBar').classList.toggle('show',selectMode||c>0);document.getElementById('bulkCount').textContent=`${c} selected`;document.getElementById('bulkClearBtn').disabled=c===0;document.querySelectorAll('#bulkBar .bulk-btns .btn').forEach(b=>b.disabled=c===0);const v=getFilteredResults().map(r=>r.entry),all=v.length>0&&v.every(e=>selectedEntries.has(e));document.getElementById('bulkSelectAllBtn').textContent=all?'Unselect All':'Select All';}
@@ -1102,21 +1091,7 @@ document.getElementById('bulkDoneBtn').addEventListener('click',()=>{setSelectMo
 document.getElementById('bulkClearBtn').addEventListener('click',()=>{selectedEntries.clear();updateBulkBar();runAudit();});
 document.getElementById('bulkSelectAllBtn').addEventListener('click',()=>{const v=getFilteredResults().map(r=>r.entry),all=v.length>0&&v.every(e=>selectedEntries.has(e));if(all)v.forEach(e=>selectedEntries.delete(e));else v.forEach(e=>selectedEntries.add(e));updateBulkBar();runAudit();});
 collapseAllBtn.addEventListener('click',()=>{openEntries.clear();entriesList.forEach(e=>autoOpenedBroad.add(e));document.querySelectorAll('#entryList details.entry').forEach(d=>d.open=false);updateCollapseBtnState();toast('Collapsed all');});
-
-document.getElementById('bulkExportBtn').addEventListener('click',()=>{
-  const picked=entriesList.filter(e=>selectedEntries.has(e));
-  if(!picked.length)return;
-  const clones=picked.map((e,i)=>{const c=JSON.parse(JSON.stringify(e));c.uid=i;c.displayIndex=i;return c;});
-  const baseSlug=(lbMeta.name||currentFileName.replace(/\.json$/i,'')||'lorebook').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'lorebook';
-  const dl=`${baseSlug}_selected_${clones.length}.json`;
-  let payload;
-  if(targetMode==='jai')payload=clones;
-  else{const map={};clones.forEach((c,i)=>{map[String(i)]=c;});payload={name:`${lbMeta.name||'Lorebook'} (Selected)`,description:lbMeta.description||'',scanDepth:Number(lbMeta.scanDepth)||4,entries:map};}
-  const u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');
-  a.href=u;a.download=dl;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
-  toast(`Exported ${clones.length} selected → ${dl}`);
-});
-
+document.getElementById('bulkExportBtn').addEventListener('click',()=>openExportModal('selected'));
 document.getElementById('bulkGroupBtn').addEventListener('click',()=>{if(!selectedEntries.size)return;const g=prompt('Inclusion Group (blank to clear):','');if(g===null)return;pushUndo('Bulk Group');selectedEntries.forEach(e=>{e.group=g.trim();});saveDraft();runAudit();runSim();toast('Updated group');});
 document.getElementById('bulkOrderBtn').addEventListener('click',()=>{if(!selectedEntries.size)return;const v=prompt('Order number:','100');if(v===null||isNaN(Number(v)))return;pushUndo('Bulk Order');selectedEntries.forEach(e=>{e.order=Number(v);});saveDraft();runAudit();runSim();toast(`Order = ${v}`);});
 document.getElementById('bulkDepthBtn').addEventListener('click',()=>{if(!selectedEntries.size)return;const v=prompt('Depth:','3');if(v===null||isNaN(Number(v)))return;pushUndo('Bulk Depth');const d=Math.max(0,Number(v));selectedEntries.forEach(e=>{e.depth=d;});saveDraft();runAudit();runSim();toast(`Depth = ${d}`);});
@@ -1129,8 +1104,7 @@ const entryListEl=document.getElementById('entryList');
 function clearDropMarks(){entryListEl.querySelectorAll('.drop-before,.drop-after').forEach(el=>el.classList.remove('drop-before','drop-after'));}
 entryListEl.addEventListener('click',e=>{if(suppressNextSummaryClick&&e.target.closest('summary')){e.preventDefault();e.stopPropagation();suppressNextSummaryClick=false;}},true);
 entryListEl.addEventListener('pointerdown',e=>{
-  const handle=e.target.closest('.drag-handle');if(!handle)return;
-  const det=handle.closest('details.entry');if(!det||!det._entryRef)return;
+  const handle=e.target.closest('.drag-handle');if(!handle)return;const det=handle.closest('details.entry');if(!det||!det._entryRef)return;
   e.preventDefault();e.stopPropagation();try{handle.setPointerCapture(e.pointerId);}catch{}
   det.classList.add('dragging');dragState={id:e.pointerId,handle,srcEl:det,srcEntry:det._entryRef,targetEl:null,targetEntry:null,dropAfter:false,moved:false,startY:e.clientY};
 });
@@ -1152,258 +1126,238 @@ function endDrag(e){
 entryListEl.addEventListener('pointerup',endDrag);entryListEl.addEventListener('pointercancel',endDrag);
 
 /* ============================================================
-   SAFE UNIVERSAL PARSER: .json, .txt, & JAI Advanced Script .js
-   (Pure static tokenizer — ZERO eval(), 100% safe!)
+   EXPORT MODAL: ST/Lumi JSON, JAI [] JSON, & Pure ES5 .js
    ============================================================ */
-function jsSkipWsComments(src,i){
-  const n=src.length;
-  while(i<n){
-    const c=src[i];
-    if(c===' '||c==='\t'||c==='\n'||c==='\r')i++;
-    else if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;}
-    else if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;}
-    else break;
-  }
-  return i;
+function getExportTargets(){
+  if(exportScope==='selected'){const p=entriesList.filter(e=>selectedEntries.has(e));if(p.length)return p;}
+  return entriesList;
 }
-function jsReadString(src,i){
-  const q=src[i++];let out='';const n=src.length;
-  while(i<n){
-    const c=src[i++];
-    if(c==='\\'){
-      if(i>=n)break;
-      const nx=src[i++];
-      if(nx==='n')out+='\n';else if(nx==='r')out+='\r';else if(nx==='t')out+='\t';
-      else if(nx==='u'){const hex=src.slice(i,i+4);if(/^[0-9a-fA-F]{4}$/.test(hex)){out+=String.fromCharCode(parseInt(hex,16));i+=4;}else out+='u';}
-      else if(nx==='\n'){}else out+=nx;
-    }else if(c===q)return{val:out,i};
-    else out+=c;
-  }
-  return{val:out,i};
+function getBaseSlug(){
+  return (lbMeta.name||currentFileName.replace(/\.(json|js|txt)$/i,'')||'lorebook').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'lorebook';
 }
-function jsSkipUnknown(src,i){
-  const n=src.length;let dP=0,dB=0,dC=0;
-  while(i<n){
-    i=jsSkipWsComments(src,i);const c=src[i];
-    if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}
-    if((c===','||c==='}'||c===']')&&dP===0&&dB===0&&dC===0)break;
-    if(c==='(')dP++;else if(c===')')dP=Math.max(0,dP-1);
-    else if(c==='[')dB++;else if(c===']')dB=Math.max(0,dB-1);
-    else if(c==='{')dC++;else if(c==='}')dC=Math.max(0,dC-1);
-    i++;
-  }
-  return i;
+function triggerDownload(text,filename,mime){
+  const u=URL.createObjectURL(new Blob([text],{type:mime||'application/json'})),a=document.createElement('a');
+  a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
+  toast(`Exported ${filename}`);
 }
+function buildStPayload(list){
+  syncRawOrder();
+  if(exportScope==='all'&&rawLorebookObj&&!Array.isArray(rawLorebookObj))return rawLorebookObj;
+  const map={};list.forEach((e,i)=>{const c=JSON.parse(JSON.stringify(e));c.uid=i;c.displayIndex=i;map[String(i)]=c;});
+  return{name:exportScope==='selected'?`${lbMeta.name||'Lorebook'} (Selected)`:(lbMeta.name||'Lorebook'),description:lbMeta.description||'',scanDepth:Number(lbMeta.scanDepth)||4,entries:map};
+}
+function buildJaiArrayPayload(list){
+  syncRawOrder();
+  return list.map((e,i)=>{const c=JSON.parse(JSON.stringify(e));c.uid=i;c.displayIndex=i;return c;});
+}
+function buildJaiAdvancedJs(list,routeMode){
+  const active=list.filter(e=>!isEntryDisabled(e));
+  const items=active.map((e,i)=>{
+    const pos=Number(e.position??1),target=routeMode==='auto'?(pos===0?'scenario':'personality'):routeMode;
+    const obj={name:String(e.comment||e.name||`Entry #${i+1}`),target,order:Number(e.order??100),constant:Boolean(e.constant),keywords:getKeys(e,false),wholeWord:e.matchWholeWords!==false,caseSensitive:Boolean(e.caseSensitive),probability:getProb(e),minMessages:getMinMsgs(e),content:String(e.content||'')};
+    const sec=getKeys(e,true);
+    if(e.selective&&sec.length){obj.selective=true;obj.selectiveLogic=Number(e.selectiveLogic??0);obj.secondary=sec;}
+    const grp=getGroup(e);
+    if(grp){obj.group=grp;obj.groupWeight=e.groupWeight!==undefined?Number(e.groupWeight):100;obj.groupOverride=Boolean(e.groupOverride);}
+    return obj;
+  });
+  return[
+    '// Janitor AI Advanced Lorebook Script (ES5)',
+    '// Generated by Lorebook. Cafe Studio'+(lbMeta.name?' - '+lbMeta.name.replace(/[\r\n]+/g,' '):''),
+    '// Skipped (JAI per-turn limit): Sticky, Cooldown, Recursion, @ Depth, Role & Outlet.',
+    'var dynamicLore = '+JSON.stringify(items,null,2)+';',
+    '',
+    '(function () {',
+    '  if (!context || !context.chat || !context.character) return;',
+    '  var msg = String(context.chat.last_message || "");',
+    '  var msgCount = Number(context.chat.message_count || 0);',
+    '  function esc(s) { return s.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&"); }',
+    '  function hitKey(text, key, ww, cs) {',
+    '    if (typeof key !== "string" || !key) return false;',
+    '    if (key.charAt(0) === "/" && /\\/[gimsuy]*$/.test(key)) {',
+    '      var m = key.match(/^\\/(.+)\\/([gimsuy]*)$/);',
+    '      if (!m) return false;',
+    '      var flags = m[2].replace(/[gy]/g, "");',
+    '      try { return new RegExp(m[1], flags).test(text); } catch (err) { return false; }',
+    '    }',
+    '    var h = cs ? text : text.toLowerCase();',
+    '    var k = cs ? key : key.toLowerCase();',
+    '    if (ww && k.indexOf(" ") === -1) {',
+    '      try { return new RegExp("(?:^|\\\\W)" + esc(k) + "(?:$|\\\\W)").test(h); } catch (err) { return h.indexOf(k) !== -1; }',
+    '    }',
+    '    return h.indexOf(k) !== -1;',
+    '  }',
+    '  function passSec(e) {',
+    '    if (!e.selective || !e.secondary || !e.secondary.length) return true;',
+    '    var hits = 0, i;',
+    '    for (i = 0; i < e.secondary.length; i++) {',
+    '      if (hitKey(msg, e.secondary[i], e.wholeWord, e.caseSensitive)) hits++;',
+    '    }',
+    '    if (e.selectiveLogic === 1) return hits < e.secondary.length;',
+    '    if (e.selectiveLogic === 2) return hits === 0;',
+    '    if (e.selectiveLogic === 3) return hits === e.secondary.length;',
+    '    return hits > 0;',
+    '  }',
+    '  var fired = [], i, j;',
+    '  for (i = 0; i < dynamicLore.length; i++) {',
+    '    var e = dynamicLore[i];',
+    '    if (!e.content) continue;',
+    '    if (e.probability !== undefined && e.probability <= 0) continue;',
+    '    if (e.minMessages && msgCount < e.minMessages) continue;',
+    '    var matched = Boolean(e.constant);',
+    '    if (!matched && e.keywords && e.keywords.length) {',
+    '      for (j = 0; j < e.keywords.length; j++) {',
+    '        if (hitKey(msg, e.keywords[j], e.wholeWord, e.caseSensitive)) { matched = true; break; }',
+    '      }',
+    '    }',
+    '    if (!matched || !passSec(e)) continue;',
+    '    if (e.probability !== undefined && e.probability < 100 && Math.random() * 100 >= e.probability) continue;',
+    '    fired.push(e);',
+    '  }',
+    '  var groups = {}, out = [];',
+    '  for (i = 0; i < fired.length; i++) {',
+    '    var f = fired[i];',
+    '    if (!f.group) { out.push(f); continue; }',
+    '    var g = String(f.group).toLowerCase();',
+    '    if (!groups[g]) { groups[g] = f; }',
+    '    else {',
+    '      var prev = groups[g];',
+    '      var fScore = (f.groupOverride ? 1e9 : 0) + (f.order || 0) * 1000 + (f.groupWeight || 0);',
+    '      var pScore = (prev.groupOverride ? 1e9 : 0) + (prev.order || 0) * 1000 + (prev.groupWeight || 0);',
+    '      if (fScore > pScore) groups[g] = f;',
+    '    }',
+    '  }',
+    '  for (var gk in groups) { if (groups.hasOwnProperty(gk)) out.push(groups[gk]); }',
+    '  out.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });',
+    '  for (i = 0; i < out.length; i++) {',
+    '    var t = out[i].target === "scenario" ? "scenario" : "personality";',
+    '    var cur = String(context.character[t] || "");',
+    '    context.character[t] = (cur ? cur + "\\n\\n" : "") + out[i].content;',
+    '  }',
+    '})();'
+  ].join('\n');
+}
+function openExportModal(scope){
+  if(!rawLorebookObj||!entriesList.length){toast('Nothing to export yet');return;}
+  exportScope=scope==='selected'&&selectedEntries.size?'selected':'all';
+  const list=getExportTargets(),active=list.filter(e=>!isEntryDisabled(e));
+  document.getElementById('expModalTitle').textContent=exportScope==='selected'?`Export Selected (${list.length} entries)`:`Export Lorebook (${list.length} entries)`;
+  const cSticky=active.filter(e=>Number(e.sticky||0)>0).length,cCool=active.filter(e=>Number(e.cooldown||0)>0).length;
+  const cDepth=active.filter(e=>Number(e.position??1)===4).length,cRole=active.filter(e=>Number(e.role??0)!==0).length;
+  const cOutlet=active.filter(e=>String(e.outletName||'').trim()).length,cRec=active.filter(e=>e.excludeRecursion||e.delayUntilRecursion).length;
+  const cOff=list.length-active.length,found=[];
+  if(cSticky)found.push(`Sticky (${cSticky})`);if(cCool)found.push(`Cooldown (${cCool})`);
+  if(cDepth)found.push(`@ Depth (${cDepth})`);if(cRole)found.push(`User/Asst Role (${cRole})`);
+  if(cOutlet)found.push(`Outlet (${cOutlet})`);if(cRec)found.push(`Recursion rules (${cRec})`);
+  if(cOff)found.push(`OFF entries skipped (${cOff})`);
+  const fEl=document.getElementById('expJsFound');
+  if(found.length){fEl.style.display='block';fEl.textContent='Detected in your file (will be skipped): '+found.join(' · ');}
+  else{fEl.style.display='none';fEl.textContent='';}
+  document.getElementById('exportModal').classList.add('open');
+}
+document.getElementById('expStDl').addEventListener('click',()=>{const l=getExportTargets(),dl=exportScope==='selected'?`${getBaseSlug()}_selected_${l.length}.json`:((currentFileName||'lorebook.json').replace(/\.(js|txt)$/i,'').replace(/(\.json)?$/i,'.json'));triggerDownload(JSON.stringify(buildStPayload(l),null,2),dl,'application/json');});
+document.getElementById('expStCp').addEventListener('click',()=>navigator.clipboard.writeText(JSON.stringify(buildStPayload(getExportTargets()),null,2)).then(()=>toast('Copied ST/Lumi JSON')));
+document.getElementById('expJaiDl').addEventListener('click',()=>{const l=getExportTargets(),dl=`${getBaseSlug()}${exportScope==='selected'?'_selected_'+l.length:''}_jai.json`;triggerDownload(JSON.stringify(buildJaiArrayPayload(l),null,2),dl,'application/json');});
+document.getElementById('expJaiCp').addEventListener('click',()=>navigator.clipboard.writeText(JSON.stringify(buildJaiArrayPayload(getExportTargets()),null,2)).then(()=>toast('Copied JAI [] JSON')));
+document.getElementById('expJsDl').addEventListener('click',()=>{const l=getExportTargets(),rt=document.getElementById('expJsRoute').value,dl=`${getBaseSlug()}${exportScope==='selected'?'_selected_'+l.length:''}_jai_script.js`;triggerDownload(buildJaiAdvancedJs(l,rt),dl,'text/javascript');});
+document.getElementById('expJsCp').addEventListener('click',()=>navigator.clipboard.writeText(buildJaiAdvancedJs(getExportTargets(),document.getElementById('expJsRoute').value)).then(()=>toast('Copied JAI .js script')));
+
+/* ============================================================
+   SAFE UNIVERSAL PARSER: .json, .txt, & JAI Advanced Script .js
+   ============================================================ */
+function jsSkipWsComments(src,i){const n=src.length;while(i<n){const c=src[i];if(c===' '||c==='\t'||c==='\n'||c==='\r')i++;else if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;}else if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;}else break;}return i;}
+function jsReadString(src,i){const q=src[i++];let out='';const n=src.length;while(i<n){const c=src[i++];if(c==='\\'){if(i>=n)break;const nx=src[i++];if(nx==='n')out+='\n';else if(nx==='r')out+='\r';else if(nx==='t')out+='\t';else if(nx==='u'){const h=src.slice(i,i+4);if(/^[0-9a-fA-F]{4}$/.test(h)){out+=String.fromCharCode(parseInt(h,16));i+=4;}else out+='u';}else if(nx!=='\n')out+=nx;}else if(c===q)return{val:out,i};else out+=c;}return{val:out,i};}
+function jsSkipUnknown(src,i){const n=src.length;let dP=0,dB=0,dC=0;while(i<n){i=jsSkipWsComments(src,i);const c=src[i];if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}if((c===','||c==='}'||c===']')&&dP===0&&dB===0&&dC===0)break;if(c==='(')dP++;else if(c===')')dP=Math.max(0,dP-1);else if(c==='[')dB++;else if(c===']')dB=Math.max(0,dB-1);else if(c==='{')dC++;else if(c==='}')dC=Math.max(0,dC-1);i++;}return i;}
 function jsParseValue(src,i){
   i=jsSkipWsComments(src,i);const c=src[i];
-  if(c==='"'||c==="'"||c==='`'){
-    let res=jsReadString(src,i),str=res.val;i=res.i;
-    // Support simple 'a' + 'b' string concatenation
-    while(true){
-      const j=jsSkipWsComments(src,i);
-      if(src[j]==='+'){const k=jsSkipWsComments(src,j+1);if(src[k]==='"'||src[k]==="'"||src[k]==='`'){const nx=jsReadString(src,k);str+=nx.val;i=nx.i;continue;}}
-      break;
-    }
-    return{val:str,i};
-  }
-  if(c==='['){
-    i++;const arr=[];
-    while(i<src.length){
-      i=jsSkipWsComments(src,i);if(src[i]===']'){i++;break;}
-      const item=jsParseValue(src,i);if(item.i===i){i++;continue;}
-      if(item.val!==undefined)arr.push(item.val);i=jsSkipWsComments(src,item.i);
-      if(src[i]===',')i++;else if(src[i]===']'){i++;break;}
-    }
-    return{val:arr,i};
-  }
-  if(c==='{'){
-    i++;const obj={};
-    while(i<src.length){
-      i=jsSkipWsComments(src,i);if(src[i]==='}'){i++;break;}
-      let key='';
-      if(src[i]==='"'||src[i]==="'"||src[i]==='`'){const kr=jsReadString(src,i);key=kr.val;i=kr.i;}
-      else{const m=src.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/);if(!m){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}key=m[0];i+=key.length;}
-      i=jsSkipWsComments(src,i);
-      if(src[i]!==':'){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}
-      i++;const vr=jsParseValue(src,i);if(vr.val!==undefined)obj[key]=vr.val;i=jsSkipWsComments(src,vr.i);
-      if(src[i]===',')i++;else if(src[i]==='}'){i++;break;}
-    }
-    return{val:obj,i};
-  }
+  if(c==='"'||c==="'"||c==='`'){let r=jsReadString(src,i),str=r.val;i=r.i;while(true){const j=jsSkipWsComments(src,i);if(src[j]==='+'){const k=jsSkipWsComments(src,j+1);if(src[k]==='"'||src[k]==="'"||src[k]==='`'){const nx=jsReadString(src,k);str+=nx.val;i=nx.i;continue;}}break;}return{val:str,i};}
+  if(c==='['){i++;const arr=[];while(i<src.length){i=jsSkipWsComments(src,i);if(src[i]===']'){i++;break;}const it=jsParseValue(src,i);if(it.i===i){i++;continue;}if(it.val!==undefined)arr.push(it.val);i=jsSkipWsComments(src,it.i);if(src[i]===',')i++;else if(src[i]===']'){i++;break;}}return{val:arr,i};}
+  if(c==='{'){i++;const obj={};while(i<src.length){i=jsSkipWsComments(src,i);if(src[i]==='}'){i++;break;}let key='';if(src[i]==='"'||src[i]==="'"||src[i]==='`'){const kr=jsReadString(src,i);key=kr.val;i=kr.i;}else{const m=src.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/);if(!m){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}key=m[0];i+=key.length;}i=jsSkipWsComments(src,i);if(src[i]!==':'){i=jsSkipUnknown(src,i);if(src[i]===',')i++;continue;}i++;const vr=jsParseValue(src,i);if(vr.val!==undefined)obj[key]=vr.val;i=jsSkipWsComments(src,vr.i);if(src[i]===',')i++;else if(src[i]==='}'){i++;break;}}return{val:obj,i};}
   if(src.startsWith('true',i)&&!/[A-Za-z0-9_$]/.test(src[i+4]||''))return{val:true,i:i+4};
   if(src.startsWith('false',i)&&!/[A-Za-z0-9_$]/.test(src[i+5]||''))return{val:false,i:i+5};
   if(src.startsWith('null',i)&&!/[A-Za-z0-9_$]/.test(src[i+4]||''))return{val:null,i:i+4};
   if(src.startsWith('undefined',i)&&!/[A-Za-z0-9_$]/.test(src[i+9]||''))return{val:undefined,i:i+9};
-  const nm=src.slice(i).match(/^-?\d+(?:\.\d+)?/);
-  if(nm)return{val:Number(nm[0]),i:i+nm[0].length};
+  const nm=src.slice(i).match(/^-?\d+(?:\.\d+)?/);if(nm)return{val:Number(nm[0]),i:i+nm[0].length};
   return{val:undefined,i:jsSkipUnknown(src,i)};
 }
-
 function normalizeJsEntry(o,idx){
   if(!o||typeof o!=='object'||Array.isArray(o))return null;
   const rawKeys=o.keywords??o.keys??o.key??o.triggers??o.keywords_any??null;
   const hasContent=['personality','scenario','content','text','entry','summary','description','example_dialogs'].some(k=>typeof o[k]==='string'&&o[k].trim());
-  const isConst=Boolean(o.constant||o.alwaysOn||o.always_on);
-  if(!hasContent)return null;
-  if(!rawKeys&&!isConst)return null;
-
-  let keys=Array.isArray(rawKeys)?rawKeys.map(x=>String(x).trim()).filter(Boolean):(typeof rawKeys==='string'?rawKeys.split(',').map(x=>x.trim()).filter(Boolean):[]);
-  let hadWildcard=false;
+  const isConst=Boolean(o.constant||o.alwaysOn||o.always_on);if(!hasContent||(!rawKeys&&!isConst))return null;
+  let keys=Array.isArray(rawKeys)?rawKeys.map(x=>String(x).trim()).filter(Boolean):(typeof rawKeys==='string'?rawKeys.split(',').map(x=>x.trim()).filter(Boolean):[]),hadWildcard=false;
   keys=keys.map(k=>{if(k.endsWith('*')&&!isRegexKey(k)){hadWildcard=true;return k.slice(0,-1).trim();}return k;}).filter(Boolean);
-
   const parts=[];
   if(typeof o.personality==='string'&&o.personality.trim())parts.push(o.personality.trim());
   if(typeof o.scenario==='string'&&o.scenario.trim())parts.push((parts.length?'[Scenario]\n':'')+o.scenario.trim());
-  if(typeof o.content==='string'&&o.content.trim()&&!parts.length)parts.push(o.content.trim());
-  if(typeof o.entry==='string'&&o.entry.trim()&&!parts.length)parts.push(o.entry.trim());
-  if(typeof o.text==='string'&&o.text.trim()&&!parts.length)parts.push(o.text.trim());
-  if(typeof o.summary==='string'&&o.summary.trim()&&!parts.length)parts.push(o.summary.trim());
-  if(typeof o.description==='string'&&o.description.trim()&&!parts.length)parts.push(o.description.trim());
-  const content=parts.join('\n\n');
-
-  let secKeys=[],logic=0,selective=Boolean(o.selective);
-  const toArr=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):(typeof v==='string'?v.split(',').map(x=>x.trim()).filter(Boolean):[]);
-  if(o.keysecondary||o.secondary_keys){secKeys=toArr(o.keysecondary??o.secondary_keys);}
+  ['content','entry','text','summary','description'].forEach(k=>{if(!parts.length&&typeof o[k]==='string'&&o[k].trim())parts.push(o[k].trim());});
+  let secKeys=[],logic=0,selective=Boolean(o.selective);const toArr=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):(typeof v==='string'?v.split(',').map(x=>x.trim()).filter(Boolean):[]);
+  if(o.keysecondary||o.secondary_keys||o.secondary)secKeys=toArr(o.keysecondary??o.secondary_keys??o.secondary);
   else if(o.requireAll||o.andAll){secKeys=toArr(o.requireAll??o.andAll);logic=3;selective=true;}
   else if(o.requireAny||o.andAny){secKeys=toArr(o.requireAny??o.andAny);logic=0;selective=true;}
   else if(o.requireNone||o.notAny||o.block){secKeys=toArr(o.requireNone??o.notAny??o.block);logic=2;selective=true;}
   else if(o.notAll){secKeys=toArr(o.notAll);logic=1;selective=true;}
-  else if(o.requires&&typeof o.requires==='object'){
-    if(o.requires.all){secKeys=toArr(o.requires.all);logic=3;selective=true;}
-    else if(o.requires.any){secKeys=toArr(o.requires.any);logic=0;selective=true;}
-    else if(o.requires.none){secKeys=toArr(o.requires.none);logic=2;selective=true;}
-  }
-
-  let prob=100;
-  if(o.probability!==undefined&&o.probability!==null){
-    if(typeof o.probability==='string'&&o.probability.includes('%'))prob=parseFloat(o.probability)||100;
-    else{const p=Number(o.probability);if(!isNaN(p))prob=(p>0&&p<=1)?Math.round(p*100):Math.round(p);}
-  }else if(o.chance!==undefined){const p=Number(o.chance);if(!isNaN(p))prob=(p>0&&p<=1)?Math.round(p*100):Math.round(p);}
-  prob=Math.max(0,Math.min(100,prob));
-
-  let order=100;
-  if(o.order!==undefined&&!isNaN(Number(o.order)))order=Number(o.order);
-  else if(o.priority!==undefined&&!isNaN(Number(o.priority))){const pr=Number(o.priority);order=pr>=1&&pr<=5?({5:10,4:50,3:100,2:150,1:200}[pr]||100):pr;}
-
+  else if(o.requires&&typeof o.requires==='object'){if(o.requires.all){secKeys=toArr(o.requires.all);logic=3;selective=true;}else if(o.requires.any){secKeys=toArr(o.requires.any);logic=0;selective=true;}else if(o.requires.none){secKeys=toArr(o.requires.none);logic=2;selective=true;}}
+  if(o.selectiveLogic!==undefined)logic=Number(o.selectiveLogic)||0;
+  let prob=100;const rawP=o.probability??o.chance;if(rawP!==undefined&&rawP!==null){if(typeof rawP==='string'&&rawP.includes('%'))prob=parseFloat(rawP)||100;else{const p=Number(rawP);if(!isNaN(p))prob=(p>0&&p<=1)?Math.round(p*100):Math.round(p);}}prob=Math.max(0,Math.min(100,prob));
+  let order=100;if(o.order!==undefined&&!isNaN(Number(o.order)))order=Number(o.order);else if(o.priority!==undefined&&!isNaN(Number(o.priority))){const pr=Number(o.priority);order=pr>=1&&pr<=5?({5:10,4:50,3:100,2:150,1:200}[pr]||100):pr;}
   const minM=Math.max(0,Number(o.minMessages??o.delay??0)||0);
   const title=String(o.comment??o.name??o.title??(keys[0]?`Entry: ${keys[0]}`:`JS Entry #${idx+1}`)).trim();
   const group=String(o.group??o.inclusionGroup??o.category??o.tag??'').trim();
-
-  return{
-    entry:{uid:idx,displayIndex:idx,comment:title,key:keys,keysecondary:secKeys,content,constant:isConst,selective,selectiveLogic:logic,order,position:o.scenario&&!o.personality?0:1,role:0,outletName:'',disable:Boolean(o.disable||o.enabled===false),excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:prob,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:minM,minMessages:minM,group,groupWeight:100,groupOverride:false,useGroupScoring:false},
-    hadWildcard,hadShifts:Boolean(Array.isArray(o.shifts)&&o.shifts.length)
-  };
+  const pos=o.target==='scenario'||(o.scenario&&!o.personality)?0:1;
+  return{entry:{uid:idx,displayIndex:idx,comment:title,key:keys,keysecondary:secKeys,content:parts.join('\n\n'),constant:isConst,selective,selectiveLogic:logic,order,position:pos,role:0,outletName:'',disable:Boolean(o.disable||o.enabled===false),excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:prob,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:o.wholeWord!==false,caseSensitive:Boolean(o.caseSensitive),sticky:targetMode==='jai'?0:2,cooldown:0,delay:minM,minMessages:minM,group,groupWeight:Number(o.groupWeight??100),groupOverride:Boolean(o.groupOverride),useGroupScoring:false},hadWildcard,hadShifts:Boolean(Array.isArray(o.shifts)&&o.shifts.length)};
 }
-
 function parseJaiAdvancedJs(src){
   const collected=[];let wildcards=0,shifts=0;
-  // Pass 1: find all top-level array literals containing lorebook-like objects
   for(let i=0;i<src.length;i++){
     const c=src[i];
     if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i-1;continue;}
     if(c==='/'&&src[i+1]==='/'){i+=2;while(i<src.length&&src[i]!=='\n')i++;continue;}
     if(c==='/'&&src[i+1]==='*'){i+=2;while(i<src.length&&!(src[i]==='*'&&src[i+1]==='/'))i++;i++;continue;}
-    if(c==='['){
-      const peek=jsSkipWsComments(src,i+1);
-      if(src[peek]==='{'){
-        const parsed=jsParseValue(src,i);
-        if(Array.isArray(parsed.val)&&parsed.val.length){
-          const norm=parsed.val.map((o,idx)=>normalizeJsEntry(o,collected.length+idx)).filter(Boolean);
-          if(norm.length){
-            norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});
-            i=parsed.i-1;
-          }
-        }
-      }
-    }
+    if(c==='['){const peek=jsSkipWsComments(src,i+1);if(src[peek]==='{'){const parsed=jsParseValue(src,i);if(Array.isArray(parsed.val)&&parsed.val.length){const norm=parsed.val.map((o,idx)=>normalizeJsEntry(o,collected.length+idx)).filter(Boolean);if(norm.length){norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});i=parsed.i-1;}}}}
   }
   if(collected.length)return{entries:collected,wildcards,shifts,kind:'Advanced JS array'};
-
-  // Pass 2: simple if (...includes('...')) { context.character.personality += '...'; }
   const ifRe=/if\s*\(([^)]{3,260})\)\s*\{([\s\S]{1,1200}?)\}/g;let m;
   while((m=ifRe.exec(src))!==null){
-    const cond=m[1],body=m[2];
-    const ks=[...cond.matchAll(/\.includes\(\s*(['"`])((?:\\.|(?!\1).)+)\1/g)].map(x=>x[2].trim()).filter(Boolean);
-    const ps=[...body.matchAll(/(?:personality|scenario|content)\s*\+?=\s*(['"`])((?:\\.|(?!\1).)+)\1/g)].map(x=>x[2].replace(/\\n/g,'\n').replace(/\\'/g,"'").replace(/\\"/g,'"').trim()).filter(Boolean);
-    if(ks.length&&ps.length){
-      const idx=collected.length;
-      collected.push({uid:idx,displayIndex:idx,comment:`Script: ${ks[0]}`,key:[...new Set(ks)],keysecondary:[],content:ps.join('\n\n'),constant:false,selective:false,selectiveLogic:0,order:100,position:1,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:0,minMessages:0,group:'',groupWeight:100,groupOverride:false,useGroupScoring:false});
-    }
+    const ks=[...m[1].matchAll(/\.includes\(\s*(['"`])((?:\\.|(?!\1).)+)\1/g)].map(x=>x[2].trim()).filter(Boolean);
+    const ps=[...m[2].matchAll(/(?:personality|scenario|content)\s*\+?=\s*(['"`])((?:\\.|(?!\1).)+)\1/g)].map(x=>x[2].replace(/\\n/g,'\n').replace(/\\'/g,"'").replace(/\\"/g,'"').trim()).filter(Boolean);
+    if(ks.length&&ps.length){const idx=collected.length;collected.push({uid:idx,displayIndex:idx,comment:`Script: ${ks[0]}`,key:[...new Set(ks)],keysecondary:[],content:ps.join('\n\n'),constant:false,selective:false,selectiveLogic:0,order:100,position:1,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:0,minMessages:0,group:'',groupWeight:100,groupOverride:false,useGroupScoring:false});}
   }
-  if(collected.length)return{entries:collected,wildcards:0,shifts:0,kind:'if/includes script'};
-  return null;
+  return collected.length?{entries:collected,wildcards:0,shifts:0,kind:'if/includes script'}:null;
 }
-
 function parsePlainTxt(text,filename){
   const clean=text.replace(/\r\n/g,'\n').trim();if(!clean)return null;
   let blocks=clean.split(/\n\s*-{3,}\s*\n/).map(s=>s.trim()).filter(Boolean);
   if(blocks.length<2)blocks=clean.split(/\n(?=#{1,3}\s+)/).map(s=>s.trim()).filter(Boolean);
   if(blocks.length<2)blocks=[clean];
-  const entries=blocks.map((b,i)=>{
-    const hm=b.match(/^#{1,3}\s+(.+)/);
-    const title=hm?hm[1].trim():`${(filename||'notes').replace(/\.(txt|md)$/i,'')}${blocks.length>1?' #'+(i+1):''}`;
-    return{uid:i,displayIndex:i,comment:title,key:[hm?hm[1].trim().split(/[(:—–-]/)[0].trim():title].filter(Boolean),keysecondary:[],content:b,constant:false,selective:false,selectiveLogic:0,order:100+(i*5),position:1,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:0,minMessages:0,group:'',groupWeight:100,groupOverride:false,useGroupScoring:false};
-  });
-  return{entries,kind:'Plain text'};
+  return{entries:blocks.map((b,i)=>{const hm=b.match(/^#{1,3}\s+(.+)/),title=hm?hm[1].trim():`${(filename||'notes').replace(/\.(txt|md)$/i,'')}${blocks.length>1?' #'+(i+1):''}`;return{uid:i,displayIndex:i,comment:title,key:[hm?hm[1].trim().split(/[(:—–-]/)[0].trim():title].filter(Boolean),keysecondary:[],content:b,constant:false,selective:false,selectiveLogic:0,order:100+(i*5),position:1,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:0,minMessages:0,group:'',groupWeight:100,groupOverride:false,useGroupScoring:false};}),kind:'Plain text'};
 }
-
 function extractEntries(d){if(d?.entries&&!Array.isArray(d.entries)&&typeof d.entries==='object')return Object.values(d.entries);if(Array.isArray(d?.entries))return d.entries;if(Array.isArray(d))return d;throw new Error('Expected { "entries": {...} } or [ ... ].');}
-
 function parseAnyLorebook(text,filename){
   const trimmed=text.trim();if(!trimmed)throw new Error('File or pasted text is empty.');
-  // 1. Try standard JSON (works even if saved as .txt)
-  try{
-    const data=JSON.parse(trimmed);
-    const list=extractEntries(data);
-    return{data,list,format:'json',note:''};
-  }catch{}
-  // 2. Try safe static JAI Advanced Script (.js or JS inside .txt)
+  try{const data=JSON.parse(trimmed);return{data,list:extractEntries(data),format:'json',note:''};}catch{}
   if(/\.js$/i.test(filename||'')||/\b(dynamicLore|lorebook|personality|scenario|keywords|includes\s*\()\b/.test(trimmed)){
-    const jsRes=parseJaiAdvancedJs(trimmed);
-    if(jsRes&&jsRes.entries.length){
-      const map={};jsRes.entries.forEach((e,i)=>{map[String(i)]=e;});
-      const baseName=(filename||'advanced_script').replace(/\.(js|txt)$/i,'');
-      const extras=[];
-      if(jsRes.wildcards)extras.push(`${jsRes.wildcards} wildcard (*) trimmed`);
-      if(jsRes.shifts)extras.push(`${jsRes.shifts} shifts[] skipped (review manually)`);
-      return{
-        data:{name:baseName,scanDepth:4,description:`Converted from ${jsRes.kind}`,entries:map},
-        list:jsRes.entries,
-        format:'js',
-        note:`<span class="lang-id"><strong>Dikonversi dari ${escHtml(jsRes.kind)} (.js):</strong> ${jsRes.entries.length} entry berhasil diekstrak secara aman (tanpa <code>eval</code>)${extras.length?' · '+escHtml(extras.join(', ')):''}. Cek kembali keyword &amp; posisi sebelum export.</span><span class="lang-en"><strong>Converted from ${escHtml(jsRes.kind)} (.js):</strong> ${jsRes.entries.length} entries safely extracted (no <code>eval</code>)${extras.length?' · '+escHtml(extras.join(', ')):''}. Review keys &amp; positions before exporting.</span>`
-      };
+    const jr=parseJaiAdvancedJs(trimmed);
+    if(jr&&jr.entries.length){
+      const map={};jr.entries.forEach((e,i)=>{map[String(i)]=e;});const base=(filename||'advanced_script').replace(/\.(js|txt)$/i,''),ex=[];
+      if(jr.wildcards)ex.push(`${jr.wildcards} wildcard (*) trimmed`);if(jr.shifts)ex.push(`${jr.shifts} shifts[] skipped (review manually)`);
+      return{data:{name:base,scanDepth:4,description:`Converted from ${jr.kind}`,entries:map},list:jr.entries,format:'js',note:`<span class="lang-id"><strong>Dikonversi dari ${escHtml(jr.kind)} (.js):</strong> ${jr.entries.length} entry aman diekstrak (tanpa <code>eval</code>)${ex.length?' · '+escHtml(ex.join(', ')):''}. Cek kembali keyword &amp; posisi sebelum export.</span><span class="lang-en"><strong>Converted from ${escHtml(jr.kind)} (.js):</strong> ${jr.entries.length} entries safely extracted (no <code>eval</code>)${ex.length?' · '+escHtml(ex.join(', ')):''}. Review keys &amp; positions before exporting.</span>`};
     }
   }
-  // 3. Fallback: plain .txt (split by --- or # headings)
-  const txtRes=parsePlainTxt(trimmed,filename);
-  if(txtRes){
-    const map={};txtRes.entries.forEach((e,i)=>{map[String(i)]=e;});
-    const baseName=(filename||'imported_notes').replace(/\.(txt|md)$/i,'');
-    return{
-      data:{name:baseName,scanDepth:4,description:'Imported from plain text',entries:map},
-      list:txtRes.entries,
-      format:'txt',
-      note:`<span class="lang-id"><strong>Diimpor dari file teks (.txt):</strong> ${txtRes.entries.length} entry dibuat (dipisah per <code>---</code> atau heading <code>#</code>). Lengkapi keyword-nya di editor.</span><span class="lang-en"><strong>Imported from plain text (.txt):</strong> ${txtRes.entries.length} entry/entries created (split by <code>---</code> or <code>#</code> headings). Refine keywords in the editor.</span>`
-    };
-  }
+  const tr=parsePlainTxt(trimmed,filename);
+  if(tr){const map={};tr.entries.forEach((e,i)=>{map[String(i)]=e;});const base=(filename||'imported_notes').replace(/\.(txt|md)$/i,'');return{data:{name:base,scanDepth:4,description:'Imported from plain text',entries:map},list:tr.entries,format:'txt',note:`<span class="lang-id"><strong>Diimpor dari file teks (.txt):</strong> ${tr.entries.length} entry dibuat (dipisah per <code>---</code> atau heading <code>#</code>).</span><span class="lang-en"><strong>Imported from plain text (.txt):</strong> ${tr.entries.length} entry/entries created (split by <code>---</code> or <code>#</code> headings).</span>`};}
   throw new Error('Could not detect JSON, JAI Advanced JS, or readable text.');
 }
-
 function loadAnyText(text,filename,silent=false){
   try{
-    const parsed=parseAnyLorebook(text,filename);
-    const outName=(filename||'lorebook.json').replace(/\.(js|txt|md)$/i,'.json');
+    const parsed=parseAnyLorebook(text,filename),outName=(filename||'lorebook.json').replace(/\.(js|txt|md)$/i,'.json');
     rawLorebookObj=parsed.data;entriesList=parsed.list;currentFileName=outName;
     lbMeta={name:(parsed.data?.name||parsed.data?.originalData?.name||outName.replace(/\.json$/i,'')).trim(),description:(parsed.data?.description||parsed.data?.originalData?.description||'').trim(),folder:(parsed.data?.folder||'').trim(),scanDepth:parsed.data?.scanDepth??4};
-    openEntries.clear();selectedEntries.clear();dirtyEntries.clear();autoOpenedBroad=new Set();setSelectMode(false);
-    undoStack=[];redoStack=[];updateUndoRedoUI();
-    populateLbMetaUI();document.getElementById('workspace').style.display='block';
-    showConvertBanner(parsed.note);
-    if(!silent)saveDraft();runAudit();runSim();
-    if(!silent)toast(parsed.format==='json'?`Loaded ${entriesList.length} entries`:`Converted (${parsed.format.toUpperCase()}) → ${entriesList.length} entries`);
+    openEntries.clear();selectedEntries.clear();dirtyEntries.clear();autoOpenedBroad=new Set();setSelectMode(false);undoStack=[];redoStack=[];updateUndoRedoUI();
+    populateLbMetaUI();document.getElementById('workspace').style.display='block';showConvertBanner(parsed.note);
+    if(!silent)saveDraft();runAudit();runSim();if(!silent)toast(parsed.format==='json'?`Loaded ${entriesList.length} entries`:`Converted (${parsed.format.toUpperCase()}) → ${entriesList.length} entries`);
   }catch(e){alert('Import Error: '+e.message);}
 }
-
 function readUploadedFile(file,cb){if(!file)return;const r=new FileReader();r.onload=ev=>cb(ev.target.result,file.name);r.readAsText(file);}
 
 function extractContentSuggestions(entry,existingKeys){const ex=new Set(existingKeys.map(k=>k.replace(/^\/|\\b|\/[gimsuy]*$/gi,'').toLowerCase())),title=(entry.comment||entry.name||'').replace(/\{\{[^}]+\}\}/g,' '),body=(entry.content||'').replace(/\{\{[^}]+\}\}/g,' '),full=title+'\n'+body,sc=new Map();const bump=(term,pts)=>{const c=term.trim().replace(/^[^a-zA-Z0-9áéíóúÁÉÍÓÚ]+|[^a-zA-Z0-9áéíóúÁÉÍÓÚ]+$/g,''),l=c.toLowerCase();if(!c||l.length<4||ex.has(l)||BANNED.has(l)||STOPWORDS.has(l))return;if(!sc.has(l))sc.set(l,{label:c,score:0});sc.get(l).score+=pts;};(full.match(/\b[A-Z][a-zA-Z'áéíóú]+(?:\s+[A-Z][a-zA-Z'áéíóú]+){1,2}\b/g)||[]).forEach(p=>{if(!p.split(/\s+/).every(w=>STOPWORDS.has(w.toLowerCase())))bump(p,8);});(title.match(/[a-zA-ZáéíóúÁÉÍÓÚ'-]{4,}/g)||[]).forEach(w=>bump(w,6));(body.match(/[a-zA-ZáéíóúÁÉÍÓÚ-]{5,}/g)||[]).forEach(w=>bump(w.toLowerCase(),w.length>=7?2.5:1.5));return[...sc.values()].sort((a,b)=>b.score-a.score).slice(0,7).map(x=>x.label);}
@@ -1421,23 +1375,21 @@ document.querySelectorAll('.tpl-cp').forEach(b=>b.addEventListener('click',()=>n
 function syncModeUI(){const isJai=targetMode==='jai';document.getElementById('jaiBanner').classList.toggle('show',isJai);document.getElementById('simTurnLabel').textContent=isJai?'Msg #':'Turn #';document.getElementById('simRecToggle').checked=!isJai;document.getElementById('simRecHint').textContent=isJai?'(off in JAI)':'';if(!rawLorebookObj)document.getElementById('fileMeta').textContent=`target: ${targetMode}`;}
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');targetMode=b.dataset.mode;syncModeUI();if(entriesList.length){saveDraft();runAudit();runSim();}}));
 
-// Import / Export / Paste / Merge
 const hiddenFile=document.getElementById('hiddenFile'),mergeFile=document.getElementById('mergeFile'),pasteFile=document.getElementById('pasteFile'),dropzone=document.getElementById('dropzone');
-function doExport(){if(!rawLorebookObj){toast('Nothing to export yet');return;}syncRawOrder();const p=targetMode==='jai'?entriesList:rawLorebookObj;let dl=(currentFileName||'lorebook.json').trim();if(!/\.json$/i.test(dl))dl+='.json';const u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=dl;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);toast(`Exported ${dl}`);}
 document.getElementById('importTriggerBtn').addEventListener('click',()=>hiddenFile.click());
 document.getElementById('topImportBtn').addEventListener('click',()=>hiddenFile.click());
-document.getElementById('topExportBtn').addEventListener('click',doExport);
-document.getElementById('exportBtn').addEventListener('click',doExport);
+document.getElementById('topExportBtn').addEventListener('click',()=>openExportModal('all'));
+document.getElementById('exportBtn').addEventListener('click',()=>openExportModal('all'));
 document.getElementById('mergeBtn').addEventListener('click',()=>mergeFile.click());
 document.getElementById('pasteTriggerBtn').addEventListener('click',()=>{document.getElementById('pasteInput').value='';document.getElementById('pasteModal').classList.add('open');setTimeout(()=>document.getElementById('pasteInput').focus(),60);});
 document.getElementById('pasteUploadBtn').addEventListener('click',()=>pasteFile.click());
-pasteFile.addEventListener('change',e=>{const f=e.target.files[0];readUploadedFile(f,(txt,name)=>{loadAnyText(txt,name);document.getElementById('pasteModal').classList.remove('open');});pasteFile.value='';});
+pasteFile.addEventListener('change',e=>{readUploadedFile(e.target.files[0],(txt,name)=>{loadAnyText(txt,name);document.getElementById('pasteModal').classList.remove('open');});pasteFile.value='';});
 document.getElementById('pasteLoadBtn').addEventListener('click',()=>{const r=document.getElementById('pasteInput').value.trim();if(!r)return;loadAnyText(r,'pasted_lorebook.txt');document.getElementById('pasteModal').classList.remove('open');});
 hiddenFile.addEventListener('change',e=>{readUploadedFile(e.target.files[0],(txt,name)=>loadAnyText(txt,name));hiddenFile.value='';});
 mergeFile.addEventListener('change',e=>{readUploadedFile(e.target.files[0],(txt,name)=>{try{const p=parseAnyLorebook(txt,name);pushUndo('Merge');p.list.forEach(i=>entriesList.push(JSON.parse(JSON.stringify(i))));syncRawOrder();saveDraft();updateFileMeta();runAudit();runSim();toast(`Merged +${p.list.length} (${p.format.toUpperCase()})`);}catch(err){alert('Merge Error: '+err.message);}});mergeFile.value='';});
 dropzone.addEventListener('dragover',e=>{e.preventDefault();dropzone.style.opacity='.8';});dropzone.addEventListener('dragleave',()=>dropzone.style.opacity='1');dropzone.addEventListener('drop',e=>{e.preventDefault();dropzone.style.opacity='1';readUploadedFile(e.dataTransfer.files[0],(txt,name)=>loadAnyText(txt,name));});
-document.getElementById('copyJsonBtn').addEventListener('click',()=>{if(rawLorebookObj){syncRawOrder();navigator.clipboard.writeText(JSON.stringify(rawLorebookObj,null,2)).then(()=>toast('Copied JSON'));}});
-document.getElementById('copyJaiBtn').addEventListener('click',()=>{if(entriesList.length){syncRawOrder();navigator.clipboard.writeText(JSON.stringify(entriesList,null,2)).then(()=>toast('Copied JAI []'));}});
+document.getElementById('copyJsonBtn').addEventListener('click',()=>{if(rawLorebookObj){syncRawOrder();navigator.clipboard.writeText(JSON.stringify(buildStPayload(entriesList),null,2)).then(()=>toast('Copied JSON'));}});
+document.getElementById('copyJaiBtn').addEventListener('click',()=>{if(entriesList.length){syncRawOrder();navigator.clipboard.writeText(JSON.stringify(buildJaiArrayPayload(entriesList),null,2)).then(()=>toast('Copied JAI []'));}});
 
 document.getElementById('loadSampleBtn').addEventListener('click',()=>{
   loadAnyText(JSON.stringify({name:"Chaldea Archives",folder:"Sample Book",scanDepth:4,description:"Demo lorebook with regex, inclusion groups, pink NSFW & grayscale OFF.",entries:{
@@ -1578,10 +1530,7 @@ function runAudit(){
     det.querySelector('.mini-sw').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();toggleEntryEnabled(e);});
     const ta=det.querySelector('.ed-content'),tk=det.querySelector('.ed-tok');ta.addEventListener('input',()=>{tk.textContent=`# ${Math.ceil(ta.value.length/4)} tokens`;});
     det.querySelector('.ed-expand').addEventListener('click',()=>openContentModal(det.querySelector('.ed-title').value||r.title,ta,tk,det,e));
-    // Track unsaved edits inside this entry form
-    const formEl=det.querySelector('.edit-form');
-    formEl.addEventListener('input',()=>markDirty(det,e));
-    formEl.addEventListener('change',()=>markDirty(det,e));
+    const formEl=det.querySelector('.edit-form');formEl.addEventListener('input',()=>markDirty(det,e));formEl.addEventListener('change',()=>markDirty(det,e));
     if(editorMode==='pro'){
       const q=s=>det.querySelector(s);
       ['.ed-pos','.ed-role','.ed-dp','.ed-o'].forEach(s=>q(s).addEventListener('input',()=>{q('.sum-inj').textContent=`${POS_LABELS[q('.ed-pos').value]}, D:${q('.ed-dp').value||0}, ${ROLE_LABELS[q('.ed-role').value]}, #${q('.ed-o').value||0}`;}));
@@ -1669,4 +1618,3 @@ syncEmptyShortcuts();updateUndoRedoUI();
 </script>
 </body>
 </html>
- 
