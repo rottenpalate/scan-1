@@ -1422,39 +1422,199 @@ function jsWalkIfBranches(src,ctx,parent,out){
     if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}
     if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;continue;}
     if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;continue;}
+function jsStripOuterParens(s){
+  s=s.trim();
+  while(s.startsWith('(')){
+    const b=jsReadBalanced(s,0,'(',')');
+    if(b&&b.end===s.length)s=b.inner.trim();
+    else break;
+  }
+  return s;
+}
+function jsSplitTopLevel(src,op){
+  const parts=[];let i=0,st=0,dP=0,dB=0,dC=0,n=src.length;
+  while(i<n){
+    const c=src[i];
+    if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}
+    if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;continue;}
+    if(c==='(')dP++;else if(c===')')dP=Math.max(0,dP-1);
+    else if(c==='[')dB++;else if(c===']')dB=Math.max(0,dB-1);
+    else if(c==='{')dC++;else if(c==='}')dC=Math.max(0,dC-1);
+    else if(dP===0&&dB===0&&dC===0&&src.slice(i,i+op.length)===op){
+      parts.push(src.slice(st,i).trim());i+=op.length;st=i;continue;
+    }
+    i++;
+  }
+  parts.push(src.slice(st).trim());
+  return parts.filter(Boolean);
+}
+function jsCleanSnippet(s,isBehavior=false){
+  let out=String(s||'').trim();
+  if(isBehavior){
+    out=out.replace(/^[,;:\s—–-]+/,'').trim();
+    if(out&&/^[a-z]/.test(out))out=out.charAt(0).toUpperCase()+out.slice(1);
+    if(out&&!/[.!?…"'”’]$/.test(out))out+='.';
+  }
+  return out;
+}
+function jsFormatChunks(scenArr,persArr,otherArr){
+  const s=scenArr.map(x=>jsCleanSnippet(x,false)).filter(Boolean);
+  const p=persArr.map(x=>jsCleanSnippet(x,true)).filter(Boolean);
+  const o=otherArr.map(x=>jsCleanSnippet(x,false)).filter(Boolean);
+  const sections=[];
+  if(s.length&&p.length){
+    sections.push('[Scenario]\n'+s.join('\n'));
+    sections.push('[Character Behavior]\n'+p.map(x=>'- '+x).join('\n'));
+  }else if(s.length){
+    sections.push(s.join('\n\n'));
+  }else if(p.length){
+    sections.push(p.join('\n'));
+  }
+  if(o.length)sections.push(o.join('\n\n'));
+  return sections.join('\n\n').trim();
+}
+function jsExtractAtoms(expr,ctx,seenVars){
+  const keys=[];let minMsgs=0,expanded=expr;seenVars=seenVars||new Set();
+  Object.keys(ctx.boolVars).forEach(v=>{
+    if(seenVars.has(v))return;
+    if(new RegExp(`\\b${v}\\b`).test(expr)){seenVars.add(v);expanded+=' '+ctx.boolVars[v];}
+  });
+  let m;const incRe=/\.(?:includes|indexOf|startsWith)\(\s*(['"`])((?:\\.|(?!\1).)+)\1/g;
+  while((m=incRe.exec(expanded))!==null){const k=m[2].trim();if(k.length>=2)keys.push(k);}
+  const rxRe=/\/((?:\\.|\[(?:\\.|[^\]])*\]|[^/\\\n])+)\/([gimsuy]*)\s*\.test\(/g;
+  while((m=rxRe.exec(expanded))!==null){keys.push(`/${m[1]}/${m[2]}`);}
+  const arrRe=/\[\s*(?:['"`](?:\\.|[^'"`\\])+['"`]\s*,?\s*)+\]/g;
+  while((m=arrRe.exec(expanded))!==null){const parsed=jsParseValue(m[0],0,ctx.strVars);if(Array.isArray(parsed.val))parsed.val.forEach(x=>{if(typeof x==='string'&&x.trim().length>=2)keys.push(x.trim());});}
+  Object.keys(ctx.arrVars).forEach(v=>{if(new RegExp(`\\b${v}\\b`).test(expanded))ctx.arrVars[v].forEach(k=>{if(k.length>=2)keys.push(k);});});
+  const mc=expanded.match(/(?:message_count|messageCount|msgCount|messages|turn)\s*(>=|>|==|===)\s*(\d+)/);
+  if(mc){const n=Number(mc[2]);minMsgs=mc[1]==='>'?n+1:n;}
+  return{keys:[...new Set(keys)],minMsgs};
+}
+function jsExtractCondInfo(cond,ctx){
+  const full=jsExtractAtoms(cond,ctx);
+  let minMsgs=full.minMsgs;
+  // Ignore message_count / turn clauses when splitting logical && vs ||
+  const stripped=jsStripOuterParens(cond);
+  const andRaw=jsSplitTopLevel(stripped,'&&').filter(part=>!/(?:message_count|messageCount|msgCount|messages|turn)\s*(?:>=|>|<=|<|==|===)/.test(part)||/\.(?:includes|indexOf|startsWith|test)\(/.test(part));
+  // Case A: Top-level AND (e.g. dance && ball, or confrontation && aschen && drennon)
+  if(andRaw.length>=2){
+    const groups=andRaw.map(p=>{const a=jsExtractAtoms(jsStripOuterParens(p),ctx);if(a.minMsgs>minMsgs)minMsgs=a.minMsgs;return a.keys;}).filter(g=>g.length);
+    if(groups.length>=2){
+      const primary=groups[0];
+      const rest=groups.slice(1);
+      const sec=[...new Set(rest.flat().filter(k=>!primary.includes(k)))];
+      const allSingle=rest.every(g=>g.length===1);
+      return{keys:primary,secKeys:sec,selective:sec.length>0,logic:allSingle?3:0,minMsgs};
+    }
+    if(groups.length===1)return{keys:groups[0],secKeys:[],selective:false,logic:0,minMsgs};
+  }
+  // Case B: Top-level OR (check if factorable like (anselm && dead) || anselm death)
+  const exprForOr=jsStripOuterParens(andRaw[0]||stripped);
+  const orRaw=jsSplitTopLevel(exprForOr,'||');
+  if(orRaw.length>=2&&orRaw.some(p=>p.includes('&&'))){
+    const br=orRaw.map(p=>jsExtractAtoms(jsStripOuterParens(p),ctx).keys).filter(g=>g.length);
+    if(br.length>=2){
+      const words0=br[0].filter(k=>!isRegexKey(k)&&!k.includes(' '));
+      const shared=words0.find(w=>br.every(g=>g.some(k=>new RegExp(`\\b${escRx(w)}\\b`,'i').test(k))));
+      if(shared){
+        const sec=[];
+        br.forEach(g=>g.forEach(k=>{
+          const low=k.toLowerCase();
+          if(low===shared.toLowerCase())return;
+          const rem=k.replace(new RegExp(`\\b${escRx(shared)}\\b`,'ig'),'').trim();
+          if(rem.length>=2)sec.push(rem);
+        }));
+        const uSec=[...new Set(sec)];
+        if(uSec.length)return{keys:[shared],secKeys:uSec,selective:true,logic:0,minMsgs};
+      }
+    }
+  }
+  return{keys:full.keys,secKeys:[],selective:false,logic:0,minMsgs};
+}
+function jsStripInnerIfs(body){
+  let out='',i=0,n=body.length;
+  while(i<n){
+    const c=body[i];
+    if(c==='"'||c==="'"||c==='`'){const r=jsReadString(body,i);out+=body.slice(i,r.i);i=r.i;continue;}
+    if(c==='/'&&body[i+1]==='/'){const st=i;i+=2;while(i<n&&body[i]!=='\n')i++;out+=body.slice(st,i);continue;}
+    if(c==='/'&&body[i+1]==='*'){const st=i;i+=2;while(i<n&&!(body[i]==='*'&&body[i+1]==='/'))i++;i+=2;out+=body.slice(st,i);continue;}
+    if(/^if\s*\(/.test(body.slice(i))&&(i===0||!/[A-Za-z0-9_$]/.test(body[i-1]))){
+      const pStart=body.indexOf('(',i),p=jsReadBalanced(body,pStart,'(',')');
+      if(p){const bStart=jsSkipWsComments(body,p.end);if(body[bStart]==='{'){const b=jsReadBalanced(body,bStart,'{','}');if(b){i=b.end;continue;}}}
+    }
+    out+=c;i++;
+  }
+  return out;
+}
+function jsExtractBodyContent(body,ctx){
+  const direct=jsStripInnerIfs(body),scen=[],pers=[],other=[];
+  const assRe=/\b(personality|scenario|content|lore|injection|output|eventText)\s*\+?=\s*/g;let m;
+  while((m=assRe.exec(direct))!==null){
+    const field=m[1];let end=assRe.lastIndex,dP=0,dB=0;
+    while(end<direct.length){
+      const ch=direct[end];
+      if(ch==='"'||ch==="'"||ch==='`'){end=jsReadString(direct,end).i;continue;}
+      if(ch==='(')dP++;else if(ch===')')dP=Math.max(0,dP-1);else if(ch==='[')dB++;else if(ch===']')dB=Math.max(0,dB-1);
+      if(ch===';'&&dP===0&&dB===0)break;
+      end++;
+    }
+    const val=jsEvalStringExpr(direct.slice(assRe.lastIndex,end),ctx.strVars);
+    if(val){if(field==='scenario')scen.push(val);else if(field==='personality')pers.push(val);else other.push(val);}
+    assRe.lastIndex=end+1;
+  }
+  const pushRe=/\.push\s*\(/g;
+  while((m=pushRe.exec(direct))!==null){
+    const p=jsReadBalanced(direct,pushRe.lastIndex-1,'(',')');
+    if(p){const val=jsEvalStringExpr(p.inner,ctx.strVars);if(val&&val.length>12)other.push(val);}
+  }
+  const pos=(scen.length&&!pers.length&&!other.length)?0:1;
+  return{text:jsFormatChunks([...new Set(scen)],[...new Set(pers)],[...new Set(other)]),pos};
+}
+function jsPrevComment(src,idx){
+  const before=src.slice(Math.max(0,idx-220),idx).trimEnd();
+  const lines=before.split('\n'),last=lines[lines.length-1].trim();
+  const m=last.match(/^\/\/\s*(.+)/);
+  return m?m[1].replace(/[-=]{2,}/g,'').trim().slice(0,80):'';
+}
+function jsMakeSmartLabel(label,parent,info,outLen){
+  if(label)return label;
+  const k=info.keys||[],s=info.secKeys||[];
+  const auto=k.length&&s.length?`${k[0]} + ${s.slice(0,2).join(' / ')}`:(k.length>1?k.slice(0,2).join(' / '):(k[0]||`Branch #${outLen+1}`));
+  return parent&&parent.title?`${parent.title} — ${auto}`:auto;
+}
+function jsWalkIfBranches(src,ctx,parent,out){
+  let i=0,n=src.length;
+  while(i<n){
+    const c=src[i];
+    if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i;continue;}
+    if(c==='/'&&src[i+1]==='/'){i+=2;while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i+=2;continue;}
     const isIf=/^if\s*\(/.test(src.slice(i))&&(i===0||!/[A-Za-z0-9_$]/.test(src[i-1]));
     if(isIf){
-      const label=jsPrevComment(src,i);
-      const pStart=src.indexOf('(',i),p=jsReadBalanced(src,pStart,'(',')');
+      const label=jsPrevComment(src,i),pStart=src.indexOf('(',i),p=jsReadBalanced(src,pStart,'(',')');
       if(!p){i++;continue;}
-      const bStart=jsSkipWsComments(src,p.end);
-      if(src[bStart]!=='{'){i=p.end;continue;}
-      const b=jsReadBalanced(src,bStart,'{','}');
-      if(!b){i=p.end;continue;}
-      const info=jsExtractCondInfo(p.inner,ctx);
-      const direct=jsExtractBodyContent(b.inner,ctx);
-      const allKeys=info.keys.length?info.keys:[];
-      const secKeys=parent&&parent.keys.length&&allKeys.length?parent.keys.filter(k=>!allKeys.includes(k)):[];
-      const useKeys=allKeys.length?allKeys:(parent?parent.keys:[]);
+      const bStart=jsSkipWsComments(src,p.end);if(src[bStart]!=='{'){i=p.end;continue;}
+      const b=jsReadBalanced(src,bStart,'{','}');if(!b){i=p.end;continue;}
+      const info=jsExtractCondInfo(p.inner,ctx),direct=jsExtractBodyContent(b.inner,ctx);
+      const useKeys=info.keys.length?info.keys:(parent?parent.keys:[]);
+      const mergedSec=[...new Set([...(info.secKeys||[]),...(parent&&parent.keys.length&&info.keys.length?parent.keys.filter(k=>!info.keys.includes(k)):[])])];
+      const useSel=info.selective||mergedSec.length>0;
+      const useLogic=info.secKeys.length?info.logic:0;
       const minM=Math.max(info.minMsgs,parent?parent.minMsgs:0);
-      const cleanLabel=label||(parent&&parent.title?`${parent.title}${allKeys[0]?' — '+allKeys[0]:''}`:(allKeys[0]?allKeys[0]:`Branch #${out.length+1}`));
+      const title=jsMakeSmartLabel(label,parent,info,out.length);
       if(direct.text&&useKeys.length){
         const idx=out.length;
-        out.push({uid:idx,displayIndex:idx,comment:cleanLabel,key:useKeys,keysecondary:secKeys,content:direct.text,constant:false,selective:secKeys.length>0,selectiveLogic:0,order:100+(idx*5),position:direct.pos,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:minM,minMessages:minM,group:parent&&parent.title?parent.title.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,24):'',groupWeight:100,groupOverride:false,useGroupScoring:false});
+        out.push({uid:idx,displayIndex:idx,comment:title,key:useKeys,keysecondary:mergedSec,content:direct.text,constant:false,selective:useSel,selectiveLogic:useLogic,order:100+(idx*5),position:direct.pos,role:0,outletName:'',disable:false,excludeRecursion:false,preventRecursion:true,delayUntilRecursion:false,probability:100,useProbability:true,depth:targetMode==='jai'?3:4,matchWholeWords:true,caseSensitive:false,sticky:targetMode==='jai'?0:2,cooldown:0,delay:minM,minMessages:minM,group:parent&&parent.title?parent.title.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,24):'',groupWeight:100,groupOverride:false,useGroupScoring:false});
       }
-      // Recurse into nested if/else if branches inside this body
-      if(/\bif\s*\(/.test(b.inner)){
-        jsWalkIfBranches(b.inner,ctx,{keys:useKeys,minMsgs:minM,title:cleanLabel},out);
-      }
+      if(/\bif\s*\(/.test(b.inner))jsWalkIfBranches(b.inner,ctx,{keys:useKeys,minMsgs:minM,title},out);
       i=b.end;continue;
     }
     i++;
   }
 }
-
 function parseJaiAdvancedJs(src){
   const ctx=jsCollectVars(src),collected=[];let wildcards=0,shifts=0;
-  // Pass 1A: Array literals of lorebook objects
   for(let i=0;i<src.length;i++){
     const c=src[i];
     if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i-1;continue;}
@@ -1463,30 +1623,17 @@ function parseJaiAdvancedJs(src){
     if(c==='['){const peek=jsSkipWsComments(src,i+1);if(src[peek]==='{'){const parsed=jsParseValue(src,i,ctx.strVars);if(Array.isArray(parsed.val)&&parsed.val.length){const norm=parsed.val.map((o,idx)=>normalizeJsEntry(o,collected.length+idx)).filter(Boolean);if(norm.length){norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});i=parsed.i-1;}}}}
   }
   if(collected.length)return{entries:collected,wildcards,shifts,kind:'Advanced JS array'};
-
-  // Pass 1B: Object dictionary map { eventName: { keywords: [...], scenario: "..." }, ... }
   for(let i=0;i<src.length;i++){
     const c=src[i];
     if(c==='"'||c==="'"||c==='`'){i=jsReadString(src,i).i-1;continue;}
     if(c==='/'&&src[i+1]==='/'){i+=2;while(i<src.length&&src[i]!=='\n')i++;continue;}
     if(c==='/'&&src[i+1]==='*'){i+=2;while(i<src.length&&!(src[i]==='*'&&src[i+1]==='/'))i++;i++;continue;}
-    if(c==='='&&src[jsSkipWsComments(src,i+1)]==='{'){
-      const p=jsParseValue(src,i+1,ctx.strVars);
-      if(p.val&&typeof p.val==='object'&&!Array.isArray(p.val)){
-        const norm=Object.entries(p.val).map(([k,v],idx)=>normalizeJsEntry(v,collected.length+idx,k)).filter(Boolean);
-        if(norm.length>=2){norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});i=p.i-1;}
-      }
-    }
+    if(c==='='&&src[jsSkipWsComments(src,i+1)]==='{'){const p=jsParseValue(src,i+1,ctx.strVars);if(p.val&&typeof p.val==='object'&&!Array.isArray(p.val)){const norm=Object.entries(p.val).map(([k,v],idx)=>normalizeJsEntry(v,collected.length+idx,k)).filter(Boolean);if(norm.length>=2){norm.forEach(x=>{collected.push(x.entry);if(x.hadWildcard)wildcards++;if(x.hadShifts)shifts++;});i=p.i-1;}}}
   }
   if(collected.length)return{entries:collected,wildcards,shifts,kind:'Advanced JS object map'};
-
-  // Pass 2: Balanced-brace if / else if / nested branching outcomes
   jsWalkIfBranches(src,ctx,null,collected);
-  if(collected.length)return{entries:collected,wildcards:0,shifts:0,kind:'Branching if/else JS script'};
-  return null;
-}
-
-function parsePlainTxt(text,filename){
+  return collected.length?{entries:collected,wildcards:0,shifts:0,kind:'Branching if/else JS script'}:null;
+  }
   const clean=text.replace(/\r\n/g,'\n').trim();if(!clean)return null;
   let blocks=clean.split(/\n\s*-{3,}\s*\n/).map(s=>s.trim()).filter(Boolean);
   if(blocks.length<2)blocks=clean.split(/\n(?=#{1,3}\s+)/).map(s=>s.trim()).filter(Boolean);
